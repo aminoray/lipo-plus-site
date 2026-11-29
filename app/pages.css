@@ -771,50 +771,100 @@ input[readonly] {
 }
 
 /* Ambassadors */
-.ambassador-feature {
+.ambassadors-page {
+  padding-bottom: 110px;
+}
+.ambassador-banner img {
+  width: 100%;
+  height: auto;
+}
+.ambassador-introduction {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 8%;
+  padding: 55px 0 90px;
 }
-.portrait-placeholder {
-  background: var(--surface);
-  aspect-ratio: 0.85;
-  padding: 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.ambassador-introduction h2 {
+  margin-top: 24px;
+  font: clamp(30px, 3vw, 43px) / 1.85 var(--serif);
+  letter-spacing: 0.08em;
 }
-.portrait-type {
-  display: block;
-  font:
-    italic clamp(40px, 5.8vw, 85px) / 1.12 Georgia,
-    serif;
-  letter-spacing: -0.035em;
-  color: var(--accent);
-}
-.ambassador-story h2 {
-  font: 34px/1.8 var(--serif);
-  margin: 25px 0;
-  letter-spacing: 0.06em;
-}
-.ambassador-story > p {
-  line-height: 2.3;
-}
-.ambassador-topics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 45px;
-  border-top: 1px solid var(--line);
-  margin-top: 90px;
-  padding-top: 50px;
-}
-.ambassador-topics h2 {
-  font: 25px/1.8 var(--serif);
-  margin: 20px 0;
-}
-.ambassador-topics p {
+.ambassador-introduction > p {
+  line-height: 2.5;
   color: var(--muted);
+}
+.ambassador-list-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 15px 30px;
+  border-top: 1px solid var(--border);
+  padding: 30px 0 35px;
+}
+.ambassador-list-heading h2 {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.ambassador-list-heading > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ambassador-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px 35px;
+}
+.ambassador-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/563;
+  object-fit: cover;
+  background: var(--surface);
+}
+.ambassador-card-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 24px;
+}
+.ambassador-number {
+  border-top: 3px solid var(--accent);
+  padding-top: 8px;
+  font:
+    13px/1.5 Arial,
+    sans-serif;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.ambassador-discipline {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.ambassador-card h3 {
+  margin: 8px 0 2px;
+  font: 28px/1.6 var(--serif);
+  letter-spacing: 0.12em;
+}
+.ambassador-english-name {
+  font:
+    12px/1.8 Arial,
+    sans-serif;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.ambassador-interview {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.ambassador-source {
+  margin-top: 65px;
+  text-align: right;
+  font-size: 13px;
 }
 
 /* Contact */
@@ -997,8 +1047,7 @@ input[readonly] {
   .about-statement {
     padding-left: 0;
   }
-  .about-opening,
-  .ambassador-feature {
+  .about-opening {
     gap: 5%;
   }
   .about-statement p {
@@ -1070,7 +1119,6 @@ input[readonly] {
   .development-story,
   .account-entry,
   .member-layout,
-  .ambassador-feature,
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 45px;
@@ -1225,21 +1273,37 @@ input[readonly] {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .portrait-placeholder {
-    aspect-ratio: 1;
-    padding: 28px;
+  .ambassadors-page {
+    padding-bottom: 75px;
   }
-  .portrait-type {
-    font-size: 53px;
-  }
-  .ambassador-story h2 {
-    font-size: 29px;
-  }
-  .ambassador-topics {
+  .ambassador-introduction {
     grid-template-columns: 1fr;
-    gap: 35px;
-    margin-top: 60px;
-    padding-top: 40px;
+    gap: 25px;
+    padding: 25px 0 55px;
+  }
+  .ambassador-introduction > p {
+    font-size: 14px;
+    line-height: 2.3;
+  }
+  .ambassador-list-heading {
+    flex-direction: column;
+    gap: 8px;
+    padding: 25px 0;
+  }
+  .ambassador-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .ambassador-card-copy {
+    padding-top: 20px;
+    gap: 18px;
+  }
+  .ambassador-card h3 {
+    font-size: 26px;
+  }
+  .ambassador-source {
+    margin-top: 45px;
+    text-align: left;
   }
   .contact-layout {
     gap: 35px;

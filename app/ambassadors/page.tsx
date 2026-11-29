@@ -1,78 +1,125 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeading } from "@/components/page-heading";
+import { ambassadors, ambassadorSource } from "@/lib/ambassadors";
+import { assetPath } from "@/lib/site-content";
 
-export const metadata: Metadata = { title: "オフィシャルアンバサダー" };
+export const metadata: Metadata = {
+  title: "オフィシャルアンバサダー",
+  description:
+    "それぞれのフィールドで挑戦を続ける、LIPO PLUSのオフィシャルアンバサダーをご紹介します。",
+};
+
 export default function Ambassadors() {
   return (
-    <main id="main" className="inner-page section-shell">
-      <PageHeading
-        label="OFFICIAL AMBASSADORS"
-        title="挑む日々の、そのそばに。"
-        description="人と、LIPO PLUS。アスリートの素顔や、日々の想いを伝えていく場所。"
-      />
-      <section className="ambassador-feature">
-        <div className="portrait-placeholder">
-          <span className="eyebrow">PEOPLE & LIPO PLUS</span>
-          <span className="portrait-type" aria-hidden="true">
-            Beyond
-            <br />
-            the everyday.
-          </span>
-          <span className="quiet-note">紹介写真を準備中</span>
-        </div>
-        <div className="ambassador-story">
-          <span className="eyebrow">MEET OUR AMBASSADORS</span>
-          <h2>
-            オフィシャル
-            <br />
-            アンバサダー
-          </h2>
-          <p>
-            一人ひとりの挑戦。
-            <br />
-            自分と向き合う日々。
-            <br />
-            その人らしい物語を、ここから。
-          </p>
-          <div className="story-pending">
-            <h3>紹介コンテンツを準備中です。</h3>
-            <p>
-              お名前、競技・活動、プロフィール、LIPO
-              PLUSとのエピソードを掲載する予定です。
-            </p>
+    <main id="main" className="ambassadors-page">
+      <h1 className="sr-only">LIPO PLUS オフィシャルアンバサダー</h1>
+      <div className="ambassador-banner">
+        <img
+          src={assetPath("/images/ambassadors/hero.png")}
+          alt="LIPO PLUS AMBASSADOR — LIPO PLUS アンバサダー"
+          width={2095}
+          height={750}
+          fetchPriority="high"
+        />
+      </div>
+      <div className="section-shell">
+        <nav className="breadcrumbs" aria-label="パンくず">
+          <Link href="/">HOME</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">アンバサダー</span>
+        </nav>
+        <section
+          className="ambassador-introduction"
+          aria-labelledby="ambassador-intro-title"
+        >
+          <div>
+            <span className="eyebrow">LIPO PLUS AMBASSADORS</span>
+            <h2 id="ambassador-intro-title">
+              挑戦する毎日に、
+              <br />
+              LIPO PLUS。
+            </h2>
           </div>
-        </div>
-      </section>
-      <div className="ambassador-topics">
-        <section>
-          <span className="eyebrow">PROFILE</span>
-          <h2>その人を知る。</h2>
-          <p>アスリートやアンバサダーの活動・プロフィールをご紹介します。</p>
-        </section>
-        <section>
-          <span className="eyebrow">INTERVIEW</span>
-          <h2>想いに触れる。</h2>
-          <p>大切にしていること、挑戦の背景をインタビューでお届けします。</p>
-        </section>
-        <section>
-          <span className="eyebrow">DAILY ROUTINE</span>
-          <h2>日常をのぞく。</h2>
           <p>
-            愛用シーンや暮らしとの関わりを、本人の言葉と写真でお伝えします。
+            それぞれのフィールドで、
+            <br />
+            自分らしい挑戦を続けるアンバサダーたち。
+            <br />
+            LIPO PLUSとともに歩む
+            <br />
+            アスリートをご紹介します。
           </p>
+        </section>
+        <section
+          className="ambassador-profiles"
+          aria-labelledby="ambassador-list-title"
+        >
+          <div className="ambassador-list-heading">
+            <h2 id="ambassador-list-title">OUR AMBASSADORS</h2>
+            <span>オフィシャルアンバサダー</span>
+          </div>
+          <div className="ambassador-grid">
+            {ambassadors.map((person, index) => (
+              <article className="ambassador-card" key={person.id}>
+                <img
+                  className="ambassador-photo"
+                  src={assetPath(person.image)}
+                  alt={`${person.name} ${person.discipline}`}
+                  width={1000}
+                  height={person.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="ambassador-card-copy">
+                  <span className="ambassador-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="ambassador-discipline">{person.discipline}</p>
+                    <h3>{person.name}</h3>
+                    <p className="ambassador-english-name" lang="en">
+                      {person.englishName}
+                    </p>
+                    {person.interviewUrl && (
+                      <a
+                        className="text-link ambassador-interview"
+                        href={person.interviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        インタビューを読む <span aria-hidden="true">↗</span>
+                        <span className="sr-only">
+                          （外部サイト・新しいタブ）
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <div className="ambassador-source">
+          <a
+            className="text-link"
+            href={ambassadorSource}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            アンバサダーの最新情報を見る <span aria-hidden="true">↗</span>
+            <span className="sr-only">
+              （東京サプリメントラボ・新しいタブ）
+            </span>
+          </a>
+        </div>
+        <section className="inner-closing">
+          <span className="eyebrow">OUR PHILOSOPHY</span>
+          <h2>LIPO PLUSが大切にしたいこと。</h2>
+          <Link className="button button-outline" href="/about/">
+            ブランドの想いを読む
+          </Link>
         </section>
       </div>
-      <p className="prototype-note">
-        紹介者・契約関係・愛用の事実は未確認のため、実名・写真・推薦コメントは掲載していません。正式な情報と掲載許可の確認後に更新します。
-      </p>
-      <section className="inner-closing">
-        <span className="eyebrow">OUR PHILOSOPHY</span>
-        <h2>LIPO PLUSが大切にしたいこと。</h2>
-        <Link className="button button-outline" href="/about/">
-          ブランドの想いを読む
-        </Link>
-      </section>
     </main>
   );
 }

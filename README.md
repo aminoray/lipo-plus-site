@@ -36,7 +36,7 @@ npm run preview
 - `/products/shopper/`: ショッパーの商品詳細
 - `/cart/` / `/checkout/`: 数量変更・削除・購入手続きのデモ
 - `/account/`: ログイン・新規登録後のマイページ・注文履歴・会員情報のデモ
-- `/ambassadors/`: オフィシャルアンバサダーの紹介枠
+- `/ambassadors/`: 公式掲載情報に基づく5名のアンバサダー紹介・インタビューへのリンク
 - `/contact/`: 入力・確認・修正・完了画面までのデモフォーム
 - `/guide/`: 販売準備中のお買い物ガイド
 - `404.html`: 見つからないページ
@@ -61,11 +61,13 @@ npm run preview
 - `app/globals.css`: 色・余白・書体・レスポンシブ表示
 - `lib/site-content.ts`: 商品の基本情報、ナビゲーション、FAQ
 - `lib/catalog.ts`: 5商品の情報・URL・カートデータの検証
+- `lib/ambassadors.ts`: アンバサダーの名前・競技・画像・公開済みインタビューのリンク
 - `app/products/[slug]/page.tsx`: 共通の商品詳細・レビュー・雑誌掲載枠
 - `app/pages.css`: 追加ページのデザイン・レスポンシブ表示
 - `components/commerce-provider.tsx`: デモカート（タブ内のsessionStorage）
 - `components/account-panel.tsx` / `components/contact-form.tsx`: 会員・お問い合わせのデモ
 - `public/images/lipo-plus-hero.png`: 提供されたメインビジュアル
+- `public/images/ambassadors/`: 提供されたアンバサダーバナー・公式掲載写真
 - `.github/workflows/deploy.yml`: 自動公開設定
 
 ## モックと本番の区別
@@ -76,14 +78,17 @@ npm run preview
 
 30本・10本はユーザー指定に基づき、「3方お試し」は暫定的に「3本お試し」と解釈しています。価格、ギフトのセット内容、ショッパーの仕様、摂取目安、送料、返品条件、運営者情報は未確定です。商品写真は共通の参考画像、ギフト・ショッパーはCSSで作った仮イメージです。
 
-Aboutのコンセプトと開発への想いは草案です。開発背景・技術的な優位性・開発者の経歴などは捏造せず、正式な情報を受けて追記します。レビュー、星評価、雑誌名・掲載号、アスリート名・写真・推薦コメントなど、未確認の実績は掲載していません。
+Aboutのコンセプトと開発への想いは草案です。開発背景・技術的な優位性・開発者の経歴などは捏造せず、正式な情報を受けて追記します。レビュー、星評価、雑誌名・掲載号、推薦コメントなど、未確認の実績は掲載していません。
+
+アンバサダーの5名の名前・英語表記・競技・写真は、ユーザー指定の東京サプリメントラボ公式アンバサダーページで2026-11-29に確認した内容です。バナーにはユーザー添付画像を加工せず使用し、個別写真は公式ページのCDNから取得してローカル配信しています。元ページでリンクが公開されている竹田嶺さんのインタビューのみ、外部リンクを設けています。プロフィールの経歴・戦績・推薦コメントは追加していません。
 
 make shop等への移行時には、デザイン・画像・コンテンツを元に、選定したサービスのテンプレートと商品管理に組み直します。Next.jsがそのまま移植できることを前提にはしていません。Amazon Pay対応、必要な契約・審査、定期購入などの対応範囲は選定時に公式仕様を確認します。
 
 ## 参考
 
 - 構成: https://buddy-shop.jp/ / https://lypo-c.shop/
+- アンバサダー掲載情報・個別写真（ユーザー指定）: https://tokyo-s-labo.com/blogs/ambassadors
 - Next.js static export: https://nextjs.org/docs/app/guides/static-exports
 - GitHub Pages Actions: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
-参考サイトから文章・画像・ソースは複製していません。素材の再利用許諾は付与していません。
+構成参考のbuddy-shop.jp・lypo-c.shopから文章・画像・ソースは複製していません。アンバサダー写真は上記のユーザー指定元から使用しています。このリポジトリは素材の第三者への再利用許諾を付与するものではありません。
