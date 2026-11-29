@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { PageHeading } from "@/components/page-heading";
 import { mediaEntries } from "@/lib/support-content";
 export const metadata: Metadata = {

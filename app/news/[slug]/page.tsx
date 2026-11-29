@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
+import { SplitReveal } from "@/components/motion/split-reveal";
 import { notFound } from "next/navigation";
 import { newsItems } from "@/lib/news";
 import { formatEditorialDate } from "@/lib/magazine";
@@ -40,7 +41,9 @@ export default async function NewsArticlePage({
             <span>{item.category}</span>
             <time dateTime={item.date}>{formatEditorialDate(item.date)}</time>
           </div>
-          <h1>{item.title}</h1>
+          <h1>
+            <SplitReveal text={item.title} />
+          </h1>
         </header>
         <div className="news-article-body">
           {item.paragraphs.map((paragraph) => (

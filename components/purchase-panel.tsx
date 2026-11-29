@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { useState } from "react";
 import { MAX_QUANTITY, Product, products } from "@/lib/catalog";
 import { useCart } from "@/components/commerce-provider";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { useEffect, useRef, useState } from "react";
 import { navigation, policyLinks, type NavigationLink } from "@/lib/navigation";
 import { usePathname } from "next/navigation";
@@ -31,6 +31,7 @@ export function Header() {
   const pathname = usePathname();
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [group, setGroup] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -39,6 +40,13 @@ export function Header() {
     setOpen(false);
     setGroup(null);
   };
+
+  useEffect(() => {
+    const update = () => setCompact(window.scrollY >= 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -154,93 +162,98 @@ export function Header() {
         <span>DESIGN PREVIEW</span>
         <span>こちらは制作中のサイトです。ご注文はできません。</span>
       </div>
-      <header className="site-header" ref={header}>
-        <Link
-          className="wordmark"
-          href="/"
-          aria-label="LIPO PLUS トップページ"
-          onClick={closeMenus}
+      <div className="header-reserve">
+        <header
+          className={`site-header${compact ? " is-compact" : ""}`}
+          ref={header}
         >
-          <BrandLogo />
-        </Link>
-        <nav aria-label="メインナビゲーション" className="desktop-nav">
-          <ul className="navigation-list">{navItems("desktop")}</ul>
-        </nav>
-        <div className="header-actions">
           <Link
-            href="/account/"
-            className="header-icon-link"
-            aria-label="会員ページ"
+            className="wordmark"
+            href="/"
+            aria-label="LIPO PLUS トップページ"
             onClick={closeMenus}
           >
-            <svg
-              width="20"
-              height="22"
-              viewBox="0 0 22 24"
-              fill="none"
-              aria-hidden="true"
+            <BrandLogo />
+          </Link>
+          <nav aria-label="メインナビゲーション" className="desktop-nav">
+            <ul className="navigation-list">{navItems("desktop")}</ul>
+          </nav>
+          <div className="header-actions">
+            <Link
+              href="/account/"
+              className="header-icon-link"
+              aria-label="会員ページ"
+              onClick={closeMenus}
             >
-              <circle
-                cx="11"
-                cy="7"
-                r="4"
-                stroke="currentColor"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M3 22v-2a8 8 0 0 1 16 0v2"
-                stroke="currentColor"
-                strokeWidth="1.2"
-              />
-            </svg>
-            <span>会員ページ</span>
-          </Link>
-          <Link
-            href="/cart/"
-            className="header-icon-link"
-            aria-label={`カート（${count}点）`}
-            onClick={closeMenus}
-          >
-            <BagIcon />
-            <span className="cart-count" aria-hidden="true">
-              {count}
-            </span>
-          </Link>
-        </div>
-        <button
-          className="menu-toggle"
-          ref={toggle}
-          aria-label={open ? "メニューを閉じる" : "メニューを開く"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          onClick={() => {
-            setOpen(!open);
-            setGroup(null);
-          }}
-        >
-          <span className={open ? "menu-lines is-open" : "menu-lines"} />
-        </button>
-        <nav
-          id="mobile-navigation"
-          className="mobile-nav"
-          aria-label="モバイルナビゲーション"
-          hidden={!open}
-        >
-          <ul className="navigation-list">{navItems("mobile")}</ul>
-          <Link href="/account/" onClick={closeMenus}>
-            会員ページ
-          </Link>
-          <Link href="/cart/" onClick={closeMenus}>
-            カート（{count}）
-          </Link>
-          <LineFriendButton />
-          <div className="mobile-policy-links">
-            {policyLinks.map((item) => (
-              <div key={item.href}>{navLink(item)}</div>
-            ))}
+              <svg
+                width="20"
+                height="22"
+                viewBox="0 0 22 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="11"
+                  cy="7"
+                  r="4"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M3 22v-2a8 8 0 0 1 16 0v2"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+              </svg>
+              <span>会員ページ</span>
+            </Link>
+            <Link
+              href="/cart/"
+              className="header-icon-link"
+              aria-label={`カート（${count}点）`}
+              onClick={closeMenus}
+            >
+              <BagIcon />
+              <span className="cart-count" aria-hidden="true">
+                {count}
+              </span>
+            </Link>
           </div>
-        </nav>
-      </header>
+          <button
+            className="menu-toggle"
+            ref={toggle}
+            aria-label={open ? "メニューを閉じる" : "メニューを開く"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => {
+              setOpen(!open);
+              setGroup(null);
+            }}
+          >
+            <span className={open ? "menu-lines is-open" : "menu-lines"} />
+          </button>
+          <nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="モバイルナビゲーション"
+            hidden={!open}
+          >
+            <ul className="navigation-list">{navItems("mobile")}</ul>
+            <Link href="/account/" onClick={closeMenus}>
+              会員ページ
+            </Link>
+            <Link href="/cart/" onClick={closeMenus}>
+              カート（{count}）
+            </Link>
+            <LineFriendButton />
+            <div className="mobile-policy-links">
+              {policyLinks.map((item) => (
+                <div key={item.href}>{navLink(item)}</div>
+              ))}
+            </div>
+          </nav>
+        </header>
+      </div>
     </>
   );
 }

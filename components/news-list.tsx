@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { newsItems } from "@/lib/news";
 import { formatEditorialDate } from "@/lib/magazine";
 

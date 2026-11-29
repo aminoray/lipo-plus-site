@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { ambassadors, ambassadorSource } from "@/lib/ambassadors";
 import { assetPath } from "@/lib/site-content";
 

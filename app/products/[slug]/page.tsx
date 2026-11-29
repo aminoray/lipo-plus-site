@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/catalog";
 import { ProductCard, ProductVisual } from "@/components/catalog";
 import { PurchasePanel } from "@/components/purchase-panel";
 import { ProductGallery } from "@/components/product-gallery";
+import { ReviewSlider } from "@/components/motion/review-slider";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -115,25 +116,32 @@ export default async function ProductPage({
           </div>
         </dl>
       </section>
-      <section className="product-editorial-section" id="reviews">
+      <section
+        className={`product-editorial-section${product.slug === "lipo-plus" ? " has-voices" : ""}`}
+        id="reviews"
+      >
         <div>
           <span className="eyebrow">CUSTOMER VOICES</span>
           <h2>お客さまの声</h2>
         </div>
-        <div className="editorial-empty">
-          <span className="empty-quote" aria-hidden="true">
-            “
-          </span>
-          <h3>あなたの声を、これから。</h3>
-          <p>
-            レビューはまだ掲載していません。
-            <br />
-            実際にお寄せいただいたお声を、順次ご紹介します。
-          </p>
-          <span className="quiet-note">
-            評価・レビュー投稿機能は本公開時にご案内します。
-          </span>
-        </div>
+        {product.slug === "lipo-plus" ? (
+          <ReviewSlider />
+        ) : (
+          <div className="editorial-empty">
+            <span className="empty-quote" aria-hidden="true">
+              “
+            </span>
+            <h3>あなたの声を、これから。</h3>
+            <p>
+              レビューはまだ掲載していません。
+              <br />
+              実際にお寄せいただいたお声を、順次ご紹介します。
+            </p>
+            <span className="quiet-note">
+              評価・レビュー投稿機能は本公開時にご案内します。
+            </span>
+          </div>
+        )}
       </section>
       <section className="product-editorial-section" id="press">
         <div>

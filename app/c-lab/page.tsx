@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { magazineArticles, formatEditorialDate } from "@/lib/magazine";
 import { MagazineVisual } from "@/components/magazine-card";
 import { MagazineBrowser } from "@/components/magazine-browser";

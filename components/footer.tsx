@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { navigation, policyLinks } from "@/lib/navigation";
 export function Footer() {

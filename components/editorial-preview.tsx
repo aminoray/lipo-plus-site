@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { magazineArticles } from "@/lib/magazine";
 import { MagazineCard } from "@/components/magazine-card";
 import { NewsList } from "@/components/news-list";

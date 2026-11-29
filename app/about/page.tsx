@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { aboutContent } from "@/lib/about-content";
 import { LiposomeDiagram } from "@/components/liposome-diagram";
 import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
+import { SplitReveal } from "@/components/motion/split-reveal";
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,6 +24,7 @@ export default function About() {
       <section className="about-cover" aria-labelledby="about-title">
         <img
           className="about-cover-image"
+          data-parallax-background
           src={assetPath("/images/about/morning-light.png")}
           alt="朝の光が差し込む白いテーブルと、水をたたえたグラス"
           width={1536}
@@ -30,7 +32,9 @@ export default function About() {
           fetchPriority="high"
         />
         <div className="about-cover-copy">
-          <h1 id="about-title">About</h1>
+          <h1 id="about-title">
+            <SplitReveal text="About" />
+          </h1>
           <p>
             続けたくなる、
             <br />

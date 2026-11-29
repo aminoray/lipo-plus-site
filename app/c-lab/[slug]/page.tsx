@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
+import { SplitReveal } from "@/components/motion/split-reveal";
 import { notFound } from "next/navigation";
 import { magazineArticles, formatEditorialDate } from "@/lib/magazine";
 import { MagazineCard, MagazineVisual } from "@/components/magazine-card";
@@ -48,7 +49,9 @@ export default async function MagazineArticlePage({
               {formatEditorialDate(article.date)}
             </time>
           </div>
-          <h1>{article.title}</h1>
+          <h1>
+            <SplitReveal text={article.title} />
+          </h1>
           <p>{article.description}</p>
         </header>
         <div className="article-cover">

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { useCart } from "@/components/commerce-provider";
 import { getProduct, MAX_QUANTITY } from "@/lib/catalog";
 import { ProductVisual } from "@/components/catalog";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { PageHeading } from "@/components/page-heading";
 import type { SupportSection } from "@/lib/support-content";
 

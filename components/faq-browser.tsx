@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { faqCategories, faqs } from "@/lib/faq-content";
+import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 export function FaqBrowser() {
   const [category, setCategory] = useState("すべて");
   const [query, setQuery] = useState("");
@@ -10,7 +11,9 @@ export function FaqBrowser() {
   const filtered = faqs.filter(
     (item) =>
       (category === "すべて" || item.category === category) &&
-      normalize(item.question + item.answer).includes(normalize(query)),
+      normalize(
+        item.question + item.answer + item.category + item.label,
+      ).includes(normalize(query)),
   );
   return (
     <div className="faq-browser">
@@ -44,19 +47,12 @@ export function FaqBrowser() {
       </p>
       <div className="faq-list">
         {filtered.map((item) => (
-          <details className="faq-item" key={item.question}>
-            <summary>
-              <span className="question-mark">Q.</span>
-              <span>{item.question}</span>
-              <span className="faq-icon" aria-hidden="true" />
-            </summary>
-            <div className="faq-answer">
-              <p>{item.answer}</p>
-              <Link href={item.href} className="text-link">
-                {item.label} →
-              </Link>
-            </div>
-          </details>
+          <AnimatedFaqItem question={item.question} key={item.question}>
+            <p>{item.answer}</p>
+            <Link href={item.href} className="text-link">
+              {item.label} →
+            </Link>
+          </AnimatedFaqItem>
         ))}
       </div>
       {filtered.length === 0 && (

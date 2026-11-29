@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { PageHeading } from "@/components/page-heading";
 import { policyLinks } from "@/lib/navigation";
+import { DrawArrow } from "@/components/motion/draw-arrow";
 export const metadata: Metadata = { title: "お買い物ガイド" };
 const guides = [
   {
@@ -51,7 +52,7 @@ export default function Guide() {
           <Link href={guide.href} key={guide.href}>
             <h2>{guide.title}</h2>
             <p>{guide.description}</p>
-            <span aria-hidden="true">→</span>
+            <DrawArrow />
           </Link>
         ))}
       </div>

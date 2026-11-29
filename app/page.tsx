@@ -1,9 +1,13 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { ProductPhoto } from "@/components/product-photo";
 import { BrandLogo } from "@/components/brand-logo";
 import { EditorialPreview } from "@/components/editorial-preview";
 import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
+import { SplitReveal } from "@/components/motion/split-reveal";
+import { Typewriter } from "@/components/motion/typewriter";
+import { ReviewSlider } from "@/components/motion/review-slider";
+import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 
 export default function Home() {
   return (
@@ -18,6 +22,7 @@ export default function Home() {
           />
           <img
             className="hero-image"
+            data-ken-burns
             src={assetPath(site.heroImage)}
             alt="白とゴールドのLIPO PLUSのパッケージ"
             width="1366"
@@ -26,7 +31,9 @@ export default function Home() {
           />
         </picture>
         <h1 id="hero-heading" className="hero-brand">
-          <span className="hero-tagline">{site.tagline}</span>
+          <span className="hero-tagline">
+            <SplitReveal text={site.tagline} />
+          </span>
           <BrandLogo color="brown" />
         </h1>
         <div className="hero-caption">
@@ -74,10 +81,10 @@ export default function Home() {
           </div>
           <Link
             href="/about/"
-            className="text-link home-more"
+            className="button button-outline home-more"
             aria-label="View more：LIPO PLUSについて詳しく読む"
           >
-            View more <span aria-hidden="true">→</span>
+            View more
           </Link>
         </div>
         <div className="intro-photograph">
@@ -149,6 +156,16 @@ export default function Home() {
 
       <EditorialPreview />
 
+      <section className="voices-section section-shell">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">CUSTOMER VOICES</span>
+            <h2>暮らしの中から、届いた声。</h2>
+          </div>
+        </div>
+        <ReviewSlider />
+      </section>
+
       <section className="faq-section section-shell" id="faq">
         <div className="faq-heading">
           <span className="eyebrow">QUESTIONS & ANSWERS</span>
@@ -160,21 +177,17 @@ export default function Home() {
         </div>
         <div className="faq-list">
           {site.faq.map((item) => (
-            <details className="faq-item" key={item.question}>
-              <summary>
-                <span className="question-mark">Q.</span>
-                <span>{item.question}</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
+            <AnimatedFaqItem question={item.question} key={item.question}>
               <p>{item.answer}</p>
-            </details>
+            </AnimatedFaqItem>
           ))}
         </div>
       </section>
 
       <section className="closing-section">
-        <span className="eyebrow">EVERYDAY, A LITTLE PLUS.</span>
-        <h2>続けたくなる、ビタミンC。</h2>
+        <h2>
+          <Typewriter text="続けたくなる、ビタミンC。" />
+        </h2>
         <Link href="/products/" className="button button-solid">
           商品一覧を見る
         </Link>

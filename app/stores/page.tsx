@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 import { StoreDirectory } from "@/components/store-directory";
-import { officialSources } from "@/lib/support-content";
+import { officialSources, stores } from "@/lib/support-content";
+import { CountUp } from "@/components/motion/count-up";
+import { LogoMarquee } from "@/components/motion/logo-marquee";
 export const metadata: Metadata = {
   title: "お取扱いクリニック・店舗情報",
   description: "LIPO PLUSを取り扱うクリニック・店舗のご案内。",
@@ -22,6 +24,14 @@ export default function StoresPage() {
         </p>
       </div>
       <StoreDirectory />
+      <div className="store-stat">
+        <CountUp
+          value={stores.length}
+          unit="店舗"
+          label="このページでご紹介している取扱店舗"
+        />
+      </div>
+      <LogoMarquee />
       <p className="support-source">
         クリニックの掲載情報は準備中です。
         <br />

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
 import { CLabLogo } from "@/components/c-lab-logo";
 import { assetPath } from "@/lib/site-content";
 import { formatEditorialDate, type MagazineArticle } from "@/lib/magazine";

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "@/components/transition-link";
+import { SplitReveal } from "@/components/motion/split-reveal";
 
 export function PageHeading({
   label,
@@ -18,7 +19,9 @@ export function PageHeading({
       </nav>
       <div className="inner-page-heading">
         <span className="eyebrow">{label}</span>
-        <h1>{title}</h1>
+        <h1>
+          <SplitReveal text={title} />
+        </h1>
         {description && <p>{description}</p>}
       </div>
     </>
