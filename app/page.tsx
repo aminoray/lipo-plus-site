@@ -65,13 +65,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="brand-divider" aria-hidden="true">
-        <span>Everyday, a little plus.</span>
-        <i>+</i>
-        <span>Everyday, a little plus.</span>
-        <i>+</i>
-      </div>
-
       <section className="product-section section-shell" id="product">
         <div className="section-heading">
           <div>

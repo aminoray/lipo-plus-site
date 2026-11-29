@@ -266,7 +266,7 @@ h3 {
   background: currentColor;
 }
 .intro {
-  padding-block: 144px 130px;
+  padding-block: 144px 80px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7%;
@@ -385,30 +385,8 @@ h3 {
   letter-spacing: 0.16em;
   color: var(--muted);
 }
-.brand-divider {
-  display: flex;
-  gap: 60px;
-  align-items: center;
-  overflow: hidden;
-  padding: 28px 0 35px;
-  border-block: 1px solid var(--line);
-  color: var(--accent);
-  white-space: nowrap;
-  font:
-    italic clamp(42px, 5.2vw, 76px) Georgia,
-    serif;
-}
-.brand-divider span:first-child {
-  margin-left: -38px;
-}
-.brand-divider i {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 70px;
-  color: var(--accent);
-}
 .product-section {
-  padding-block: 112px 126px;
+  padding-block: 60px 126px;
 }
 .section-heading {
   display: flex;
@@ -1062,17 +1040,6 @@ h3 {
     width: 34px;
     height: 34px;
     right: -15px;
-  }
-  .brand-divider {
-    padding: 24px 0;
-    gap: 28px;
-    font-size: 44px;
-  }
-  .brand-divider span:first-child {
-    margin-left: -20px;
-  }
-  .brand-divider i {
-    font-size: 46px;
   }
   .product-section {
     padding-block: 75px 80px;
