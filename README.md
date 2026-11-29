@@ -1,0 +1,67 @@
+# LIPO PLUS — ECデザインプレビュー
+
+Next.js / React / TypeScriptで作る、LIPO PLUSのECサイト刷新用モックアップです。GitHub Pagesへ静的ファイルを公開し、同じURLを見ながら改善できます。
+
+- 共有URL: https://aminoray.github.io/lipo-plus-site/
+- リポジトリ: https://github.com/aminoray/lipo-plus-site
+
+## 起動
+
+Node.js 22以上を使用します。
+
+```sh
+npm ci
+npm run dev
+```
+
+開発プレビュー: http://127.0.0.1:3000
+
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
+
+静的出力は `out/`、静的プレビューは http://127.0.0.1:4173 です。`NEXT_PUBLIC_BASE_PATH`を指定してビルドした場合は、そのサブディレクトリ下で配信してください。
+
+## ページ
+
+- `/`: メインビジュアル、ブランド紹介、商品、FAQ
+- `/products/lipo-plus/`: 商品詳細の基本レイアウト
+- `/guide/`: 販売準備中のお買い物ガイド
+- `404.html`: 見つからないページ
+
+メインビジュアルはユーザー提供画像をそのまま利用しています。商品部分の写真はCSSで同じ画像の表示範囲を調整しています。背景のCモチーフはCSSによる装飾であり、成分や作用を説明する科学図ではありません。
+
+## GitHub Pagesへの初回公開
+
+1. 自分のGitHubアカウントに新規リポジトリを作成します（例: `lipo-plus-site`）。無料プランでPagesを利用する場合は公開リポジトリを選びます。公開リポジトリのソースと素材は第三者から閲覧できます。
+2. このフォルダをリポジトリのルートとしてコミット・pushします。
+3. リポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** にします。
+4. Actions → **Deploy Next.js to GitHub Pages** を実行します。以後は `main` へのpushで自動更新されます。
+5. 成功後、Pagesの表示URLを共有します。通常は `https://<アカウント名>.github.io/<リポジトリ名>/` です。
+
+ワークフローはGitHubから正しい `base_path` を取得するため、リポジトリ名を変更してもコード中のURLを書き換える必要はありません。
+
+## よく編集するファイル
+
+- `app/page.tsx`: トップの構成・コピー
+- `app/globals.css`: 色・余白・書体・レスポンシブ表示
+- `lib/site-content.ts`: 商品の基本情報、ナビゲーション、FAQ
+- `app/products/lipo-plus/page.tsx`: 商品詳細
+- `public/images/lipo-plus-hero.png`: 提供されたメインビジュアル
+- `.github/workflows/deploy.yml`: 自動公開設定
+
+## モックと本番の区別
+
+この版では注文・決済・会員登録・個人情報の収集は行いません。価格、内容量、摂取目安、送料、返品条件、運営者情報は未確定のため作り込んでいません。Amazon Payは本公開時の導入予定で、現在は未接続です。公開プレビューにはnoindexとrobots.txtを設定していますが、アクセス制限ではありません。
+
+make shop等への移行時には、デザイン・画像・コンテンツを元に、選定したサービスのテンプレートと商品管理に組み直します。Next.jsがそのまま移植できることを前提にはしていません。Amazon Pay対応、必要な契約・審査、定期購入などの対応範囲は選定時に公式仕様を確認します。
+
+## 参考
+
+- 構成: https://buddy-shop.jp/ / https://lypo-c.shop/
+- Next.js static export: https://nextjs.org/docs/app/guides/static-exports
+- GitHub Pages Actions: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
+参考サイトから文章・画像・ソースは複製していません。素材の再利用許諾は付与していません。
