@@ -242,31 +242,13 @@ h3 {
   width: 100%;
   height: auto;
 }
-.hero-action {
-  position: absolute;
-  left: 19.7%;
-  top: 68.5%;
-}
-.hero-action .button {
-  min-height: 47px;
-  padding: 11px 31px;
-  font-size: 13px;
-  border-color: var(--accent);
-  color: var(--ink);
-  background: var(--accent);
-}
-.hero-action .button:hover {
-  background: var(--accent);
-  color: var(--ink);
-  border-color: var(--ink);
-}
 .hero-caption {
   position: absolute;
   bottom: 30px;
   left: 4.2%;
   right: 4.2%;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   color: var(--ink);
   font-family: Arial, sans-serif;
   font-size: 10px;
@@ -861,9 +843,6 @@ h3 {
     object-fit: cover;
     object-position: center;
   }
-  .hero-action {
-    top: 69%;
-  }
   .daily-section {
     padding-inline: max(7.3%, calc((100% - 1366px) / 2));
   }
@@ -1021,24 +1000,13 @@ h3 {
     font-size: 14px;
   }
   .hero {
-    padding-bottom: 75px;
+    padding-bottom: 0;
     background: var(--white);
   }
   .hero-image {
     width: 100%;
     height: auto;
     min-height: 0;
-  }
-  .hero-action {
-    position: static;
-    display: flex;
-    justify-content: center;
-    margin-top: 6px;
-  }
-  .hero-action .button {
-    min-height: 43px;
-    padding: 9px 26px;
-    font-size: 12px;
   }
   .hero-caption {
     bottom: 18px;
@@ -1347,8 +1315,7 @@ h3 {
 .mobile-nav a,
 .product-tags span,
 .product-kana,
-.button,
-.hero-action .button {
+.button {
   font-size: 0.875rem;
 }
 @media (max-width: 760px) {

@@ -17,13 +17,7 @@ export default function Home() {
           height="768"
           fetchPriority="high"
         />
-        <div className="hero-action">
-          <Link className="button button-outline" href="/products/lipo-plus/">
-            LIPO PLUSを知る
-          </Link>
-        </div>
         <div className="hero-caption">
-          <span>VITAMIN C, FOR YOUR EVERYDAY.</span>
           <span className="scroll-label">
             SCROLL <i />
           </span>
