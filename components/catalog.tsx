@@ -4,6 +4,7 @@ import Link from "@/components/transition-link";
 import { useState } from "react";
 import { products, Product } from "@/lib/catalog";
 import { ProductPhoto } from "@/components/product-photo";
+import { formatYen } from "@/lib/product-detail";
 
 export function ProductVisual({ product }: { product: Product }) {
   return (
@@ -35,7 +36,11 @@ export function ProductCard({ product }: { product: Product }) {
           <h2>{product.name}</h2>
           <p>{product.introduction}</p>
           <div className="catalog-card-bottom">
-            <span>価格は準備中</span>
+            <span>
+              {product.referencePrice
+                ? `参考価格 ${formatYen(product.referencePrice)}（税込）`
+                : "価格は準備中"}
+            </span>
             <span className="underlined-label">商品を見る</span>
           </div>
         </div>

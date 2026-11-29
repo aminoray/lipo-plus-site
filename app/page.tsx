@@ -138,19 +138,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="daily-section section-shell">
-        <span className="eyebrow">WITH YOUR EVERYDAY</span>
-        <div className="daily-heading">
-          <h2>
-            何気ない日々を、
-            <br />
-            大切にしたくなる。
-          </h2>
-          <p>
-            忙しい日も、ひと息つく日も。
-            <br />
-            自分と向き合う、小さなきっかけに。
-          </p>
+      <section
+        className="daily-section section-shell"
+        aria-labelledby="daily-title"
+      >
+        <div className="daily-copy">
+          <span className="eyebrow">WITH YOUR EVERYDAY</span>
+          <div className="daily-heading">
+            <h2 id="daily-title">
+              何気ない日々を、
+              <br />
+              大切にしたくなる。
+            </h2>
+            <p>
+              忙しい日も、ひと息つく日も。
+              <br />
+              自分と向き合う、小さなきっかけに。
+            </p>
+          </div>
+        </div>
+        <div className="daily-photo lifestyle-photo">
+          <img
+            src={assetPath("/images/lifestyle/quiet-morning.png")}
+            alt="自然光が差し込むリネンのカーテンと、木のテーブルに置かれた本と陶器のカップ"
+            width="1536"
+            height="1024"
+            loading="lazy"
+          />
         </div>
       </section>
 
@@ -184,13 +198,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="closing-section">
-        <h2>
-          <Typewriter text="続けたくなる、ビタミンC。" />
-        </h2>
-        <Link href="/products/" className="button button-solid">
-          商品一覧を見る
-        </Link>
+      <section className="closing-section closing-with-photo">
+        <div className="closing-photo lifestyle-photo">
+          <img
+            src={assetPath("/images/lifestyle/sunlit-terrace.png")}
+            alt="木漏れ日が落ちる石のテーブルと、白いリネンに添えられた水のグラス"
+            width="1536"
+            height="1024"
+            loading="lazy"
+          />
+        </div>
+        <div className="closing-copy">
+          <h2>
+            <Typewriter text="続けたくなる、ビタミンC。" />
+          </h2>
+          <Link href="/products/" className="button button-solid">
+            商品一覧を見る
+          </Link>
+        </div>
       </section>
     </main>
   );

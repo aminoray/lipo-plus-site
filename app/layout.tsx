@@ -12,6 +12,7 @@ import "./pages.css";
 import "./about.css";
 import "./editorial.css";
 import "./support.css";
+import "./product-detail.css";
 import "./motion.css";
 
 export const metadata: Metadata = {

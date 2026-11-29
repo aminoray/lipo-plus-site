@@ -6,6 +6,10 @@ import { ProductCard, ProductVisual } from "@/components/catalog";
 import { PurchasePanel } from "@/components/purchase-panel";
 import { ProductGallery } from "@/components/product-gallery";
 import { ReviewSlider } from "@/components/motion/review-slider";
+import {
+  ProductHighlights,
+  ProductDetailContent,
+} from "@/components/product-detail-content";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -60,7 +64,7 @@ export default async function ProductPage({
             </>
           )}
         </div>
-        <section className="detail-copy">
+        <section className="detail-copy" id="purchase">
           <span className="eyebrow">{product.label}</span>
           <h1>LIPO PLUS</h1>
           <p className="product-subtitle">
@@ -68,54 +72,78 @@ export default async function ProductPage({
           </p>
           <h2>{product.occasion}</h2>
           <p className="detail-description">{product.introduction}</p>
+          {product.slug === "lipo-plus" && <ProductHighlights />}
           <PurchasePanel key={product.slug} product={product} />
         </section>
       </div>
       <nav className="product-section-nav" aria-label="商品ページ内メニュー">
+        {product.slug === "lipo-plus" && (
+          <>
+            <a href="#features">商品の特徴</a>
+            <a href="#technology">リポソーム</a>
+            <a href="#how-to">飲み方</a>
+          </>
+        )}
         <a href="#information">商品情報</a>
+        {product.slug === "lipo-plus" && (
+          <a href="#purchase-guide">購入プラン</a>
+        )}
         <a href="#reviews">レビュー</a>
         <a href="#press">雑誌掲載</a>
+        {product.slug === "lipo-plus" && <a href="#product-faq">FAQ</a>}
       </nav>
-      <section className="product-information" id="information">
-        <span className="eyebrow">PRODUCT INFORMATION</span>
-        <h2>商品情報</h2>
-        <dl>
-          <div>
-            <dt>商品名</dt>
-            <dd>{product.name}</dd>
-          </div>
-          <div>
-            <dt>{product.category === "supplement" ? "入り数" : "仕様"}</dt>
-            <dd>{product.quantity}</dd>
-          </div>
-          {product.category === "supplement" ? (
-            <>
+      {product.slug === "lipo-plus" ? (
+        <ProductDetailContent />
+      ) : (
+        <>
+          <section className="product-information" id="information">
+            <span className="eyebrow">PRODUCT INFORMATION</span>
+            <h2>商品情報</h2>
+            <dl>
               <div>
-                <dt>商品カテゴリー</dt>
-                <dd>リポソームビタミンCサプリ</dd>
+                <dt>商品名</dt>
+                <dd>{product.name}</dd>
               </div>
               <div>
-                <dt>原材料・栄養成分・お召し上がり方</dt>
-                <dd>
-                  原材料・栄養成分は準備中。
-                  <Link className="text-link" href="/c-lab/how-to-enjoy/">
-                    飲み方はこちら
-                  </Link>
-                </dd>
+                <dt>{product.category === "supplement" ? "入り数" : "仕様"}</dt>
+                <dd>{product.quantity}</dd>
               </div>
-            </>
-          ) : (
-            <div>
-              <dt>素材・サイズ・セット内容</dt>
-              <dd>正式な商品情報を確認のうえ掲載予定</dd>
-            </div>
-          )}
-          <div>
-            <dt>価格・送料・販売条件</dt>
-            <dd>準備中</dd>
-          </div>
-        </dl>
-      </section>
+              {product.category === "supplement" ? (
+                <>
+                  <div>
+                    <dt>商品カテゴリー</dt>
+                    <dd>リポソームビタミンCサプリ</dd>
+                  </div>
+                  <div>
+                    <dt>原材料・栄養成分・お召し上がり方</dt>
+                    <dd>
+                      <Link
+                        className="text-link"
+                        href="/products/lipo-plus/#information"
+                      >
+                        LIPO PLUSの原材料・栄養成分はこちら
+                      </Link>
+                      。入り数ごとの仕様は確認中です。
+                      <Link className="text-link" href="/c-lab/how-to-enjoy/">
+                        飲み方はこちら
+                      </Link>
+                    </dd>
+                  </div>
+                </>
+              ) : (
+                <div>
+                  <dt>素材・サイズ・セット内容</dt>
+                  <dd>正式な商品情報を確認のうえ掲載予定</dd>
+                </div>
+              )}
+              <div>
+                <dt>価格・送料・販売条件</dt>
+                <dd>準備中</dd>
+              </div>
+            </dl>
+          </section>
+        </>
+      )}
       <section
         className={`product-editorial-section${product.slug === "lipo-plus" ? " has-voices" : ""}`}
         id="reviews"

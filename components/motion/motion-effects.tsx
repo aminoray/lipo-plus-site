@@ -7,7 +7,7 @@ import { useReducedMotion } from "./use-reduced-motion";
 gsap.registerPlugin(ScrollTrigger);
 
 const fadeSelector =
-  ".intro-copy p,.intro-photograph,.product-description,.product-visual,.daily-heading > p,.inner-page-heading > p,.magazine-heading p,.article-heading > p,.article-cover,.about-prose > p,.about-principle-photo,.liposome-figure,.about-belief-label > p,.ambassador-introduction > p,.social-instagram > img,.support-section > p";
+  ".intro-copy p,.intro-photograph,.product-description,.product-visual,.daily-heading > p,.lifestyle-photo,.product-story-image,.product-story-copy > p,.inner-page-heading > p,.magazine-heading p,.article-heading > p,.article-cover,.about-prose > p,.about-principle-photo,.liposome-figure,.about-belief-label > p,.ambassador-introduction > p,.social-instagram > img,.support-section > p";
 const groupSelector =
   ".catalog-grid,.magazine-grid,.about-explore-grid,.guide-link-grid,.ambassador-grid";
 

@@ -487,8 +487,7 @@ h3 {
 .daily-section {
   max-width: none;
   background: var(--surface);
-  padding-top: 92px;
-  padding-bottom: 0;
+  padding-block: 92px;
   overflow: hidden;
 }
 .daily-heading {
@@ -1076,7 +1075,7 @@ h3 {
     bottom: 21px;
   }
   .daily-section {
-    padding-top: 60px;
+    padding-block: 60px;
   }
   .daily-heading {
     display: block;

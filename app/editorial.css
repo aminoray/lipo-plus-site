@@ -1,4 +1,82 @@
 /* Live hero typography and the brand's editorial pages. */
+.daily-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+}
+.daily-copy {
+  min-width: 0;
+}
+.daily-section .daily-heading {
+  display: block;
+}
+.daily-section .daily-heading p {
+  margin: 28px 0 0;
+}
+.daily-section .daily-heading h2 {
+  font-size: clamp(25px, 2.5vw, 38px);
+  letter-spacing: 0.06em;
+}
+.lifestyle-photo {
+  overflow: hidden;
+  background: var(--surface);
+}
+.lifestyle-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.daily-photo {
+  aspect-ratio: 5 / 4;
+}
+.daily-photo img {
+  object-position: 48% center;
+}
+.closing-section.closing-with-photo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  align-items: stretch;
+  text-align: center;
+}
+.closing-photo {
+  min-height: 390px;
+}
+.closing-copy {
+  padding: 64px 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.closing-with-photo .closing-copy h2 {
+  font-size: clamp(23px, 2.1vw, 32px);
+  letter-spacing: 0.04em;
+  margin: 0 0 32px;
+}
+@media (max-width: 760px) {
+  .daily-section {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .daily-section .daily-heading h2 {
+    font-size: 28px;
+  }
+  .daily-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .closing-section.closing-with-photo {
+    grid-template-columns: 1fr;
+  }
+  .closing-photo {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+  .closing-copy {
+    padding: 60px 7%;
+  }
+}
 .hero-picture {
   display: block;
 }

@@ -4,6 +4,7 @@ import Link from "@/components/transition-link";
 import { useCart } from "@/components/commerce-provider";
 import { getProduct, MAX_QUANTITY } from "@/lib/catalog";
 import { ProductVisual } from "@/components/catalog";
+import { formatYen } from "@/lib/product-detail";
 
 export function ShoppingSteps({ active }: { active: "cart" | "checkout" }) {
   return (
@@ -57,7 +58,11 @@ export function CartContent({ checkout = false }: { checkout?: boolean }) {
                 <Link href={`/products/${item.slug}/`}>
                   <h2>{product.name}</h2>
                 </Link>
-                <p className="quiet-note">価格は準備中</p>
+                <p className="quiet-note">
+                  {product.referencePrice
+                    ? `公式ショップ参考価格 ${formatYen(product.referencePrice)}（税込・1箱）`
+                    : "価格は準備中"}
+                </p>
                 {checkout ? (
                   <p>数量：{item.quantity}</p>
                 ) : (
@@ -102,8 +107,8 @@ export function CartContent({ checkout = false }: { checkout?: boolean }) {
             <dd>{cart.count}点</dd>
           </div>
           <div>
-            <dt>商品合計</dt>
-            <dd>価格未設定</dd>
+            <dt>お支払い総額</dt>
+            <dd>本公開時に確定</dd>
           </div>
           <div>
             <dt>送料</dt>

@@ -1,3 +1,5 @@
+import { lipoPlusReference } from "@/lib/product-detail";
+
 export type Product = {
   slug: string;
   name: string;
@@ -6,11 +8,13 @@ export type Product = {
   quantity: string;
   introduction: string;
   occasion: string;
+  referencePrice?: number;
 };
 
 export const products: Product[] = [
   {
     slug: "lipo-plus",
+    referencePrice: lipoPlusReference.regularPrice,
     name: "LIPO PLUS 30本入り",
     label: "30 STICKS",
     category: "supplement",

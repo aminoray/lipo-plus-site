@@ -4,6 +4,7 @@ import Link from "@/components/transition-link";
 import { useState } from "react";
 import { MAX_QUANTITY, Product, products } from "@/lib/catalog";
 import { useCart } from "@/components/commerce-provider";
+import { formatYen } from "@/lib/product-detail";
 
 export function PurchasePanel({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -15,8 +16,14 @@ export function PurchasePanel({ product }: { product: Product }) {
   return (
     <div className="purchase-panel">
       <div className="purchase-price">
-        <span>販売価格</span>
-        <strong>準備中</strong>
+        <span>
+          {product.referencePrice ? "公式ショップ参考価格（税込）" : "販売価格"}
+        </span>
+        <strong>
+          {product.referencePrice
+            ? formatYen(product.referencePrice)
+            : "準備中"}
+        </strong>
       </div>
       {product.category === "supplement" && (
         <div className="pack-options" aria-label="入り数を選ぶ">
