@@ -10,8 +10,11 @@ export function Footer() {
         <p>続けたくなる、ビタミンC。</p>
       </div>
       <div className="footer-links">
-        <Link href="/#about">LIPO PLUSについて</Link>
-        <Link href="/products/lipo-plus/">商品紹介</Link>
+        <Link href="/about/">LIPO PLUSについて</Link>
+        <Link href="/products/">商品一覧</Link>
+        <Link href="/ambassadors/">アンバサダー</Link>
+        <Link href="/account/">会員ページ</Link>
+        <Link href="/contact/">お問い合わせ</Link>
         <Link href="/#faq">よくあるご質問</Link>
         <Link href="/guide/">お買い物ガイド</Link>
       </div>

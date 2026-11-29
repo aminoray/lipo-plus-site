@@ -10,7 +10,9 @@
   --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
-.nowrap { white-space: nowrap; }
+.nowrap {
+  white-space: nowrap;
+}
 * {
   box-sizing: border-box;
 }

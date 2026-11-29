@@ -52,6 +52,9 @@ export default function Home() {
               続けたくなるビタミンCを。
             </p>
           </div>
+          <Link href="/about/" className="text-link home-more">
+            LIPO PLUSの想いを読む
+          </Link>
         </div>
         <div className="philosophy-art" aria-hidden="true">
           <span className="art-caption">
@@ -79,7 +82,9 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">OUR PRODUCT</span>
-            <h2>あなたの毎日に、<span className="nowrap">LIPO PLUS。</span></h2>
+            <h2>
+              あなたの毎日に、<span className="nowrap">LIPO PLUS。</span>
+            </h2>
           </div>
           <span className="section-note">シンプルに、自分らしく。</span>
         </div>
@@ -107,6 +112,9 @@ export default function Home() {
               商品について詳しく見る
             </Link>
             <p className="quiet-note">販売情報は、順次ご案内します。</p>
+            <Link href="/products/" className="text-link home-more">
+              すべての商品を見る
+            </Link>
           </div>
         </div>
       </section>
@@ -156,8 +164,8 @@ export default function Home() {
       <section className="closing-section">
         <span className="eyebrow">EVERYDAY, A LITTLE PLUS.</span>
         <h2>続けたくなる、ビタミンC。</h2>
-        <Link href="/products/lipo-plus/" className="button button-solid">
-          LIPO PLUSを見る
+        <Link href="/products/" className="button button-solid">
+          商品一覧を見る
         </Link>
       </section>
     </main>

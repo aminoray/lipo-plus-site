@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site-content";
+import { usePathname } from "next/navigation";
+import { useCart } from "@/components/commerce-provider";
 
 export function BagIcon() {
   return (
@@ -24,6 +26,8 @@ export function BagIcon() {
 }
 
 export function Header() {
+  const pathname = usePathname();
+  const { count } = useCart();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -36,7 +40,7 @@ export function Header() {
       }
     };
     const onResize = () => {
-      if (window.innerWidth > 760) setOpen(false);
+      if (window.innerWidth > 1100) setOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onResize);
@@ -63,15 +67,60 @@ export function Header() {
         </Link>
         <nav aria-label="メインナビゲーション" className="desktop-nav">
           {site.navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={
+                pathname.startsWith(item.href.replace(/\/$/, ""))
+                  ? "page"
+                  : undefined
+              }
+            >
               {item.label}
             </Link>
           ))}
         </nav>
-        <Link href="/products/lipo-plus/" className="header-shop" aria-label="商品を見る">
-          <BagIcon />
-          <span>商品を見る</span>
-        </Link>
+        <div className="header-actions">
+          <Link
+            href="/account/"
+            className="header-icon-link"
+            aria-label="会員ページ"
+            onClick={() => setOpen(false)}
+          >
+            <svg
+              width="20"
+              height="22"
+              viewBox="0 0 22 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="11"
+                cy="7"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M3 22v-2a8 8 0 0 1 16 0v2"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+            </svg>
+            <span>会員ページ</span>
+          </Link>
+          <Link
+            href="/cart/"
+            className="header-icon-link"
+            aria-label={`カート（${count}点）`}
+            onClick={() => setOpen(false)}
+          >
+            <BagIcon />
+            <span className="cart-count" aria-hidden="true">
+              {count}
+            </span>
+          </Link>
+        </div>
         <button
           className="menu-toggle"
           ref={toggle}
@@ -92,13 +141,21 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={
+                pathname.startsWith(item.href.replace(/\/$/, ""))
+                  ? "page"
+                  : undefined
+              }
               onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/products/lipo-plus/" onClick={() => setOpen(false)}>
-            商品詳細を見る
+          <Link href="/account/" onClick={() => setOpen(false)}>
+            会員ページ
+          </Link>
+          <Link href="/cart/" onClick={() => setOpen(false)}>
+            カート（{count}）
           </Link>
         </nav>
       </header>

@@ -14,9 +14,10 @@ export const site = {
     checkoutUrl: null,
   },
   navigation: [
-    { label: "LIPO PLUSについて", href: "/#about" },
-    { label: "商品紹介", href: "/#product" },
-    { label: "よくあるご質問", href: "/#faq" },
+    { label: "LIPO PLUSについて", href: "/about/" },
+    { label: "商品一覧", href: "/products/" },
+    { label: "アンバサダー", href: "/ambassadors/" },
+    { label: "お問い合わせ", href: "/contact/" },
   ],
   faq: [
     {

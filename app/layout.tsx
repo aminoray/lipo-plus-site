@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { site } from "@/lib/site-content";
+import { CommerceProvider } from "@/components/commerce-provider";
 import "./globals.css";
+import "./pages.css";
 
 export const metadata: Metadata = {
   title: {
@@ -22,9 +24,11 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           本文へスキップ
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <CommerceProvider>
+          <Header />
+          {children}
+          <Footer />
+        </CommerceProvider>
       </body>
     </html>
   );
