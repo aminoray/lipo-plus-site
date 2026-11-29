@@ -8,6 +8,7 @@ import "./globals.css";
 import "./pages.css";
 import "./about.css";
 import "./editorial.css";
+import "./support.css";
 
 export const metadata: Metadata = {
   title: {

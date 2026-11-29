@@ -95,7 +95,12 @@ export default async function ProductPage({
               </div>
               <div>
                 <dt>原材料・栄養成分・お召し上がり方</dt>
-                <dd>正式な商品情報を確認のうえ掲載予定</dd>
+                <dd>
+                  原材料・栄養成分は準備中。
+                  <Link className="text-link" href="/c-lab/how-to-enjoy/">
+                    飲み方はこちら
+                  </Link>
+                </dd>
               </div>
             </>
           ) : (
@@ -133,23 +138,14 @@ export default async function ProductPage({
       <section className="product-editorial-section" id="press">
         <div>
           <span className="eyebrow">IN THE PRESS</span>
-          <h2>雑誌掲載</h2>
+          <h2>メディア掲載</h2>
         </div>
-        <div className="press-preview">
-          <div className="press-cover" aria-hidden="true">
-            <span>LIPO PLUS</span>
-            <strong>PRESS</strong>
-            <i>COMING SOON</i>
-          </div>
-          <div>
-            <h3>掲載情報を準備しています。</h3>
-            <p>
-              掲載誌名・発売号・掲載内容を、確認できた情報に基づいてご紹介します。
-            </p>
-            <span className="quiet-note">
-              掲載実績を示す画像ではありません。
-            </span>
-          </div>
+        <div className="product-press-note">
+          <h3>LIPO PLUSが「美ST」9月号に掲載。</h3>
+          <p>雑誌・Webメディアでのブランド掲載情報をご紹介します。</p>
+          <Link href="/media/" className="text-link">
+            メディア掲載一覧へ →
+          </Link>
         </div>
       </section>
       <section className="related-products">

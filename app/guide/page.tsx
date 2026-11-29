@@ -1,50 +1,79 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
+import { PageHeading } from "@/components/page-heading";
+import { policyLinks } from "@/lib/navigation";
 export const metadata: Metadata = { title: "お買い物ガイド" };
-
+const guides = [
+  {
+    title: "配送ポリシー",
+    description: "送料とお届けについて。",
+    href: "/policies/shipping/",
+  },
+  {
+    title: "定期便ご利用ガイド",
+    description: "お届けのペースやお手続きについて。",
+    href: "/subscription-guide/",
+  },
+  {
+    title: "返金ポリシー",
+    description: "返品・交換をご希望のときに。",
+    href: "/policies/refund/",
+  },
+  {
+    title: "よくある質問",
+    description: "商品やお買い物に関する疑問に。",
+    href: "/faq/",
+  },
+  {
+    title: "会員ページ",
+    description: "会員サービスのご案内。",
+    href: "/account/",
+  },
+  {
+    title: "LIPO PLUSの飲み方",
+    description: "暮らしに合わせた、取り入れ方。",
+    href: "/c-lab/how-to-enjoy/",
+  },
+];
 export default function Guide() {
   return (
-    <main id="main" className="guide-page section-shell">
-      <nav className="breadcrumbs" aria-label="パンくず">
-        <Link href="/">HOME</Link>
-        <span>/</span>
-        <span>お買い物ガイド</span>
-      </nav>
-      <span className="eyebrow">SHOPPING GUIDE</span>
-      <h1>お買い物ガイド</h1>
-      <p className="guide-intro">
-        新しいオンラインストアを準備しています。
-        <br />
-        現在はデザインプレビューのため、ご注文・お支払いはできません。
+    <main id="main" className="inner-page support-page section-shell">
+      <PageHeading
+        label="SHOPPING GUIDE"
+        title="お買い物ガイド"
+        description="はじめての方も、いつもの方も。気になることはこちらから。"
+      />
+      <p className="support-notice">
+        新しいオンラインストアを準備しています。現在はデザインプレビューのため、ご注文・お支払いはできません。
       </p>
-      <div className="guide-items">
-        <section>
-          <h2>お支払いについて</h2>
-          <p>
-            Amazon
-            Payの導入を予定しています。利用できるお支払い方法とご利用条件は、本公開時にご案内します。
-          </p>
-        </section>
-        <section>
-          <h2>配送・送料について</h2>
-          <p>
-            配送エリア、送料、お届け日数は、正式な販売条件を確認のうえ掲載します。
-          </p>
-        </section>
-        <section>
-          <h2>返品・キャンセルについて</h2>
-          <p>返品・交換・キャンセルの条件は、本公開時にご案内します。</p>
-        </section>
-        <section>
-          <h2>運営情報について</h2>
-          <p>
-            お問い合わせ先、特定商取引法に基づく表記、プライバシーポリシーは、本公開に向けて準備中です。
-          </p>
-        </section>
+      <div className="guide-link-grid">
+        {guides.map((guide) => (
+          <Link href={guide.href} key={guide.href}>
+            <h2>{guide.title}</h2>
+            <p>{guide.description}</p>
+            <span aria-hidden="true">→</span>
+          </Link>
+        ))}
       </div>
-      <Link className="button button-outline" href="/">
-        トップページに戻る
+      <section className="support-section">
+        <h2>お支払いについて</h2>
+        <p>
+          Amazon
+          Payの導入を予定しています。利用可能な決済方法や定期便での対応は、本公開時にご案内します。
+        </p>
+      </section>
+      <section className="support-section">
+        <h2>ご利用に関する情報</h2>
+        <div className="guide-policy-links">
+          {policyLinks.map((item) => (
+            <Link key={item.href} href={item.href} className="text-link">
+              {item.label} →
+            </Link>
+          ))}
+        </div>
+      </section>
+      <Link href="/contact/" className="button button-outline">
+        お問い合わせ
       </Link>
     </main>
   );

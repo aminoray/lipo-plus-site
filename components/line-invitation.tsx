@@ -8,8 +8,12 @@ export function LineInvitation() {
     >
       <div>
         <span className="eyebrow">LIPO PLUS OFFICIAL LINE</span>
-        <h2 id="line-invitation-title">もっと身近に、LIPO PLUS。</h2>
-        <p>公式LINEアカウントの友だち追加はこちらから。</p>
+        <h2 id="line-invitation-title">
+          LINE登録で
+          <br className="line-coupon-break" />
+          1,000円OFFクーポンGET
+        </h2>
+        <p>公式LINEを友だち追加して、毎日の習慣に小さなプラスを。</p>
       </div>
       <LineFriendButton />
     </aside>

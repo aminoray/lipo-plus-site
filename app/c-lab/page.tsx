@@ -57,8 +57,8 @@ export default function MagazinePage() {
       </article>
       <MagazineBrowser />
       <p className="editorial-note">
-        C
-        Labでは、ビタミンCの一般的な栄養情報をお届けしています。参考資料は各記事に掲載しています。
+        C Labでは、ビタミンCの豆知識やLIPO
+        PLUSの飲み方をお届けしています。参考資料は各記事に掲載しています。
       </p>
     </main>
   );

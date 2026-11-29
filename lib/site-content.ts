@@ -17,14 +17,6 @@ export const site = {
     price: null,
     checkoutUrl: null,
   },
-  navigation: [
-    { label: "About", href: "/about/" },
-    { label: "商品一覧", href: "/products/" },
-    { label: "アンバサダー", href: "/ambassadors/" },
-    { label: "C Lab", href: "/c-lab/" },
-    { label: "お知らせ", href: "/news/" },
-    { label: "お問い合わせ", href: "/contact/" },
-  ],
   faq: [
     {
       question: "LIPO PLUSは、どんな商品ですか？",

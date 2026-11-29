@@ -15,6 +15,52 @@ export type MagazineArticle = {
 
 export const magazineArticles: MagazineArticle[] = [
   {
+    slug: "how-to-enjoy",
+    title: "LIPO PLUSの飲み方。暮らしに合う、ひと口を。",
+    featureTitleLines: ["LIPO PLUSの飲み方。", "暮らしに合う、ひと口を。"],
+    category: "飲み方ガイド",
+    date: "2026-11-29",
+    description:
+      "そのままでも、ドリンクに混ぜても。毎日に取り入れやすい、LIPO PLUSの基本の飲み方をご紹介します。",
+    image: "/images/products/powder-detail.jpg",
+    imageAlt: "LIPO PLUSのスティックからグラスに注ぐ粉末",
+    sections: [
+      {
+        heading: "まずは、お召し上がりの目安を。",
+        paragraphs: [
+          "現在の公式商品案内では、1日1〜2包を目安にお召し上がりいただくよう案内しています。お手元の製品の表示を確認し、記載された目安量と注意事項に従ってお召し上がりください。",
+        ],
+      },
+      {
+        heading: "そのまま、すっきりレモン味を。",
+        paragraphs: [
+          "LIPO PLUSは粉末タイプ。水に溶かさず、そのままお召し上がりいただけます。すっきりしたレモン味を楽しめる、シンプルな取り入れ方です。",
+        ],
+      },
+      {
+        heading: "水や、お好みのドリンクと一緒に。",
+        paragraphs: [
+          "水やお好みのドリンクに混ぜて飲むこともできます。いつもの一杯と合わせて、自分に合う飲み方を見つけてみてください。",
+        ],
+      },
+      {
+        heading: "毎日の習慣に、持ち歩けるひと包。",
+        paragraphs: [
+          "1包ずつの個包装なので、外出や旅行にも持っていきやすい形です。日々の食事を大切にしながら、暮らしの中に取り入れてみてください。",
+        ],
+      },
+    ],
+    takeaway:
+      "そのままでも、ドリンクに混ぜても。お手元の製品表示を確かめて、自分に合う飲み方で。",
+    sources: [
+      {
+        label:
+          "東京サプリメントラボ公式ショップ｜LIPO PLUS 商品案内・お召し上がりかた",
+        url: "https://tokyo-s-labo.com/products/lipo-plus-c-1500",
+      },
+    ],
+  },
+  {
     slug: "vitamin-c-foods",
     title: "ビタミンCは、レモンだけじゃない。",
     featureTitleLines: ["ビタミンCは、", "レモンだけじゃない。"],

@@ -154,6 +154,9 @@ export default function Home() {
           <span className="eyebrow">QUESTIONS & ANSWERS</span>
           <h2>よくあるご質問</h2>
           <p>はじめての方へ。</p>
+          <Link href="/faq/" className="text-link home-more">
+            よくある質問をすべて見る →
+          </Link>
         </div>
         <div className="faq-list">
           {site.faq.map((item) => (

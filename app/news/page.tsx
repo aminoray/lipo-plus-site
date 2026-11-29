@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { NewsList } from "@/components/news-list";
 
@@ -15,6 +16,9 @@ export default function NewsPage() {
         description="LIPO PLUSの新しいこと、これからのこと。"
       />
       <NewsList />
+      <Link href="/media/" className="text-link home-more">
+        メディア掲載情報はこちら →
+      </Link>
     </main>
   );
 }

@@ -1013,13 +1013,13 @@ input[readonly] {
     position: absolute;
     left: 0;
     right: 0;
-    top: 96px;
+    top: 72px;
     padding: 15px 7% 25px;
     background: var(--paper);
     box-shadow: 0 18px 30px rgb(207 199 184 / 30%);
     flex-direction: column;
     border-top: 1px solid var(--line);
-    max-height: calc(100dvh - 96px);
+    max-height: calc(100dvh - 72px);
     overflow-y: auto;
   }
   .mobile-nav a {
@@ -1095,8 +1095,8 @@ input[readonly] {
     width: 36px;
   }
   .mobile-nav:not([hidden]) {
-    top: 78px;
-    max-height: calc(100dvh - 78px);
+    top: 72px;
+    max-height: calc(100dvh - 72px);
   }
   .footer-links {
     gap: 22px 15px;

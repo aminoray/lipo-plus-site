@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site-content";
+import { navigation, policyLinks, type NavigationLink } from "@/lib/navigation";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/components/commerce-provider";
 import { BrandLogo } from "@/components/brand-logo";
@@ -31,27 +31,122 @@ export function Header() {
   const pathname = usePathname();
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+  const [group, setGroup] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const groupToggles = useRef<Record<string, HTMLButtonElement | null>>({});
+  const closeMenus = () => {
+    setOpen(false);
+    setGroup(null);
+  };
 
   useEffect(() => {
-    if (!open) return;
+    setOpen(false);
+    setGroup(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open && !group) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (document.querySelector("dialog[open]")) return;
       if (event.key === "Escape") {
-        setOpen(false);
-        toggle.current?.focus();
+        if (group) {
+          groupToggles.current[
+            `${open ? "mobile" : "desktop"}-${group}`
+          ]?.focus();
+          setGroup(null);
+        } else {
+          setOpen(false);
+          toggle.current?.focus();
+        }
       }
     };
     const onResize = () => {
       if (window.innerWidth > 1100) setOpen(false);
+      setGroup(null);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) closeMenus();
     };
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
     };
-  }, [open]);
+  }, [open, group]);
+
+  const navLink = (item: NavigationLink) =>
+    item.external ? (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={closeMenus}
+      >
+        {item.label} <span aria-hidden="true">↗</span>
+        <span className="sr-only">（新しいタブで開きます）</span>
+      </a>
+    ) : (
+      <Link
+        href={item.href}
+        aria-current={
+          pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "")
+            ? "page"
+            : undefined
+        }
+        onClick={closeMenus}
+      >
+        {item.label}
+      </Link>
+    );
+
+  const navItems = (surface: "desktop" | "mobile") =>
+    navigation.map((item) => (
+      <li
+        className="nav-group"
+        key={item.href}
+        onBlur={(event) => {
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget as Node)
+          )
+            setGroup((current) => (current === item.label ? null : current));
+        }}
+      >
+        <div className="nav-group-heading">
+          {navLink(item)}
+          {item.children && (
+            <button
+              type="button"
+              className="nav-expand"
+              ref={(el) => {
+                groupToggles.current[`${surface}-${item.label}`] = el;
+              }}
+              aria-label={`${item.label}の子メニュー${group === item.label ? "を閉じる" : "を開く"}`}
+              aria-expanded={group === item.label}
+              aria-controls={`${surface}-submenu-${item.label}`}
+              onClick={() => setGroup(group === item.label ? null : item.label)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {item.children && (
+          <ul
+            className="nav-submenu"
+            id={`${surface}-submenu-${item.label}`}
+            hidden={group !== item.label}
+          >
+            {item.children.map((child) => (
+              <li key={child.href}>{navLink(child)}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ));
 
   return (
     <>
@@ -59,36 +154,24 @@ export function Header() {
         <span>DESIGN PREVIEW</span>
         <span>こちらは制作中のサイトです。ご注文はできません。</span>
       </div>
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <Link
           className="wordmark"
           href="/"
           aria-label="LIPO PLUS トップページ"
-          onClick={() => setOpen(false)}
+          onClick={closeMenus}
         >
           <BrandLogo />
         </Link>
         <nav aria-label="メインナビゲーション" className="desktop-nav">
-          {site.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={
-                pathname.startsWith(item.href.replace(/\/$/, ""))
-                  ? "page"
-                  : undefined
-              }
-            >
-              {item.label}
-            </Link>
-          ))}
+          <ul className="navigation-list">{navItems("desktop")}</ul>
         </nav>
         <div className="header-actions">
           <Link
             href="/account/"
             className="header-icon-link"
             aria-label="会員ページ"
-            onClick={() => setOpen(false)}
+            onClick={closeMenus}
           >
             <svg
               width="20"
@@ -116,7 +199,7 @@ export function Header() {
             href="/cart/"
             className="header-icon-link"
             aria-label={`カート（${count}点）`}
-            onClick={() => setOpen(false)}
+            onClick={closeMenus}
           >
             <BagIcon />
             <span className="cart-count" aria-hidden="true">
@@ -130,7 +213,10 @@ export function Header() {
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setOpen(!open);
+            setGroup(null);
+          }}
         >
           <span className={open ? "menu-lines is-open" : "menu-lines"} />
         </button>
@@ -140,27 +226,19 @@ export function Header() {
           aria-label="モバイルナビゲーション"
           hidden={!open}
         >
-          {site.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={
-                pathname.startsWith(item.href.replace(/\/$/, ""))
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/account/" onClick={() => setOpen(false)}>
+          <ul className="navigation-list">{navItems("mobile")}</ul>
+          <Link href="/account/" onClick={closeMenus}>
             会員ページ
           </Link>
-          <Link href="/cart/" onClick={() => setOpen(false)}>
+          <Link href="/cart/" onClick={closeMenus}>
             カート（{count}）
           </Link>
           <LineFriendButton />
+          <div className="mobile-policy-links">
+            {policyLinks.map((item) => (
+              <div key={item.href}>{navLink(item)}</div>
+            ))}
+          </div>
         </nav>
       </header>
     </>
