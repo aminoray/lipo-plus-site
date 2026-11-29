@@ -1,0 +1,396 @@
+/* About: an editorial brand story, with white space and natural light. */
+.about-cover {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  height: min(690px, 68vw);
+  background: var(--surface);
+  overflow: hidden;
+}
+.about-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 54%;
+  z-index: -2;
+}
+.about-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 96%),
+    rgb(255 255 255 / 82%) 28%,
+    transparent 62%
+  );
+  z-index: -1;
+}
+.about-cover-copy {
+  width: min(1366px, 100%);
+  margin: auto;
+  padding: 108px 7.3% 80px;
+}
+.about-cover h1 {
+  font:
+    116px/1.05 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+}
+.about-cover-copy > p {
+  margin-top: 35px;
+  font: 32px/1.9 var(--serif);
+  letter-spacing: 0.13em;
+}
+.about-page > .breadcrumbs {
+  font-size: 13px;
+  padding-inline: 7.3%;
+}
+.about-kicker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 19px;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.15em;
+}
+.about-kicker::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+}
+.about-page h2 {
+  font: 38px/1.9 var(--serif);
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+.about-concept {
+  padding-top: 76px;
+  padding-bottom: 120px;
+  text-align: center;
+}
+.about-concept .about-kicker {
+  align-items: center;
+}
+.about-concept h2 {
+  margin: 34px 0 38px;
+  font-size: 44px;
+}
+.about-prose {
+  font-size: 16px;
+  line-height: 2.5;
+  letter-spacing: 0.035em;
+  text-wrap: pretty;
+}
+.about-prose p + p {
+  margin-top: 27px;
+}
+.about-belief {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr;
+  gap: 9%;
+  padding-top: 95px;
+  padding-bottom: 110px;
+  position: relative;
+}
+.about-belief::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7.3%;
+  right: 7.3%;
+  height: 1px;
+  background: var(--line);
+}
+.about-belief-label {
+  padding-left: 12%;
+  padding-top: 12px;
+}
+.about-belief-label > p {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.about-belief h2 {
+  margin-bottom: 32px;
+}
+.about-product-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1680px;
+  margin: 20px auto 0;
+  background: var(--surface);
+}
+.about-product-image {
+  align-self: stretch;
+  min-width: 0;
+}
+.about-product-image .product-photo {
+  height: 100%;
+  min-height: 660px;
+  aspect-ratio: auto;
+}
+.about-product-copy {
+  padding: 70px clamp(35px, 5.2vw, 90px);
+}
+.about-product-copy h2 {
+  font-size: clamp(25px, 2.35vw, 36px);
+  margin: 28px 0 30px;
+}
+.about-product-copy .about-prose {
+  line-height: 2.3;
+}
+.about-product-copy .about-prose br {
+  display: none;
+}
+.about-reading-link {
+  display: inline-block;
+  font-size: 14px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+  transition: border-color 180ms ease;
+}
+.about-product-copy > .about-reading-link {
+  margin-top: 30px;
+}
+.about-reading-link:hover,
+.about-explore-card:hover .about-reading-link {
+  border-color: var(--accent);
+}
+.about-signature {
+  padding-top: 125px;
+  padding-bottom: 130px;
+  text-align: center;
+}
+.about-signature h2 {
+  font-size: 42px;
+}
+.about-signature > p {
+  margin-top: 36px;
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+.about-signature-logo {
+  width: 300px;
+  max-width: 80%;
+  margin: 35px auto 0;
+}
+.about-explore {
+  padding-bottom: 115px;
+}
+.about-explore-heading {
+  border-top: 1px solid var(--line);
+  padding-top: 55px;
+  margin-bottom: 38px;
+}
+.about-explore-heading h2 {
+  font-size: 30px;
+  margin-top: 23px;
+}
+.about-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+.about-explore-card {
+  display: block;
+}
+.about-explore-image {
+  overflow: hidden;
+  aspect-ratio: 2.5;
+  background: var(--surface);
+}
+.about-explore-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+.about-explore-card:hover img {
+  transform: scale(1.025);
+}
+.about-explore-card:last-child .about-explore-image img {
+  object-position: left center;
+}
+.about-explore-copy {
+  padding: 25px 0;
+}
+.about-explore-copy h3 {
+  font: 26px/1.7 var(--serif);
+  letter-spacing: 0.08em;
+}
+.about-explore-copy p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 16px;
+}
+@media (max-width: 1050px) {
+  .about-cover {
+    min-height: 560px;
+  }
+  .about-cover-copy {
+    padding-top: 100px;
+  }
+  .about-cover h1 {
+    font-size: 100px;
+  }
+  .about-cover-copy > p {
+    font-size: 29px;
+  }
+  .about-page h2 {
+    font-size: 32px;
+  }
+  .about-belief {
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 5%;
+  }
+  .about-belief-label {
+    padding-left: 0;
+  }
+  .about-belief .about-prose br {
+    display: none;
+  }
+  .about-product-copy {
+    padding: 50px 35px;
+  }
+  .about-product-copy h2 {
+    font-size: 27px;
+    letter-spacing: 0.05em;
+  }
+}
+@media (max-width: 760px) {
+  .about-cover {
+    min-height: 0;
+    height: 620px;
+  }
+  .about-cover-image {
+    object-position: 80% 65%;
+  }
+  .about-cover::before {
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 86%),
+      rgb(255 255 255 / 28%) 42%,
+      transparent 70%
+    );
+  }
+  .about-cover-copy {
+    padding: 45px 7%;
+  }
+  .about-cover h1 {
+    font-size: 82px;
+  }
+  .about-cover-copy > p {
+    font-size: 25px;
+    line-height: 1.8;
+    margin-top: 22px;
+  }
+  .about-concept {
+    padding-top: 48px;
+    padding-bottom: 75px;
+  }
+  .about-page h2 {
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    line-height: 1.9;
+  }
+  .about-concept h2 {
+    margin: 28px 0 30px;
+  }
+  .about-prose {
+    line-height: 2.35;
+    letter-spacing: 0;
+  }
+  .about-concept .about-prose {
+    max-width: 440px;
+    margin: auto;
+  }
+  .about-prose p + p {
+    margin-top: 24px;
+  }
+  .about-belief {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 60px;
+    padding-bottom: 75px;
+  }
+  .about-belief-label {
+    padding: 0;
+  }
+  .about-belief-label > p {
+    margin-top: 15px;
+  }
+  .about-belief h2 {
+    margin-bottom: 25px;
+  }
+  .about-product-story {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+  .about-product-image .product-photo {
+    min-height: 0;
+    aspect-ratio: 1.15;
+  }
+  .about-product-copy {
+    padding: 45px 7% 60px;
+  }
+  .about-product-copy h2 {
+    font-size: 28px;
+  }
+  .about-signature {
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+  .about-signature > p {
+    font-size: 16px;
+    margin-top: 28px;
+  }
+  .about-signature-logo {
+    width: 250px;
+    margin-top: 28px;
+  }
+  .about-explore {
+    padding-bottom: 60px;
+  }
+  .about-explore-heading {
+    padding-top: 40px;
+    margin-bottom: 30px;
+  }
+  .about-explore-heading h2 {
+    font-size: 26px;
+  }
+  .about-explore-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .about-explore-copy {
+    padding: 20px 0;
+  }
+  .about-explore-copy h3 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 380px) {
+  .about-concept .about-prose br {
+    display: none;
+  }
+  .about-page h2 {
+    font-size: 27px;
+  }
+  .about-cover {
+    height: 560px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-explore-image img,
+  .about-reading-link {
+    transition: none;
+  }
+}

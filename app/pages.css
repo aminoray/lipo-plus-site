@@ -80,59 +80,6 @@
   gap: 22px 30px;
 }
 
-/* About */
-.about-opening {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 8%;
-}
-.about-statement {
-  padding: 20px 0 30px 8%;
-}
-.about-statement h2 {
-  font: clamp(28px, 2.7vw, 40px) / 1.85 var(--serif);
-  margin: 28px 0 35px;
-  letter-spacing: 0.08em;
-}
-.about-statement p {
-  margin-top: 25px;
-  line-height: 2.35;
-}
-.about-art {
-  position: relative;
-  padding-bottom: 68px;
-  background: var(--sand);
-}
-.about-art-caption {
-  display: block;
-  font:
-    italic 30px/1.35 Georgia,
-    serif;
-  color: var(--muted);
-  margin: 28px 30px -32px;
-}
-.development-story {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 9%;
-  border-top: 1px solid var(--line);
-  padding-top: 95px;
-  margin-top: 105px;
-}
-.development-story h2 {
-  font: 32px/1.85 var(--serif);
-  margin-top: 26px;
-  letter-spacing: 0.07em;
-}
-.story-copy p {
-  margin-bottom: 25px;
-  line-height: 2.3;
-}
-.story-copy .story-lead {
-  font: 26px/1.9 var(--serif);
-  margin-bottom: 32px;
-}
 .story-pending {
   margin-top: 35px;
   border-top: 1px solid var(--line);
@@ -1044,21 +991,6 @@ input[readonly] {
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .about-statement {
-    padding-left: 0;
-  }
-  .about-opening {
-    gap: 5%;
-  }
-  .about-statement p {
-    font-size: 16px;
-  }
-  .about-statement br {
-    display: none;
-  }
-  .about-statement h2 br {
-    display: initial;
-  }
   .account-entry {
     gap: 5%;
   }
@@ -1115,36 +1047,11 @@ input[readonly] {
   .footer-links {
     gap: 22px 15px;
   }
-  .about-opening,
-  .development-story,
   .account-entry,
   .member-layout,
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 45px;
-  }
-  .about-statement {
-    padding: 0;
-  }
-  .about-statement h2 {
-    font-size: 30px;
-  }
-  .about-art {
-    margin-left: 5%;
-  }
-  .about-art-caption {
-    font-size: 26px;
-  }
-  .development-story {
-    margin-top: 65px;
-    padding-top: 55px;
-    gap: 30px;
-  }
-  .development-story h2 {
-    font-size: 28px;
-  }
-  .story-copy .story-lead {
-    font-size: 23px;
   }
   .inner-closing {
     padding-top: 65px;

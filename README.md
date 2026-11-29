@@ -27,7 +27,7 @@ npm run preview
 ## ページ
 
 - `/`: メインビジュアル、ブランド紹介、商品、FAQ
-- `/about/`: ブランドコンセプト・開発への想い（草案）
+- `/about/`: About — 朝の光のビジュアル、コンセプト、大切にしたいこと、商品への想い、関連ページへの導線（コピー草案）
 - `/products/`: 5商品の一覧・カテゴリー切り替え
 - `/products/lipo-plus/`: 30本入りの商品詳細
 - `/products/10-sticks/`: 10本入りの商品詳細
@@ -66,6 +66,8 @@ npm run preview
 - `lib/ambassadors.ts`: アンバサダーの名前・競技・画像・公開済みインタビューのリンク
 - `app/products/[slug]/page.tsx`: 共通の商品詳細・レビュー・雑誌掲載枠
 - `app/pages.css`: 追加ページのデザイン・レスポンシブ表示
+- `app/about.css`: Aboutの写真・タイポグラフィ・余白・レスポンシブ表示
+- `docs/about-image.md`: Aboutの画像生成プロンプト・素材の扱い
 - `components/commerce-provider.tsx`: デモカート（タブ内のsessionStorage）
 - `components/account-panel.tsx` / `components/contact-form.tsx`: 会員・お問い合わせのデモ
 - `public/images/lipo-plus-hero.png`: 提供されたメインビジュアル
@@ -82,7 +84,7 @@ npm run preview
 
 30本・10本はユーザー指定に基づき、「3方お試し」は暫定的に「3本お試し」と解釈しています。価格、ギフトのセット内容、ショッパーの仕様、摂取目安、送料、返品条件、運営者情報は未確定です。商品写真は共通の参考画像、ギフト・ショッパーはCSSで作った仮イメージです。
 
-Aboutのコンセプトと開発への想いは草案です。開発背景・技術的な優位性・開発者の経歴などは捏造せず、正式な情報を受けて追記します。レビュー、星評価、雑誌名・掲載号、推薦コメントなど、未確認の実績は掲載していません。
+Aboutのコンセプトと商品への想いは草案です。朝の光・水のグラスの画像は内蔵画像生成ツールで制作したブランドイメージで、実際の製品写真・摂取方法を示すものではありません。開発背景・技術的な優位性・開発者の経歴などは捏造せず、正式な情報を受けて追記します。レビュー、星評価、雑誌名・掲載号、推薦コメントなど、未確認の実績は掲載していません。
 
 アンバサダーの5名の名前・英語表記・競技・写真は、ユーザー指定の東京サプリメントラボ公式アンバサダーページで2026-11-29に確認した内容です。バナーにはユーザー添付画像を加工せず使用し、個別写真は公式ページのCDNから取得してローカル配信しています。元ページでリンクが公開されている竹田嶺さんのインタビューのみ、外部リンクを設けています。プロフィールの経歴・戦績・推薦コメントは追加していません。
 
@@ -91,6 +93,7 @@ make shop等への移行時には、デザイン・画像・コンテンツを�
 ## 参考
 
 - 構成: https://buddy-shop.jp/ / https://lypo-c.shop/
+- Aboutの構成・世界観: https://buddy-shop.jp/pages/about-us （写真とブランドメッセージを中心に読ませ、最後に関連ページへつなぐ流れを参考。文章・写真は流用していません）
 - アンバサダー掲載情報・個別写真（ユーザー指定）: https://tokyo-s-labo.com/blogs/ambassadors
 - Next.js static export: https://nextjs.org/docs/app/guides/static-exports
 - GitHub Pages Actions: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages

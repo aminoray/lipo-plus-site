@@ -5,6 +5,7 @@ import { site } from "@/lib/site-content";
 import { CommerceProvider } from "@/components/commerce-provider";
 import "./globals.css";
 import "./pages.css";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: {
