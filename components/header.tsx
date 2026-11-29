@@ -68,7 +68,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/products/lipo-plus/" className="header-shop">
+        <Link href="/products/lipo-plus/" className="header-shop" aria-label="商品を見る">
           <BagIcon />
           <span>商品を見る</span>
         </Link>
