@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/catalog";
 import { ProductCard, ProductVisual } from "@/components/catalog";
 import { PurchasePanel } from "@/components/purchase-panel";
+import { ProductGallery } from "@/components/product-gallery";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,10 +40,24 @@ export default async function ProductPage({
       </nav>
       <div className="product-detail-grid">
         <div className="detail-visual-wrapper">
-          <ProductVisual product={product} />
-          <p className="quiet-note image-caption">
-            画像は参考イメージです。正式な写真に順次差し替えます。
-          </p>
+          {product.category === "supplement" ? (
+            <>
+              <ProductGallery />
+              {product.slug !== "lipo-plus" && (
+                <p className="quiet-note image-caption">
+                  商品写真はLIPO
+                  PLUSの共通イメージです。入り数ごとのパッケージではありません。
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <ProductVisual product={product} />
+              <p className="quiet-note image-caption">
+                画像は参考イメージです。正式な写真に順次差し替えます。
+              </p>
+            </>
+          )}
         </div>
         <section className="detail-copy">
           <span className="eyebrow">{product.label}</span>

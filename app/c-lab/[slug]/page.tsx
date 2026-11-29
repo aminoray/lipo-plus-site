@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { magazineArticles, formatEditorialDate } from "@/lib/magazine";
 import { MagazineCard, MagazineVisual } from "@/components/magazine-card";
+import { CLabLogo } from "@/components/c-lab-logo";
 
 export function generateStaticParams() {
   return magazineArticles.map(({ slug }) => ({ slug }));
@@ -39,7 +40,7 @@ export default async function MagazineArticlePage({
       <article>
         <header className="article-heading">
           <Link className="clab-wordmark article-imprint" href="/c-lab/">
-            C Lab
+            <CLabLogo compact />
           </Link>
           <div className="editorial-meta">
             <span>{article.category}</span>

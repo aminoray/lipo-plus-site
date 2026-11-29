@@ -5,9 +5,9 @@ export function ProductPhoto({ className = "" }: { className?: string }) {
     <div className={`product-photo ${className}`}>
       <img
         src={assetPath(site.product.image)}
-        alt="LIPO PLUSの白とゴールドのパッケージ"
-        width="1366"
-        height="768"
+        alt="ガラスの器とともに並ぶLIPO PLUSのパッケージ"
+        width="1920"
+        height="1080"
         loading="lazy"
       />
     </div>

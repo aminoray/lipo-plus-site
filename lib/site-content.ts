@@ -4,13 +4,14 @@ export const site = {
   description:
     "毎日に、小さなプラスを。LIPO PLUS（リポプラス）の新しいオンラインストアを検討するデザインプレビューです。",
   heroImage: "/images/lipo-plus-hero-clean.png",
+  mobileHeroImage: "/images/lipo-plus-hero-mobile.png",
   // Replace with the confirmed official friend-add URL when available.
   line: { friendUrl: null as string | null },
   product: {
     name: "LIPO PLUS",
     japaneseName: "リポプラス",
     category: "リポソームビタミンCサプリ",
-    image: "/images/lipo-plus-hero.png",
+    image: "/images/products/product-with-glass.jpg",
     // Confirmed only from the supplied package image. No serving-size claims.
     packageLabel: "1500mg",
     price: null,

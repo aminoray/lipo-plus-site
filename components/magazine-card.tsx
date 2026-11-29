@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CLabLogo } from "@/components/c-lab-logo";
 import { assetPath } from "@/lib/site-content";
 import { formatEditorialDate, type MagazineArticle } from "@/lib/magazine";
 
@@ -24,7 +25,9 @@ export function MagazineVisual({
         />
       ) : (
         <div aria-hidden="true">
-          <span className="cover-imprint">C Lab</span>
+          <span className="cover-imprint">
+            <CLabLogo compact />
+          </span>
           <span className="cover-phrase">{article.coverText}</span>
           <span className="cover-caption">暮らしに、ビタミンCの豆知識。</span>
         </div>

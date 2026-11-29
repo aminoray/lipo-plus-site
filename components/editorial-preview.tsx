@@ -2,6 +2,7 @@ import Link from "next/link";
 import { magazineArticles } from "@/lib/magazine";
 import { MagazineCard } from "@/components/magazine-card";
 import { NewsList } from "@/components/news-list";
+import { CLabLogo } from "@/components/c-lab-logo";
 
 export function EditorialPreview() {
   return (
@@ -13,7 +14,7 @@ export function EditorialPreview() {
         <div className="editorial-section-heading">
           <div>
             <h2 id="home-magazine-title" className="clab-wordmark">
-              C Lab
+              <CLabLogo />
             </h2>
             <p>ビタミンCを、もっと身近に。</p>
           </div>

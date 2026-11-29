@@ -45,7 +45,7 @@ npm run preview
 - `/guide/`: 販売準備中のお買い物ガイド
 - `404.html`: 見つからないページ
 
-トップはユーザー提供の文字なし写真 `lipo-plus-hero-clean.png` に、HTMLのキャッチコピーとブラウンのSVGロゴを重ねています。写真そのものは加工していません。商品部分は従来の写真の表示範囲をCSSで調整しています。背景のCモチーフはCSSによる装飾であり、成分や作用を説明する科学図ではありません。
+トップはPC用にユーザー提供の文字なし写真 `lipo-plus-hero-clean.png`、横幅600px以下では同写真を内蔵画像生成ツールで縦型に再構成した `lipo-plus-hero-mobile.png` を使います。どちらもHTMLのキャッチコピーとブラウンのSVGロゴを重ねています。商品・Aboutには新たに提供された4枚の商品写真を使用しています。
 
 正式なロゴはユーザー提供のAI内のアウトラインから抽出しています。Cマークの3パスを除き、LIPO PLUSの8文字のパスと配置を維持しています。背景透過、黒 `#000000`・白 `#FFFFFF`・オレンジ `#F1AB3F`・ブラウン `#693e1d` の4版を用意し、ヘッダーとフッターには黒版、トップのヒーローにはブラウン版を使用しています。ヘッダーのロゴは高さ32px、縦横比は維持しています。
 
@@ -69,7 +69,9 @@ npm run preview
 - `app/globals.css`: 色・余白・書体・レスポンシブ表示
 - `lib/site-content.ts`: 商品の基本情報、ナビゲーション、FAQ
 - `lib/about-content.ts`: ユーザー提供のAbout本文・段落・強調箇所
-- `components/liposome-diagram.tsx`: リポソームの一般的構造を説明するSVG模式図
+- `components/liposome-diagram.tsx`: 提供されたリポソーム説明画像と原寸表示へのリンク
+- `lib/product-images.ts` / `components/product-gallery.tsx`: 提供された商品写真と切り替え式ギャラリー
+- `components/c-lab-logo.tsx`: 提供AIから抽出したC Labロゴ
 - `lib/magazine.ts`: C Labの記事・カテゴリー・参考資料。記事を追加すると静的詳細ページと一覧が生成されます。
 - `lib/news.ts`: お知らせ本文とリンク。新しいものを先頭に追加します。
 - `app/editorial.css`: C Lab・お知らせ・LINE・ヒーロー文字・ヘッダーロゴの表示
@@ -83,9 +85,13 @@ npm run preview
 - `docs/about-image.md`: Aboutの画像生成プロンプト・素材の扱い
 - `components/commerce-provider.tsx`: デモカート（タブ内のsessionStorage）
 - `components/account-panel.tsx` / `components/contact-form.tsx`: 会員・お問い合わせのデモ
-- `public/images/lipo-plus-hero.png`: 提供されたメインビジュアル
+- `public/images/lipo-plus-hero-clean.png` / `lipo-plus-hero-mobile.png`: PC用・スマホ用ヒーロー画像
+- `public/images/products/`: 提供された商品写真4枚
+- `public/images/about/liposomal-vitamin-c.png`: 提供されたリポソームの説明画像
+- `docs/mobile-hero-image.md`: 縦型ヒーローの生成方法・最終プロンプト
+- `docs/supplied-visuals.md`: 商品写真・説明画像・C Labロゴの使用箇所と出典
 - `public/images/ambassadors/`: 提供されたアンバサダーバナー・公式掲載写真
-- `public/images/logos/`: 提供AIから抽出した文字ロゴ（黒・白・オレンジ・ブラウンのSVG）
+- `public/images/logos/`: 提供AIから抽出したLIPO PLUSの4色ロゴとC Labの2種類のSVG
 - `components/brand-logo.tsx`: ヘッダー・フッター共通の正式ロゴ
 - `.github/workflows/deploy.yml`: 自動公開設定
 

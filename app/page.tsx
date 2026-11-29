@@ -2,20 +2,29 @@ import Link from "next/link";
 import { ProductPhoto } from "@/components/product-photo";
 import { BrandLogo } from "@/components/brand-logo";
 import { EditorialPreview } from "@/components/editorial-preview";
+import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
 
 export default function Home() {
   return (
     <main id="main">
       <section className="hero" aria-labelledby="hero-heading">
-        <img
-          className="hero-image"
-          src={assetPath(site.heroImage)}
-          alt="白とゴールドのLIPO PLUSのパッケージ"
-          width="1366"
-          height="768"
-          fetchPriority="high"
-        />
+        <picture className="hero-picture">
+          <source
+            media="(max-width: 600px)"
+            srcSet={assetPath(site.mobileHeroImage)}
+            width="1024"
+            height="1536"
+          />
+          <img
+            className="hero-image"
+            src={assetPath(site.heroImage)}
+            alt="白とゴールドのLIPO PLUSのパッケージ"
+            width="1366"
+            height="768"
+            fetchPriority="high"
+          />
+        </picture>
         <h1 id="hero-heading" className="hero-brand">
           <span className="hero-tagline">{site.tagline}</span>
           <BrandLogo color="brown" />
@@ -29,42 +38,56 @@ export default function Home() {
 
       <section className="intro section-shell" id="about">
         <div className="intro-lead">
-          <span className="eyebrow">OUR PHILOSOPHY</span>
+          <span className="eyebrow">LIPO PLUSについて</span>
           <h2>
-            毎日に、
-            <br />
-            小さなプラスを。
+            <span className="nowrap">続けたくなる、</span>
+            <wbr />
+            <span className="nowrap">ビタミンC。</span>
           </h2>
           <div className="intro-copy">
             <p>
-              自分のことを、少しだけ大切にする。
+              いつまでも、健康に、美しく。
               <br />
-              そんな時間を、いつもの暮らしに。
+              自分らしく人生を楽しんでいたい。
             </p>
             <p>
-              特別な日も、何気ない日も。
+              その願いを支えるのは、毎日の小さな積み重ね。
               <br />
-              あなたの毎日に寄り添う、
+              だからこそ、自然と手が伸びる、続けたくなる習慣を。
+            </p>
+            <p>
+              安心して選べる品質。
               <br />
-              続けたくなるビタミンCを。
+              美味しく、飲みやすく、明日も続けたくなること。
+            </p>
+            <p>
+              忙しい毎日の中に、
+              <br />
+              自分を大切にする時間を。
+            </p>
+            <p>今の私も、これからの私も、大切に。</p>
+            <p>
+              LIPO PLUSは、あなたの健康と美容を支える、
+              <br />
+              一番身近な存在でありたいと考えています。
             </p>
           </div>
-          <Link href="/about/" className="text-link home-more">
-            LIPO PLUSの想いを読む
+          <Link
+            href="/about/"
+            className="text-link home-more"
+            aria-label="View more：LIPO PLUSについて詳しく読む"
+          >
+            View more <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="philosophy-art" aria-hidden="true">
-          <span className="art-caption">
-            A LITTLE PLUS,
-            <br />
-            EVERY SINGLE DAY.
-          </span>
-          <div className="vitamin-orbit">
-            <span>C</span>
-            <i className="orbit-small" />
-            <i className="orbit-tiny" />
-          </div>
-          <span className="art-foot">LIPO PLUS — VITAMIN C</span>
+        <div className="intro-photograph">
+          <img
+            src={assetPath(productImages.powder.src)}
+            alt={productImages.powder.alt}
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
         </div>
       </section>
 
@@ -81,7 +104,6 @@ export default function Home() {
         <div className="product-feature">
           <div className="product-visual">
             <ProductPhoto />
-            <span className="visual-note">LIPOSOMAL VITAMIN C</span>
           </div>
           <div className="product-copy">
             <span className="eyebrow">VITAMIN C SUPPLEMENT</span>
@@ -122,12 +144,6 @@ export default function Home() {
             <br />
             自分と向き合う、小さなきっかけに。
           </p>
-        </div>
-        <div className="daily-words">
-          <span>A moment for you.</span>
-          <span className="daily-plus" aria-hidden="true">
-            +
-          </span>
         </div>
       </section>
 

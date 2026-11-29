@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { aboutContent } from "@/lib/about-content";
 import { LiposomeDiagram } from "@/components/liposome-diagram";
+import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -12,6 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default function About() {
+  const approachPhotos = [
+    productImages.flatlay,
+    productImages.powder,
+    productImages.hand,
+  ];
   return (
     <main id="main" className="about-page">
       <section className="about-cover" aria-labelledby="about-title">
@@ -95,16 +101,26 @@ export default function About() {
           </div>
         </header>
         <div className="about-principles">
-          {aboutContent.approach.principles.map((principle) => (
+          {aboutContent.approach.principles.map((principle, index) => (
             <section
               className="about-principle"
               key={principle.number}
               aria-labelledby={`principle-${principle.number}`}
             >
-              <h3 id={`principle-${principle.number}`}>
-                <span className="principle-number">{principle.number}</span>
-                {principle.title}
-              </h3>
+              <div className="about-principle-heading">
+                <h3 id={`principle-${principle.number}`}>
+                  <span className="principle-number">{principle.number}</span>
+                  {principle.title}
+                </h3>
+                <img
+                  className="about-principle-photo"
+                  src={assetPath(approachPhotos[index].src)}
+                  alt={approachPhotos[index].alt}
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </div>
               <div className="about-prose supplied-prose">
                 {principle.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -123,9 +139,12 @@ export default function About() {
         className="about-liposome section-shell"
         aria-labelledby="liposome-title"
       >
-        <div className="about-liposome-copy">
+        <header className="about-liposome-heading">
           <span className="about-kicker">LIPOSOME</span>
           <h2 id="liposome-title">リポソームとは？</h2>
+        </header>
+        <LiposomeDiagram />
+        <div className="about-liposome-copy">
           <p className="liposome-lead">脂質の膜で包まれた、小さなカプセル。</p>
           <div className="about-prose">
             <p>
@@ -152,7 +171,6 @@ export default function About() {
             ビタミンCの豆知識をC Labで読む
           </Link>
         </div>
-        <LiposomeDiagram />
       </section>
 
       <section
@@ -184,8 +202,8 @@ export default function About() {
               <img
                 src={assetPath(site.product.image)}
                 alt="LIPO PLUSのパッケージ"
-                width={1366}
-                height={768}
+                width={1920}
+                height={1080}
                 loading="lazy"
               />
             </div>

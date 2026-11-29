@@ -3,6 +3,7 @@ import Link from "next/link";
 import { magazineArticles, formatEditorialDate } from "@/lib/magazine";
 import { MagazineVisual } from "@/components/magazine-card";
 import { MagazineBrowser } from "@/components/magazine-browser";
+import { CLabLogo } from "@/components/c-lab-logo";
 
 export const metadata: Metadata = {
   title: "C Lab",
@@ -19,7 +20,9 @@ export default function MagazinePage() {
         <span aria-current="page">C Lab</span>
       </nav>
       <header className="magazine-heading">
-        <h1 className="clab-wordmark">C Lab</h1>
+        <h1 className="clab-wordmark">
+          <CLabLogo />
+        </h1>
         <div>
           <h2>ビタミンCを、もっと身近に。</h2>
           <p>

@@ -426,10 +426,11 @@ h3 {
 .product-photo img {
   position: absolute;
   max-width: none;
-  width: 230%;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  left: -124%;
+  object-position: 70% center;
+  left: 0;
   top: 0;
 }
 .visual-note {
