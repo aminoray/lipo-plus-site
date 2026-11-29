@@ -43,6 +43,8 @@ npm run preview
 
 メインビジュアルはユーザー提供画像をそのまま利用しています。商品部分の写真はCSSで同じ画像の表示範囲を調整しています。背景のCモチーフはCSSによる装飾であり、成分や作用を説明する科学図ではありません。
 
+正式なロゴはユーザー提供のAI内のアウトラインから抽出しています。Cマークの3パスを除き、LIPO PLUSの8文字のパスと配置を維持しています。背景透過、黒 `#000000`・白 `#FFFFFF`・オレンジ `#F1AB3F` の3版を用意し、ヘッダーとフッターには黒版を使用しています。
+
 ## GitHub Pagesへの初回公開
 
 1. 自分のGitHubアカウントに新規リポジトリを作成します（例: `lipo-plus-site`）。無料プランでPagesを利用する場合は公開リポジトリを選びます。公開リポジトリのソースと素材は第三者から閲覧できます。
@@ -68,6 +70,8 @@ npm run preview
 - `components/account-panel.tsx` / `components/contact-form.tsx`: 会員・お問い合わせのデモ
 - `public/images/lipo-plus-hero.png`: 提供されたメインビジュアル
 - `public/images/ambassadors/`: 提供されたアンバサダーバナー・公式掲載写真
+- `public/images/logos/`: 提供AIから抽出した文字ロゴ（黒・白・オレンジのSVG）
+- `components/brand-logo.tsx`: ヘッダー・フッター共通の正式ロゴ
 - `.github/workflows/deploy.yml`: 自動公開設定
 
 ## モックと本番の区別

@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <Link className="footer-logo" href="/">
-          LIPO PLUS
+        <Link
+          className="footer-logo"
+          href="/"
+          aria-label="LIPO PLUS トップページ"
+        >
+          <BrandLogo />
         </Link>
         <p>続けたくなる、ビタミンC。</p>
       </div>

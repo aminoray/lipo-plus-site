@@ -1345,7 +1345,7 @@ input[readonly] {
 }
 @media (max-width: 360px) {
   .wordmark {
-    font-size: 22px;
+    width: 150px;
   }
   .header-actions {
     gap: 0;

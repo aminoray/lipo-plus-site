@@ -188,19 +188,15 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 .wordmark {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 31px;
-  letter-spacing: 0.075em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.wordmark > span {
   display: block;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.17em;
-  margin-top: 8px;
-  text-align: center;
+  flex-shrink: 0;
+  width: 220px;
+  line-height: 0;
+}
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .desktop-nav {
   display: flex;
@@ -633,10 +629,10 @@ h3 {
   border-bottom: 1px solid var(--border);
 }
 .footer-logo {
-  font-family: Georgia, serif;
-  font-size: 44px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  line-height: 0;
 }
 .footer-top p {
   font-family: var(--serif);
@@ -837,7 +833,7 @@ h3 {
     padding: 12px 15px;
   }
   .wordmark {
-    font-size: 27px;
+    width: 200px;
   }
   .section-shell {
     padding-inline: 6%;
@@ -900,11 +896,7 @@ h3 {
     gap: 17px;
   }
   .wordmark {
-    font-size: 25px;
-  }
-  .wordmark > span {
-    font-size: 7px;
-    margin-top: 5px;
+    width: 170px;
   }
   .desktop-nav {
     display: none;
@@ -1150,7 +1142,7 @@ h3 {
     padding-bottom: 28px;
   }
   .footer-logo {
-    font-size: 38px;
+    width: 240px;
   }
   .footer-top p {
     font-size: 13px;
@@ -1246,7 +1238,7 @@ h3 {
     padding-inline: 5%;
   }
   .wordmark {
-    font-size: 23px;
+    width: 150px;
   }
   .header-shop span {
     font-size: 10px;

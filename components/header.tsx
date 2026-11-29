@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site-content";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/components/commerce-provider";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function BagIcon() {
   return (
@@ -63,7 +64,7 @@ export function Header() {
           aria-label="LIPO PLUS トップページ"
           onClick={() => setOpen(false)}
         >
-          LIPO PLUS<span>EVERYDAY, A LITTLE PLUS.</span>
+          <BrandLogo />
         </Link>
         <nav aria-label="メインナビゲーション" className="desktop-nav">
           {site.navigation.map((item) => (
