@@ -18,6 +18,8 @@ export function Footer() {
         <Link href="/about/">About</Link>
         <Link href="/products/">商品一覧</Link>
         <Link href="/ambassadors/">アンバサダー</Link>
+        <Link href="/c-lab/">C Lab</Link>
+        <Link href="/news/">お知らせ</Link>
         <Link href="/account/">会員ページ</Link>
         <Link href="/contact/">お問い合わせ</Link>
         <Link href="/#faq">よくあるご質問</Link>

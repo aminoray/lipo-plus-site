@@ -6,6 +6,7 @@ import { site } from "@/lib/site-content";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/components/commerce-provider";
 import { BrandLogo } from "@/components/brand-logo";
+import { LineFriendButton } from "@/components/line-friend-button";
 
 export function BagIcon() {
   return (
@@ -35,6 +36,7 @@ export function Header() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if (event.key === "Escape") {
         setOpen(false);
         toggle.current?.focus();
@@ -158,6 +160,7 @@ export function Header() {
           <Link href="/cart/" onClick={() => setOpen(false)}>
             カート（{count}）
           </Link>
+          <LineFriendButton />
         </nav>
       </header>
     </>

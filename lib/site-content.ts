@@ -3,6 +3,9 @@ export const site = {
   tagline: "続けたくなる、ビタミンC。",
   description:
     "毎日に、小さなプラスを。LIPO PLUS（リポプラス）の新しいオンラインストアを検討するデザインプレビューです。",
+  heroImage: "/images/lipo-plus-hero-clean.png",
+  // Replace with the confirmed official friend-add URL when available.
+  line: { friendUrl: null as string | null },
   product: {
     name: "LIPO PLUS",
     japaneseName: "リポプラス",
@@ -17,6 +20,8 @@ export const site = {
     { label: "About", href: "/about/" },
     { label: "商品一覧", href: "/products/" },
     { label: "アンバサダー", href: "/ambassadors/" },
+    { label: "C Lab", href: "/c-lab/" },
+    { label: "お知らせ", href: "/news/" },
     { label: "お問い合わせ", href: "/contact/" },
   ],
   faq: [

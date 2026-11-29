@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
-import { ProductPhoto } from "@/components/product-photo";
+import { aboutContent } from "@/lib/about-content";
+import { LiposomeDiagram } from "@/components/liposome-diagram";
 import { assetPath, site } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -38,40 +39,23 @@ export default function About() {
         <span aria-current="page">About</span>
       </nav>
 
+      <nav className="about-chapters section-shell" aria-label="Aboutの目次">
+        <a href="#concept-title">CONCEPT</a>
+        <a href="#belief-title">OUR BELIEF</a>
+        <a href="#approach-title">OUR APPROACH</a>
+        <a href="#liposome-title">リポソームとは？</a>
+      </nav>
+
       <section
         className="about-concept section-shell"
         aria-labelledby="concept-title"
       >
         <span className="about-kicker">CONCEPT</span>
-        <h2 id="concept-title">
-          自分のための、
-          <br />
-          小さな習慣。
-        </h2>
-        <div className="about-prose">
-          <p>
-            忙しい毎日の中に、
-            <br />
-            自分を大切にする時間を、少しだけ。
-          </p>
-          <p>
-            朝の支度をするとき。
-            <br />
-            一日を終えて、ほっとひと息つくとき。
-            <br />
-            何気ない日常の中で、
-            <br />
-            ふと、自分のことを思い出す。
-          </p>
-          <p>
-            LIPO PLUSが目指すのは、
-            <br />
-            そんな暮らしに、すっとなじむ存在。
-            <br />
-            毎日に寄り添う、
-            <br />
-            続けたくなるビタミンCです。
-          </p>
+        <h2 id="concept-title">{aboutContent.concept.title}</h2>
+        <div className="about-prose supplied-prose">
+          {aboutContent.concept.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </section>
 
@@ -84,63 +68,91 @@ export default function About() {
           <p>私たちが大切にしたいこと</p>
         </div>
         <div>
-          <h2 id="belief-title">
-            大切にしたいのは、
-            <br />
-            毎日の心地よさ。
-          </h2>
-          <div className="about-prose">
-            <p>
-              自分のために選ぶものだから、
-              <br />
-              手に取るたびに、少しうれしくなるものを。
+          <h2 id="belief-title">{aboutContent.belief.title}</h2>
+          <div className="about-prose supplied-prose">
+            {aboutContent.belief.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="about-prose-emphasis">
+              <strong>{aboutContent.belief.emphasis}</strong>
             </p>
-            <p>
-              お気に入りのものが、いつもの場所にある。
-              <br />
-              その小さな心地よさを、日々の中で重ねていく。
-            </p>
-            <p>
-              「今日も続けたい」と自然に思えること。
-              <br />
-              私たちは、その気持ちを大切にしたいと考えています。
-            </p>
+            <p>{aboutContent.belief.closing}</p>
           </div>
         </div>
       </section>
 
-      <section className="about-product-story" aria-labelledby="thoughts-title">
-        <div className="about-product-image">
-          <ProductPhoto />
+      <section
+        className="about-approach section-shell"
+        aria-labelledby="approach-title"
+      >
+        <header className="about-approach-heading">
+          <span className="about-kicker">OUR APPROACH</span>
+          <h2 id="approach-title">{aboutContent.approach.title}</h2>
+          <div className="about-prose supplied-prose">
+            {aboutContent.approach.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </header>
+        <div className="about-principles">
+          {aboutContent.approach.principles.map((principle) => (
+            <section
+              className="about-principle"
+              key={principle.number}
+              aria-labelledby={`principle-${principle.number}`}
+            >
+              <h3 id={`principle-${principle.number}`}>
+                <span className="principle-number">{principle.number}</span>
+                {principle.title}
+              </h3>
+              <div className="about-prose supplied-prose">
+                {principle.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
-        <div className="about-product-copy">
-          <span className="about-kicker">OUR THOUGHTS</span>
-          <h2 id="thoughts-title">
-            ビタミンCを、
-            <br />
-            もっと暮らしの近くへ。
-          </h2>
+        <div className="about-approach-closing">
+          <h3>{aboutContent.approach.closingTitle}</h3>
+          <p className="supplied-prose">{aboutContent.approach.closing}</p>
+        </div>
+      </section>
+
+      <section
+        className="about-liposome section-shell"
+        aria-labelledby="liposome-title"
+      >
+        <div className="about-liposome-copy">
+          <span className="about-kicker">LIPOSOME</span>
+          <h2 id="liposome-title">リポソームとは？</h2>
+          <p className="liposome-lead">脂質の膜で包まれた、小さなカプセル。</p>
           <div className="about-prose">
             <p>
-              日々をともにするものとして、
-              <br />
-              LIPO PLUSはどうありたいか。
+              リポソームは、リン脂質などからなる膜が、袋のように閉じた構造です。膜は二重になっていて、その内側には水の層があります。
             </p>
             <p>
-              使うときだけでなく、暮らしの中に置いたときも。
-              <br />
-              その人らしい日常に、そっと溶け込むものでありたい。
-            </p>
-            <p>
-              続けることを、楽しみに。
-              <br />
-              そんな想いを、LIPO PLUSというかたちに込めて。
+              リン脂質は、私たちの細胞膜にも含まれる成分。リポソームは、この膜のつくりを利用して、内側に水に溶ける物質などを包み込むことができます。
             </p>
           </div>
-          <Link className="about-reading-link" href="/products/lipo-plus/">
-            LIPO PLUSの商品を見る
+          <p className="liposome-source">
+            参考：
+            <a
+              href="https://www.iis.u-tokyo.ac.jp/ja/news/2533/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              東京大学生産技術研究所「リポソーム」の用語説明
+              <span className="sr-only">（新しいタブで開きます）</span>
+            </a>
+            <br />
+            一般的な構造の説明です。
+          </p>
+          <Link className="about-reading-link" href="/c-lab/">
+            ビタミンCの豆知識をC Labで読む
           </Link>
         </div>
+        <LiposomeDiagram />
       </section>
 
       <section

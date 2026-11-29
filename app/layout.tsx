@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { LineInvitation } from "@/components/line-invitation";
 import { site } from "@/lib/site-content";
 import { CommerceProvider } from "@/components/commerce-provider";
 import "./globals.css";
 import "./pages.css";
 import "./about.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
   title: {
@@ -28,6 +30,7 @@ export default function RootLayout({
         <CommerceProvider>
           <Header />
           {children}
+          <LineInvitation />
           <Footer />
         </CommerceProvider>
       </body>

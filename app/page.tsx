@@ -1,22 +1,25 @@
 import Link from "next/link";
 import { ProductPhoto } from "@/components/product-photo";
+import { BrandLogo } from "@/components/brand-logo";
+import { EditorialPreview } from "@/components/editorial-preview";
 import { assetPath, site } from "@/lib/site-content";
 
 export default function Home() {
   return (
     <main id="main">
       <section className="hero" aria-labelledby="hero-heading">
-        <h1 id="hero-heading" className="sr-only">
-          {site.tagline} LIPO PLUS
-        </h1>
         <img
           className="hero-image"
-          src={assetPath(site.product.image)}
-          alt="続けたくなる、ビタミンC。LIPO PLUS。白とゴールドのパッケージを配したメインビジュアル"
+          src={assetPath(site.heroImage)}
+          alt="白とゴールドのLIPO PLUSのパッケージ"
           width="1366"
           height="768"
           fetchPriority="high"
         />
+        <h1 id="hero-heading" className="hero-brand">
+          <span className="hero-tagline">{site.tagline}</span>
+          <BrandLogo color="brown" />
+        </h1>
         <div className="hero-caption">
           <span className="scroll-label">
             SCROLL <i />
@@ -127,6 +130,8 @@ export default function Home() {
           </span>
         </div>
       </section>
+
+      <EditorialPreview />
 
       <section className="faq-section section-shell" id="faq">
         <div className="faq-heading">

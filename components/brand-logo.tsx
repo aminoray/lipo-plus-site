@@ -3,7 +3,7 @@ import { assetPath } from "@/lib/site-content";
 export function BrandLogo({
   color = "black",
 }: {
-  color?: "black" | "white" | "orange";
+  color?: "black" | "white" | "orange" | "brown";
 }) {
   return (
     <img
