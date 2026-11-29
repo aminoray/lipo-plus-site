@@ -55,6 +55,8 @@ npm run preview
 
 ## よく編集するファイル
 
+カラーパレットは `app/globals.css` のCSS変数で管理します。ベースは `#FFFFFF`、アクセントは `#F1AB3F`、背景・罫線・装飾は `#F4F1EC` / `#E8E2D8` / `#DAD3C6` / `#CFC7B8`。本文とボタンラベルは読みやすい濃色を使用します。提供された画像内の色は変更していません。
+
 - `app/page.tsx`: トップの構成・コピー
 - `app/globals.css`: 色・余白・書体・レスポンシブ表示
 - `lib/site-content.ts`: 商品の基本情報、ナビゲーション、FAQ

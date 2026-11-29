@@ -1,12 +1,18 @@
+/* Brand palette. Dark ink is reserved for readable text and controls. */
 :root {
-  --paper: #fcfbf8;
-  --white: #fff;
+  --paper: #ffffff;
+  --white: #ffffff;
+  --accent: #f1ab3f;
+  --surface: #f4f1ec;
+  --sand: #e8e2d8;
+  --border: #dad3c6;
+  --stone: #cfc7b8;
   --ink: #382f26;
-  --muted: #776f64;
-  --amber: #92551c;
-  --gold: #bd8a39;
-  --line: #ddd7cb;
-  --soft: #f2efe7;
+  --muted: #6c6257;
+  --amber: var(--accent);
+  --gold: var(--accent);
+  --line: var(--sand);
+  --soft: var(--surface);
   --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
@@ -52,7 +58,7 @@ summary {
   outline-offset: 6px;
 }
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--ink);
 }
 button:disabled {
   cursor: not-allowed;
@@ -73,7 +79,7 @@ h3 {
   font-weight: 400;
 }
 ::selection {
-  background: #e9d2ab;
+  background: var(--accent);
 }
 .sr-only {
   position: absolute;
@@ -92,7 +98,7 @@ h3 {
   left: 16px;
   top: -70px;
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
   padding: 12px 24px;
 }
 .skip-link:focus {
@@ -105,7 +111,7 @@ h3 {
 }
 .eyebrow {
   display: block;
-  color: var(--amber);
+  color: var(--ink);
   font-size: 12px;
   font-family: Arial, sans-serif;
   letter-spacing: 0.19em;
@@ -127,21 +133,21 @@ h3 {
 }
 .button-outline {
   border: 1px solid var(--amber);
-  color: var(--amber);
+  color: var(--ink);
   background: transparent;
 }
 .button-outline:hover {
-  background: var(--amber);
-  color: white;
+  background: var(--accent);
+  color: var(--ink);
 }
 .button-solid {
-  background: var(--amber);
-  color: #fff;
+  background: var(--accent);
+  color: var(--ink);
   border: 1px solid var(--amber);
 }
 .button-solid:hover {
-  background: #714016;
-  border-color: #714016;
+  background: var(--accent);
+  border-color: var(--ink);
 }
 .quiet-note {
   font-size: 13px;
@@ -159,8 +165,8 @@ h3 {
   justify-content: center;
   gap: 18px;
   align-items: center;
-  background: #eee9dd;
-  color: #645239;
+  background: var(--surface);
+  color: var(--ink);
   padding: 5px 16px;
   font-size: 11px;
   line-height: 1.6;
@@ -174,12 +180,12 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(252, 251, 248, 0.97);
+  background: var(--white);
   height: 96px;
   padding: 0 4.2%;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(97, 78, 46, 0.09);
+  border-bottom: 1px solid var(--line);
 }
 .wordmark {
   font-family: Georgia, "Times New Roman", serif;
@@ -209,7 +215,7 @@ h3 {
   transition: color 0.2s;
 }
 .desktop-nav a:hover {
-  color: var(--amber);
+  color: var(--ink);
 }
 .header-shop {
   padding: 12px 23px;
@@ -230,7 +236,7 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
-  background: #bfc0b8;
+  background: var(--white);
 }
 .hero-image {
   width: 100%;
@@ -245,13 +251,14 @@ h3 {
   min-height: 47px;
   padding: 11px 31px;
   font-size: 13px;
-  border-color: #896139;
-  color: #684221;
-  background: rgba(252, 251, 248, 0.12);
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent);
 }
 .hero-action .button:hover {
-  background: #79532c;
-  color: #fff;
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 .hero-caption {
   position: absolute;
@@ -260,7 +267,7 @@ h3 {
   right: 4.2%;
   display: flex;
   justify-content: space-between;
-  color: #423a2e;
+  color: var(--ink);
   font-family: Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.19em;
@@ -307,10 +314,10 @@ h3 {
   justify-content: center;
   background: radial-gradient(
     ellipse at 50% 55%,
-    #f7e5bf 0%,
-    #f2ede1 35%,
-    #f1eee5 65%,
-    #f5f2ea 100%
+    rgb(241 171 63 / 18%) 0%,
+    var(--surface) 35%,
+    var(--surface) 65%,
+    var(--surface) 100%
   );
   overflow: hidden;
 }
@@ -322,26 +329,26 @@ h3 {
   font-size: 12px;
   letter-spacing: 0.13em;
   line-height: 1.7;
-  color: #74644c;
+  color: var(--muted);
 }
 .vitamin-orbit {
   width: 58%;
   aspect-ratio: 1;
-  border: 1px solid rgba(171, 119, 35, 0.48);
+  border: 1px solid var(--accent);
   border-radius: 50%;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    inset 0 0 32px #e1ad5d24,
-    0 0 45px #ddae6329;
+    inset 0 0 32px rgb(241 171 63 / 18%),
+    0 0 45px rgb(241 171 63 / 18%);
   background: radial-gradient(
     circle at 32% 27%,
-    #fffffa88,
-    #e3ae4133 62%,
-    #bf853e44 86%,
-    #f9ebcf88
+    rgb(255 255 255 / 70%),
+    rgb(241 171 63 / 25%) 62%,
+    rgb(241 171 63 / 25%) 86%,
+    rgb(241 171 63 / 25%)
   );
   transform: rotate(-13deg);
 }
@@ -350,14 +357,14 @@ h3 {
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  border: 1px solid #d9b77b70;
+  border: 1px solid rgb(241 171 63 / 25%);
 }
 .vitamin-orbit > span {
   font-family: Georgia, serif;
   font-size: clamp(110px, 13vw, 195px);
   font-weight: 400;
   line-height: 1;
-  color: #a56b24;
+  color: var(--accent);
   transform: rotate(13deg);
   opacity: 0.85;
 }
@@ -366,12 +373,12 @@ h3 {
   position: absolute;
   display: block;
   border-radius: 50%;
-  border: 1px solid #cda14a;
+  border: 1px solid var(--accent);
   background: radial-gradient(
     circle at 30% 25%,
-    #fff5d8,
-    #e7c06366 70%,
-    #b78735aa
+    rgb(255 255 255 / 70%),
+    rgb(241 171 63 / 25%) 70%,
+    rgb(241 171 63 / 25%)
   );
 }
 .orbit-small {
@@ -394,7 +401,7 @@ h3 {
     10px Arial,
     sans-serif;
   letter-spacing: 0.16em;
-  color: #74644c;
+  color: var(--muted);
 }
 .brand-divider {
   display: flex;
@@ -403,7 +410,7 @@ h3 {
   overflow: hidden;
   padding: 28px 0 35px;
   border-block: 1px solid var(--line);
-  color: #a17b49;
+  color: var(--accent);
   white-space: nowrap;
   font:
     italic clamp(42px, 5.2vw, 76px) Georgia,
@@ -416,7 +423,7 @@ h3 {
   font-style: normal;
   font-weight: 400;
   font-size: 70px;
-  color: #bd9968;
+  color: var(--accent);
 }
 .product-section {
   padding-block: 112px 126px;
@@ -450,7 +457,7 @@ h3 {
 .detail-visual {
   position: relative;
   overflow: hidden;
-  background: #c7c8c0;
+  background: var(--sand);
 }
 .product-photo {
   position: relative;
@@ -475,7 +482,7 @@ h3 {
     10px Arial,
     sans-serif;
   letter-spacing: 0.17em;
-  color: #494034;
+  color: var(--ink);
 }
 .product-copy {
   padding: 30px 0;
@@ -509,7 +516,7 @@ h3 {
   padding: 5px 15px;
   border: 1px solid var(--line);
   font-size: 12px;
-  color: #655949;
+  color: var(--muted);
   line-height: 1.7;
 }
 .product-copy .button {
@@ -520,7 +527,7 @@ h3 {
 }
 .daily-section {
   max-width: none;
-  background: #f0ece2;
+  background: var(--surface);
   padding-top: 92px;
   padding-bottom: 0;
   overflow: hidden;
@@ -549,10 +556,10 @@ h3 {
   align-items: center;
   justify-content: space-between;
   margin-top: 68px;
-  border-top: 1px solid #d6cdbb;
+  border-top: 1px solid var(--border);
   padding: 28px 0 18px;
   gap: 20px;
-  color: #8b6c40;
+  color: var(--ink);
 }
 .daily-words > span:first-child {
   font:
@@ -565,7 +572,7 @@ h3 {
   font-size: 100px;
   line-height: 1;
   font-weight: 400;
-  color: #a27e49;
+  color: var(--accent);
 }
 .faq-section {
   display: grid;
@@ -606,7 +613,7 @@ h3 {
 .question-mark {
   font-family: Georgia, serif;
   font-size: 22px;
-  color: var(--amber);
+  color: var(--ink);
   align-self: flex-start;
   line-height: 1.3;
 }
@@ -636,13 +643,13 @@ h3 {
 .faq-item > p {
   padding: 0 32px 26px 42px;
   font-size: 14px;
-  color: #6c6257;
+  color: var(--muted);
   line-height: 2.1;
 }
 .closing-section {
   padding: 80px 24px 90px;
   text-align: center;
-  background: #eae3d5;
+  background: var(--surface);
 }
 .closing-section h2 {
   font-family: var(--serif);
@@ -654,8 +661,8 @@ h3 {
   min-width: 250px;
 }
 .site-footer {
-  background: #342e25;
-  color: #f3eee5;
+  background: var(--surface);
+  color: var(--ink);
   padding: 64px 7.3% 26px;
 }
 .footer-top {
@@ -663,7 +670,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 40px;
-  border-bottom: 1px solid #605649;
+  border-bottom: 1px solid var(--border);
 }
 .footer-logo {
   font-family: Georgia, serif;
@@ -681,7 +688,7 @@ h3 {
   gap: 30px;
   padding: 33px 0 60px;
   font-size: 13px;
-  color: #e1d8c8;
+  color: var(--ink);
 }
 .footer-links a:hover {
   text-decoration: underline;
@@ -695,7 +702,7 @@ h3 {
     10px Arial,
     sans-serif;
   letter-spacing: 0.08em;
-  color: #bfb4a2;
+  color: var(--muted);
 }
 .breadcrumbs {
   display: flex;
@@ -761,9 +768,9 @@ h3 {
 }
 .button-unavailable {
   width: 100%;
-  background: #e7e1d6;
-  color: #756958;
-  border: 1px solid #e0d8ca;
+  background: var(--sand);
+  color: var(--muted);
+  border: 1px solid var(--border);
   margin: 22px 0 15px;
   font-size: 13px;
 }
@@ -831,7 +838,7 @@ h3 {
 .guide-items p {
   font-size: 15px;
   line-height: 2.1;
-  color: #6b6257;
+  color: var(--muted);
 }
 .not-found {
   text-align: center;
@@ -1004,7 +1011,7 @@ h3 {
     top: 78px;
     padding: 20px 7% 30px;
     background: var(--paper);
-    box-shadow: 0 18px 30px #382f2614;
+    box-shadow: 0 18px 30px rgb(207 199 184 / 30%);
     flex-direction: column;
     border-top: 1px solid var(--line);
   }
@@ -1015,7 +1022,7 @@ h3 {
   }
   .hero {
     padding-bottom: 75px;
-    background: #c1c2ba;
+    background: var(--white);
   }
   .hero-image {
     width: 100%;
