@@ -13,6 +13,7 @@ import "./about.css";
 import "./editorial.css";
 import "./support.css";
 import "./product-detail.css";
+import "./home-updates.css";
 import "./motion.css";
 
 export const metadata: Metadata = {

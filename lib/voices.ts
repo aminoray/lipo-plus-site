@@ -2,7 +2,15 @@
 // No invented names, ratings, endorsements or health outcomes.
 export const voiceSource =
   "https://tokyo-s-labo.co.jp/products/lipo-plus-c-1500";
-export const voices = [
+export type Voice = {
+  name: string;
+  date: string;
+  title: string;
+  summary: string;
+  // Add only an approved photo of this reviewer under public/images/voices/.
+  portrait?: { src: string; alt?: string; position?: string };
+};
+export const voices: Voice[] = [
   {
     name: "はるか",
     date: "2026-08-29",

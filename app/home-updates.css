@@ -1,0 +1,192 @@
+.home-campaigns {
+  padding-top: 0;
+  padding-bottom: 64px;
+}
+.campaigns-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.campaigns-heading .eyebrow {
+  font-size: 10px;
+}
+.campaigns-heading h2 {
+  font: 21px/1.8 var(--serif);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.campaign-grid.has-one {
+  grid-template-columns: 1fr;
+}
+.campaign-banner {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.campaign-banner.campaign-editorial {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+.campaign-banner .campaign-image {
+  display: block;
+  overflow: hidden;
+}
+.campaign-editorial .campaign-image {
+  position: relative;
+  min-height: 260px;
+}
+.campaign-editorial .campaign-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+}
+.campaign-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  min-width: 0;
+}
+.campaign-copy .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+.campaign-copy h3 {
+  font: 21px/1.7 var(--serif);
+  letter-spacing: 0.03em;
+  margin: 14px 0;
+  text-wrap: balance;
+}
+.campaign-copy p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0 0 22px;
+}
+.campaign-link-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  font-size: 12px;
+}
+.campaign-link-label > span {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+.campaign-banner.campaign-image-only {
+  background: transparent;
+}
+.campaign-image-only .campaign-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.campaign-banner:focus-visible {
+  outline: 2px solid var(--brand-brown);
+  outline-offset: 4px;
+}
+.voice-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.voice-portrait {
+  display: flex;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+.voice-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.voice-initial {
+  font: 26px/1 var(--serif);
+  color: var(--brand-brown);
+}
+.voice-name {
+  display: block;
+  font-size: 13px;
+  margin-top: 9px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .campaign-banner:hover {
+    box-shadow: 0 8px 25px rgb(56 47 38 / 8%);
+    transform: translateY(-3px);
+  }
+  .campaign-banner:hover .campaign-link-label > span {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 760px) {
+  .home-campaigns {
+    padding-bottom: 36px;
+  }
+  .campaigns-heading {
+    display: block;
+    margin-bottom: 24px;
+  }
+  .campaigns-heading h2 {
+    margin-top: 12px;
+    font-size: 21px;
+  }
+  .campaign-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .campaign-banner.campaign-editorial {
+    grid-template-columns: 0.75fr 1.25fr;
+  }
+  .campaign-editorial .campaign-image {
+    min-height: 235px;
+  }
+  .campaign-copy {
+    padding: 22px 19px;
+  }
+  .campaign-copy h3 {
+    font-size: 19px;
+  }
+  .campaign-copy p {
+    font-size: 12px;
+  }
+  .voice-portrait {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-banner,
+  .campaign-link-label > span {
+    transition: none;
+  }
+  .campaign-banner:hover,
+  .campaign-banner:hover .campaign-link-label > span {
+    transform: none;
+  }
+}

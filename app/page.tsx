@@ -8,6 +8,7 @@ import { SplitReveal } from "@/components/motion/split-reveal";
 import { Typewriter } from "@/components/motion/typewriter";
 import { ReviewSlider } from "@/components/motion/review-slider";
 import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
+import { CampaignBanners } from "@/components/campaign-banners";
 
 export default function Home() {
   return (
@@ -97,6 +98,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <CampaignBanners />
 
       <section className="product-section section-shell" id="product">
         <div className="section-heading">

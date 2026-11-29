@@ -75,6 +75,8 @@ npm run preview
 - `app/globals.css`: 色・余白・書体・レスポンシブ表示
 - `app/motion.css` / `components/motion/`: 演出と枠線ボタン。設定・配置は `docs/motion-design.md`
 - `lib/voices.ts`: 公式掲載コメントの要約と出典
+- `lib/campaigns.ts`: Aboutセクション直下のバナー画像・リンク・表示順・掲載期間
+- `components/campaign-banners.tsx` / `components/voice-portrait.tsx`: キャンペーン枠とレビューの顔写真枠。更新方法は `docs/home-content.md`
 - `lib/site-content.ts`: 商品の基本情報、トップのFAQ
 - `lib/navigation.ts`: 子カテゴリー付きナビゲーション・フッター
 - `lib/support-content.ts`: 取扱店舗・ポリシー参考情報・メディア掲載

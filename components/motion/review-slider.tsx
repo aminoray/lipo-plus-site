@@ -5,6 +5,7 @@ import { Navigation, Pagination, Keyboard, A11y } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import { voices, voiceSource } from "@/lib/voices";
 import { useReducedMotion } from "./use-reduced-motion";
+import { VoicePortrait } from "@/components/voice-portrait";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -54,11 +55,19 @@ export function ReviewSlider() {
         {voices.map((voice) => (
           <SwiperSlide key={voice.name}>
             <article className="voice-card">
-              <span className="eyebrow">CUSTOMER VOICE</span>
+              <div className="voice-person">
+                <VoicePortrait
+                  key={voice.portrait?.src ?? voice.name}
+                  voice={voice}
+                />
+                <div>
+                  <span className="eyebrow">CUSTOMER VOICE</span>
+                  <span className="voice-name">{voice.name} さん</span>
+                </div>
+              </div>
               <h3>{voice.title}</h3>
               <p>{voice.summary}</p>
               <footer>
-                <span>{voice.name} さん</span>
                 <time dateTime={voice.date}>
                   {voice.date.replaceAll("-", ".")}
                 </time>
