@@ -93,15 +93,96 @@
   width: 100%;
   aspect-ratio: 2.4;
 }
-.site-design-d .home-hero-photo > img {
+.site-design-d .hero-slide-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 80% 65%;
-  transform-origin: 80% 65%;
+  object-position: var(--hero-position, 80% 65%);
+}
+.hero-slideshow .hero-swiper,
+.hero-slideshow .swiper-wrapper,
+.hero-slideshow .swiper-slide {
+  height: 100%;
+}
+.hero-slideshow .hero-swiper {
+  position: absolute;
+  inset: 0;
+}
+.hero-slideshow
+  .swiper:not(.swiper-initialized)
+  .swiper-slide:not(:first-child) {
+  display: none;
+}
+.hero-slideshow .hero-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 94%, transparent);
+  color: var(--ink);
+}
+.hero-slideshow .hero-control,
+.hero-slideshow .hero-dots button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.hero-slideshow button:focus-visible {
+  outline-offset: -3px;
+}
+.hero-slideshow button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.hero-slideshow .hero-control svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+.hero-slideshow .hero-dots {
+  display: flex;
+}
+.hero-slideshow .hero-dots button {
+  width: 28px;
+  flex-basis: 28px;
+}
+.hero-slideshow .hero-dots span {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.hero-slideshow .hero-dots [aria-current="true"] span {
+  background: var(--ink);
+}
+.hero-slideshow .hero-playback {
+  margin-left: 4px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+@media (hover: hover) {
+  .hero-slideshow button:not(:disabled):hover {
+    color: var(--accent);
+  }
 }
 .site-design-d .home-hero-scroll {
   position: absolute;
+  z-index: 2;
   bottom: 24px;
   left: 28px;
   display: flex;
@@ -327,9 +408,15 @@
   .site-design-d .home-hero-photo {
     aspect-ratio: 1.1;
   }
-  .site-design-d .home-hero-photo > img {
-    object-position: 90% center;
-    transform-origin: 90% center;
+  .site-design-d .hero-slide-image {
+    object-position: var(--hero-mobile-position, 90% center);
+  }
+  .hero-slideshow .hero-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+  .hero-slideshow .home-hero-scroll {
+    display: none;
   }
   .site-design-d .home-hero-scroll {
     bottom: 12px;

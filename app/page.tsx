@@ -9,6 +9,7 @@ import { Typewriter } from "@/components/motion/typewriter";
 import { ReviewSlider } from "@/components/motion/review-slider";
 import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 import { CampaignBanners } from "@/components/campaign-banners";
+import { HeroSlideshow } from "@/components/hero-slideshow";
 
 export default function Home() {
   return (
@@ -27,19 +28,7 @@ export default function Home() {
           <br />
           自分らしく人生を楽しんでいたい。
         </p>
-        <div className="home-hero-photo">
-          <img
-            data-ken-burns
-            src={assetPath(site.heroImage)}
-            alt="明るい自然光の中に置かれたLIPO PLUSのパッケージ"
-            width={1672}
-            height={940}
-            fetchPriority="high"
-          />
-          <span className="home-hero-scroll" aria-hidden="true">
-            SCROLL <span>↓</span>
-          </span>
-        </div>
+        <HeroSlideshow />
       </section>
 
       <section className="intro section-shell" id="about">
