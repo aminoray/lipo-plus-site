@@ -1,6 +1,8 @@
 import { site } from "@/lib/site-content";
 import { productImages } from "@/lib/product-images";
 
+export const heroTiming = { hold: 8000, fade: 1200 } as const;
+
 // The first slide is the adopted direction D visual. Add or replace photos here.
 export const heroSlides = [
   {
@@ -13,12 +15,13 @@ export const heroSlides = [
     mobilePosition: "90% center",
   },
   {
-    ...productImages.glass,
-    label: "暮らしの中のLIPO PLUS",
-    width: 1920,
-    height: 1080,
-    position: "center 60%",
-    mobilePosition: "64% center",
+    src: "/images/lifestyle/sunlit-terrace.png",
+    alt: "木漏れ日の落ちるテラスに置かれた水のグラスと白いリネン",
+    label: "自然光のある暮らし",
+    width: 1536,
+    height: 1024,
+    position: "center 65%",
+    mobilePosition: "48% center",
   },
   {
     ...productImages.powder,
