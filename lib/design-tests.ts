@@ -1,4 +1,4 @@
-export const designTestRound = "01";
+export const designTestRound = "02";
 
 export const designTests = [
   {
@@ -30,6 +30,36 @@ export const designTests = [
     image: "/images/design-test/hero-light.png",
     logo: "orange",
     note: "Bと同じ写真・文字色を使い、レイアウトと余白を変えています。",
+  },
+  {
+    slug: "light-gothic",
+    letter: "D",
+    title: "細いゴシックと余白",
+    description: "キャッチコピーも細いゴシックに。横長の写真と軽やかな文字で、日常に馴染む案。",
+    points: ["細いゴシック", "横長の写真", "整ったグリッド"],
+    image: "/images/design-test/hero-light.png",
+    logo: "orange",
+    note: "キャッチコピーはゴシック体の300。軽い文字と横長の写真のバランスをご覧ください。",
+  },
+  {
+    slug: "giftee-inspired",
+    letter: "E",
+    title: "円と光の世界観",
+    description: "gifteeの余白と円の使い方を参考に。縦書きのコピーとやわらかな光で印象をつくる案。",
+    points: ["gifteeを参考に", "大きな円と縦書き", "淡いオレンジの光"],
+    image: "/images/design-test/hero-light.png",
+    logo: "orange",
+    note: "gifteeの円・非対称の構成を参考に、LIPO PLUSの色と細めの文字で組み立てています。",
+  },
+  {
+    slug: "lypo-inspired",
+    letter: "F",
+    title: "写真で伝える透明感",
+    description: "Lypo-Cの大きなビジュアルと商品への導線を参考に。白と写真で透明感を出した案。",
+    points: ["Lypo-Cを参考に", "画面いっぱいの写真", "商品を一覧で紹介"],
+    image: "/images/design-test/hero-light.png",
+    logo: "orange",
+    note: "Lypo-Cの写真・コンセプト・商品一覧の見せ方を参考にした案です。キャッチコピーは明朝体です。",
   },
 ] as const;
 

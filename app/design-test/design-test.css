@@ -295,3 +295,242 @@
   .dt-review-nav nav a { padding-inline:8px; }
 }
 @media(prefers-reduced-motion:reduce) { .dt-app *, .dt-app *::before,.dt-app *::after { transition:none!important; scroll-behavior:auto; } }
+
+/* Round 02 — additional directions and the design notes shared by all six. */
+.dt-design-card { display:flex; flex-direction:column; }
+.dt-card-copy { flex:1; }
+.dt-review-nav nav a span { display:none; }
+.dt-review-nav nav a { padding-inline:18px; }
+.dt-spec-compact { border-top:1px solid var(--line); padding:24px; background:var(--surface); }
+.dt-spec-compact .dt-kicker { font-size:9px; margin-bottom:14px; }
+.dt-mini-palette { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.dt-mini-palette > span { min-width:0; }
+.dt-mini-palette i { display:block; height:25px; border:1px solid #55555518; border-radius:3px; }
+.dt-mini-palette small { display:block; font:8px/1.8 Arial,sans-serif; margin-top:4px; }
+.dt-spec-compact > p { font-size:10px; margin:16px 0; }
+.dt-spec-compact > .dt-text-link { font-size:11px; }
+.dt-direction { color:var(--design-test-ink); background:var(--surface); padding:90px 7%; border-top:1px solid var(--line); scroll-margin-top:80px; }
+.dt-direction-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:35px; margin-bottom:48px; }
+.dt-direction-heading .dt-kicker { color:var(--design-test-ink); }
+.dt-direction-heading h2 { font:400 clamp(27px,3vw,44px)/1.65 "Hiragino Sans",var(--sans); }
+.dt-direction-label { font-size:11px; line-height:2; text-align:right; flex-shrink:0; }
+.dt-direction h3 { font:400 16px/1.8 "Hiragino Sans",var(--sans); margin-bottom:23px; }
+.dt-direction h3 > span { display:inline-block; color:var(--accent); margin-right:13px; font:18px/1 Arial,sans-serif; }
+.dt-direction-palette { border-top:1px solid var(--border); padding:32px 0; }
+.dt-swatches { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
+.dt-swatch i { display:block; height:80px; border:1px solid #55555518; border-radius:4px; }
+.dt-swatch span,.dt-swatch code { display:block; font-size:12px; margin-top:10px; }
+.dt-swatch code { font:11px/1.6 Arial,sans-serif; margin-top:1px; }
+.dt-direction-palette > p { margin-top:24px; }
+.dt-direction-type { display:grid; grid-template-columns:1fr 1fr; gap:7%; border-top:1px solid var(--border); padding:32px 0 15px; }
+.dt-type-sample { font-size:clamp(22px,2.3vw,34px); line-height:1.8; letter-spacing:.03em; margin-top:30px; }
+.dt-type-serif { font-family:var(--serif); font-weight:400; }
+.dt-type-sans { font-family:"Hiragino Sans",var(--sans); font-weight:300; }
+.dt-direction dl { margin:0; font-size:12px; }
+.dt-direction dl > div { padding-bottom:15px; }
+.dt-direction dt { font-size:10px; color:var(--design-test-muted); margin-bottom:6px; }
+.dt-direction dd { margin:0; font-size:12px; overflow-wrap:anywhere; }
+.dt-font-note { font-size:11px; padding-bottom:32px; color:var(--design-test-muted); }
+.dt-direction-layout { border-top:1px solid var(--border); padding-top:32px; }
+.dt-direction-layout > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:38px; }
+.dt-direction-layout h4 { display:flex; align-items:baseline; gap:10px; font-size:16px; font-weight:400; margin:0 0 17px; }
+.dt-direction-layout h4 i { display:block; width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+.dt-direction-layout p { font-size:13px; line-height:2; }
+.dt-direction-footer { margin-top:45px; padding-top:22px; border-top:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; gap:30px; font-size:10px; }
+.dt-direction-footer a { text-decoration:underline; text-underline-offset:4px; flex-shrink:0; }
+
+/* D: a light, horizontal typographic composition. */
+.dt-theme-light-gothic .dt-store-header { padding-inline:7%; }
+.dt-theme-light-gothic .dt-hero { margin:0 7%; padding-top:52px; border-radius:0; background:white; aspect-ratio:auto; display:grid; grid-template-columns:1fr auto; gap:36px 40px; overflow:visible; }
+.dt-theme-light-gothic .dt-hero-copy { position:static; grid-column:1; grid-row:1; }
+.dt-theme-light-gothic .dt-hero h1 { color:var(--design-test-ink); font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(38px,4.4vw,68px); letter-spacing:.08em; line-height:1.65; }
+.dt-theme-light-gothic .dt-hero-copy > img { width:210px; margin-top:26px; }
+.dt-theme-light-gothic .dt-hero-aside { grid-row:1; grid-column:2; align-self:end; padding-bottom:5px; font-size:12px; line-height:2.3; }
+.dt-theme-light-gothic .dt-hero-picture { grid-column:1/-1; grid-row:2; aspect-ratio:2.4; height:auto; }
+.dt-theme-light-gothic .dt-hero-picture img { object-position:80% 65%; }
+.dt-theme-light-gothic .dt-scroll { bottom:24px; left:28px; }
+.dt-theme-light-gothic .dt-section { padding-block:110px; }
+.dt-theme-light-gothic .dt-about { background:white; grid-template-columns:1fr 1fr; gap:13%; }
+.dt-theme-light-gothic .dt-about-art { align-self:start; }
+.dt-theme-light-gothic .dt-about-photo { border-radius:0; aspect-ratio:.9; max-width:none; }
+.dt-theme-light-gothic .dt-about-copy h2,.dt-theme-light-gothic .dt-section-heading h2,.dt-theme-light-gothic .dt-campaign-card h3,.dt-theme-light-gothic .dt-product-copy h2,.dt-theme-light-gothic .dt-tagline { font-family:"Hiragino Sans",var(--sans); font-weight:300; }
+.dt-theme-light-gothic .dt-campaign { background:var(--surface); }
+.dt-theme-light-gothic .dt-campaign-grid { gap:7%; }
+.dt-theme-light-gothic .dt-campaign-card { display:block; background:transparent; border:0; border-radius:0; }
+.dt-theme-light-gothic .dt-campaign-card > img { aspect-ratio:1.7; height:auto; }
+.dt-theme-light-gothic .dt-campaign-card > div { padding:28px 0 0; }
+.dt-theme-light-gothic .dt-product { background:white; }
+.dt-theme-light-gothic .dt-product-photo { aspect-ratio:1.2; border-radius:0; }
+.dt-card-light-gothic .dt-thumbnail { padding-top:32%; background:white; }
+.dt-card-light-gothic .dt-thumbnail img { height:100%; object-position:80%; }
+.dt-card-light-gothic .dt-thumbnail > span { font-family:"Hiragino Sans",var(--sans); font-weight:300; color:var(--design-test-ink); top:5%; left:7%; font-size:clamp(12px,1.25vw,18px); line-height:1.5; }
+
+/* E: an asymmetric circular composition inspired by giftee. */
+.dt-theme-giftee-inspired .dt-store-header { padding-inline:5%; background:var(--surface); }
+.dt-theme-giftee-inspired .dt-hero { margin:0; height:690px; aspect-ratio:auto; border-radius:0; background:var(--surface); }
+.dt-hero-orb { position:absolute; width:760px; height:760px; border-radius:50%; left:5%; top:-145px; background:radial-gradient(circle at 58% 45%,#f1ab3f05 5%,#f1ab3f29 50%,#f1ab3f50 70%,#f1ab3f08 100%); }
+.dt-theme-giftee-inspired .dt-hero-picture { position:absolute; width:390px; height:390px; left:19%; top:150px; border-radius:50%; overflow:hidden; box-shadow:0 25px 70px #5555550a; }
+.dt-theme-giftee-inspired .dt-hero-picture img { object-position:89%; }
+.dt-theme-giftee-inspired .dt-hero-copy { top:50px; right:12%; left:auto; display:flex; flex-direction:column; align-items:center; }
+.dt-theme-giftee-inspired .dt-hero h1 { writing-mode:vertical-rl; color:var(--design-test-ink); font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(38px,3.6vw,54px); line-height:1.9; letter-spacing:.08em; }
+.dt-theme-giftee-inspired .dt-hero h1 span { display:block; white-space:nowrap; }
+.dt-theme-giftee-inspired .dt-hero h1 br { display:none; }
+.dt-theme-giftee-inspired .dt-hero-copy > img { width:200px; margin-top:38px; }
+.dt-theme-giftee-inspired .dt-hero-aside { position:absolute; bottom:60px; left:20%; font-size:13px; line-height:2.2; letter-spacing:.08em; }
+.dt-hero-side-label { position:absolute; top:52px; left:5%; font:9px/1.8 Arial,sans-serif; letter-spacing:.14em; writing-mode:vertical-rl; }
+.dt-theme-giftee-inspired .dt-scroll { left:auto; right:5%; bottom:35px; }
+.dt-theme-giftee-inspired .dt-about { padding-block:125px; background:radial-gradient(ellipse 550px 550px at 15% 50%,#f1ab3f1c,transparent); }
+.dt-theme-giftee-inspired .dt-about-photo { border-radius:50%; max-width:400px; }
+.dt-theme-giftee-inspired .dt-about-copy h2,.dt-theme-giftee-inspired .dt-campaign-card h3,.dt-theme-giftee-inspired .dt-product-copy h2 { font-family:"Hiragino Sans",var(--sans); font-weight:300; }
+.dt-theme-giftee-inspired .dt-campaign { background:var(--surface); }
+.dt-theme-giftee-inspired .dt-campaign-card { border-radius:120px 120px 12px 12px; display:block; background:white; }
+.dt-theme-giftee-inspired .dt-campaign-card > img { width:180px; height:180px; border-radius:50%; margin:35px auto 0; }
+.dt-theme-giftee-inspired .dt-campaign-card > div { padding:28px 40px; }
+.dt-theme-giftee-inspired .dt-product { background:white; }
+.dt-theme-giftee-inspired .dt-product-photo { border-radius:50% 50% 4px 50%; }
+.dt-card-giftee-inspired .dt-thumbnail { background:radial-gradient(circle at 35% 45%,#f1ab3f15,#f1ab3f50 40%,var(--surface) 70%); }
+.dt-card-giftee-inspired .dt-thumbnail img { position:absolute; width:45%; height:74%; left:12%; top:16%; border-radius:50%; object-position:90%; }
+.dt-card-giftee-inspired .dt-thumbnail > span { writing-mode:vertical-rl; top:10%; left:auto; right:13%; font-family:"Hiragino Sans",var(--sans); font-weight:300; color:var(--design-test-ink); font-size:clamp(12px,1.3vw,19px); }
+
+/* F: an immersive photograph, clear product lineup, and centered concept. */
+.dt-theme-lypo-inspired .dt-store-header { padding-inline:5%; }
+.dt-theme-lypo-inspired .dt-hero { margin:0; border-radius:0; aspect-ratio:auto; height:650px; background:white; }
+.dt-theme-lypo-inspired .dt-hero-picture { height:530px; }
+.dt-theme-lypo-inspired .dt-hero-picture img { object-position:85% 60%; }
+.dt-theme-lypo-inspired .dt-hero-copy { position:static; }
+.dt-theme-lypo-inspired .dt-hero h1 { position:absolute; top:130px; left:10%; color:var(--design-test-ink); font-size:clamp(32px,3.6vw,54px); line-height:1.8; letter-spacing:.09em; }
+.dt-theme-lypo-inspired .dt-hero-copy > img { width:420px; max-width:60%; height:60px; margin:30px auto 0; }
+.dt-theme-lypo-inspired .dt-scroll { left:5%; bottom:42px; }
+.dt-lineup { padding:60px 7% 75px; border-top:1px solid var(--line); }
+.dt-lineup-heading { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:30px; }
+.dt-lineup-heading .dt-kicker { font-size:15px; }
+.dt-lineup-heading > p { font-size:12px; line-height:1.8; }
+.dt-lineup-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:35px; }
+.dt-lineup-item > img { aspect-ratio:1.6; width:100%; height:auto; object-fit:cover; }
+.dt-lineup-item > span { display:block; font-size:10px; margin-top:18px; }
+.dt-lineup-item h2 { font-size:21px; display:flex; align-items:center; justify-content:space-between; margin-top:7px; }
+.dt-lineup-item h2 i { font-style:normal; color:var(--accent); }
+.dt-lineup > .dt-fine { margin-top:25px; font-size:10px; }
+.dt-theme-lypo-inspired .dt-about { display:flex; flex-direction:column; align-items:center; padding-block:95px; gap:45px; background:radial-gradient(ellipse at 50% 20%,var(--surface),white 72%); }
+.dt-theme-lypo-inspired .dt-about-art { display:contents; }
+.dt-theme-lypo-inspired .dt-about-art > .dt-kicker { order:0; margin:0; }
+.dt-theme-lypo-inspired .dt-about-photo { order:2; width:75%; max-width:1000px; aspect-ratio:2.3; border-radius:0; margin:0; }
+.dt-theme-lypo-inspired .dt-about-art > p { order:3; }
+.dt-theme-lypo-inspired .dt-about-copy { order:1; text-align:center; }
+.dt-theme-lypo-inspired .dt-about-copy h2 { font-size:38px; }
+.dt-theme-lypo-inspired .dt-campaign { background:white; border-top:1px solid var(--line); }
+.dt-theme-lypo-inspired .dt-campaign-card { display:block; border:0; border-radius:0; }
+.dt-theme-lypo-inspired .dt-campaign-card > img { aspect-ratio:1.8; height:auto; }
+.dt-theme-lypo-inspired .dt-campaign-card > div { padding:25px 0 0; }
+.dt-theme-lypo-inspired .dt-product { background:var(--surface); }
+.dt-theme-lypo-inspired .dt-product-photo { border-radius:0; aspect-ratio:1.1; }
+.dt-card-lypo-inspired .dt-thumbnail { padding-bottom:15%; background:white; }
+.dt-card-lypo-inspired .dt-thumbnail > span { color:var(--design-test-ink); font-size:clamp(12px,1.2vw,18px); top:24%; }
+
+@media(min-width:701px) and (max-width:1050px) {
+  .dt-theme-light-gothic .dt-hero { grid-template-columns:1fr; }
+  .dt-theme-light-gothic .dt-hero-aside { display:none; }
+  .dt-theme-giftee-inspired .dt-hero-picture { width:340px; height:340px; left:13%; top:175px; }
+  .dt-theme-giftee-inspired .dt-hero-copy { right:9%; }
+  .dt-theme-giftee-inspired .dt-hero-aside { left:16%; }
+  .dt-direction-layout > div { gap:24px; }
+  .dt-mini-palette { gap:4px; }
+  .dt-mini-palette small { font-size:7px; letter-spacing:-.04em; }
+}
+@media(max-width:700px) {
+  .dt-review-nav { display:grid; grid-template-columns:1fr auto; gap:7px; padding:8px 16px; min-height:85px; }
+  .dt-review-home { grid-column:1; grid-row:1; }
+  .dt-review-feedback { grid-column:2; grid-row:1; }
+  .dt-review-nav nav { grid-column:1/-1; grid-row:2; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; }
+  .dt-review-nav nav a { justify-content:center; padding:4px 0; }
+  .dt-preview [id] { scroll-margin-top:10px; }
+  .dt-spec-compact { padding:24px; }
+  .dt-mini-palette small { font-size:8px; }
+  .dt-direction { padding:55px 24px; }
+  .dt-direction-heading { display:block; margin-bottom:30px; }
+  .dt-direction-heading h2 { font-size:26px; }
+  .dt-direction-label { display:block; text-align:left; margin-top:18px; font-size:10px; }
+  .dt-direction-palette { padding-block:26px; }
+  .dt-swatches { gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:20px; }
+  .dt-swatch i { height:65px; }
+  .dt-swatch span { font-size:10px; }
+  .dt-swatch code { font-size:10px; }
+  .dt-direction-type { grid-template-columns:1fr; gap:30px; padding-top:26px; }
+  .dt-type-sample { font-size:27px; margin-top:20px; }
+  .dt-direction dd { font-size:11px; }
+  .dt-font-note { font-size:10px; }
+  .dt-direction-layout > div { grid-template-columns:1fr; gap:26px; }
+  .dt-direction-layout h4 { font-size:15px; margin-bottom:10px; }
+  .dt-direction-layout p { font-size:12px; }
+  .dt-direction-footer { flex-direction:column; gap:15px; margin-top:30px; }
+  .dt-theme-light-gothic .dt-store-header { padding-inline:20px; }
+  .dt-theme-light-gothic .dt-hero { margin:0 24px; padding-top:30px; height:auto; grid-template-columns:1fr; gap:25px; padding-bottom:30px; }
+  .dt-theme-light-gothic .dt-hero-copy { padding:0; }
+  .dt-theme-light-gothic .dt-hero h1 { font-size:clamp(28px,8vw,34px); line-height:1.8; letter-spacing:.04em; }
+  .dt-theme-light-gothic .dt-hero-copy > img { width:180px; margin-top:20px; }
+  .dt-theme-light-gothic .dt-hero-picture { position:static; aspect-ratio:1.1; height:auto; }
+  .dt-theme-light-gothic .dt-hero-picture img { object-position:90%; mask-image:none; }
+  .dt-theme-light-gothic .dt-hero-aside { grid-column:1; grid-row:3; font-size:10px; padding:0; }
+  .dt-theme-light-gothic .dt-scroll { bottom:43px; right:0; left:auto; font-size:7px; gap:10px; }
+  .dt-theme-light-gothic .dt-section { padding:70px 24px; }
+  .dt-theme-light-gothic .dt-about-photo { width:100%; aspect-ratio:1.2; }
+  .dt-theme-light-gothic .dt-about-copy h2 { font-size:30px; }
+  .dt-theme-light-gothic .dt-campaign-grid { gap:40px; }
+  .dt-theme-light-gothic .dt-product-photo { width:100%; }
+  .dt-card-light-gothic .dt-thumbnail > span { font-size:18px; }
+  .dt-theme-giftee-inspired .dt-hero { height:740px; }
+  .dt-hero-orb { width:580px; height:580px; left:-280px; top:155px; }
+  .dt-hero-side-label { top:30px; left:24px; font-size:8px; }
+  .dt-theme-giftee-inspired .dt-hero-copy { top:28px; right:26px; }
+  .dt-theme-giftee-inspired .dt-hero h1 { font-size:clamp(29px,8.5vw,34px); line-height:1.8; }
+  .dt-theme-giftee-inspired .dt-hero-copy > img { width:155px; margin-top:25px; }
+  .dt-theme-giftee-inspired .dt-hero-picture { left:24px; top:380px; width:265px; height:265px; bottom:auto; }
+  .dt-theme-giftee-inspired .dt-hero-picture img { mask-image:none; }
+  .dt-theme-giftee-inspired .dt-hero-aside { left:25px; bottom:32px; font-size:10px; }
+  .dt-theme-giftee-inspired .dt-scroll { right:25px; bottom:34px; }
+  .dt-theme-giftee-inspired .dt-about { padding:75px 25px; }
+  .dt-theme-giftee-inspired .dt-about-photo { max-width:290px; }
+  .dt-theme-giftee-inspired .dt-about-copy h2 { font-size:30px; }
+  .dt-theme-giftee-inspired .dt-campaign-card > img { width:170px; height:170px; aspect-ratio:1; }
+  .dt-theme-giftee-inspired .dt-campaign-card > div { padding:25px 28px; }
+  .dt-card-giftee-inspired .dt-thumbnail > span { font-size:18px; }
+  .dt-theme-lypo-inspired .dt-hero { height:650px; background:var(--surface); }
+  .dt-theme-lypo-inspired .dt-hero-picture { top:150px; bottom:auto; height:390px; }
+  .dt-theme-lypo-inspired .dt-hero-picture img { object-position:90%; mask-image:linear-gradient(to bottom,transparent,#000 20%); }
+  .dt-theme-lypo-inspired .dt-hero h1 { top:25px; left:25px; font-size:clamp(29px,8.5vw,34px); line-height:1.6; letter-spacing:.03em; }
+  .dt-theme-lypo-inspired .dt-hero-copy > img { position:absolute; left:0; bottom:0; width:100%; max-width:none; height:110px; padding:30px 55px; margin:0; background:white; }
+  .dt-theme-lypo-inspired .dt-scroll { bottom:128px; left:25px; }
+  .dt-lineup { padding:45px 24px; }
+  .dt-lineup-heading { align-items:center; gap:20px; margin-bottom:22px; }
+  .dt-lineup-heading .dt-kicker { margin:0; font-size:11px; }
+  .dt-lineup-heading > p { font-size:10px; }
+  .dt-lineup-grid { gap:12px; }
+  .dt-lineup-item > img { aspect-ratio:1; object-position:85%; }
+  .dt-lineup-item > span { font-size:8px; margin-top:12px; }
+  .dt-lineup-item h2 { font-size:12px; flex-wrap:wrap; gap:5px; }
+  .dt-lineup > .dt-fine { font-size:9px; }
+  .dt-theme-lypo-inspired .dt-about { gap:30px; padding:65px 25px; }
+  .dt-theme-lypo-inspired .dt-about-copy h2 { font-size:30px; }
+  .dt-theme-lypo-inspired .dt-about-copy p { text-align:left; }
+  .dt-theme-lypo-inspired .dt-about-photo { width:100%; aspect-ratio:1.5; }
+  .dt-card-lypo-inspired .dt-thumbnail > span { font-size:18px; }
+}
+@media(max-width:370px) {
+  .dt-theme-giftee-inspired .dt-hero-picture { width:235px; height:235px; left:20px; top:370px; }
+  .dt-theme-giftee-inspired .dt-hero { height:710px; }
+  .dt-direction-heading h2 { font-size:23px; }
+  .dt-mini-palette { gap:4px; }
+  .dt-mini-palette small { font-size:7px; }
+}
+.dt-hub-shortcuts { display:flex; flex-wrap:wrap; gap:8px; margin-top:35px; }
+.dt-hub-shortcuts a { display:flex; gap:9px; align-items:center; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font-size:12px; }
+.dt-hub-shortcuts a > span { font-size:10px; }
+.dt-card-copy ul { min-height:48px; align-content:flex-start; }
+.dt-card-light-gothic .dt-thumbnail { padding-top:23%; }
+.dt-card-light-gothic .dt-thumbnail img { object-position:80% 65%; }
+@media(max-width:700px) {
+  .dt-hub-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .dt-hub-shortcuts a { justify-content:center; }
+  .dt-hub-shortcuts a > span { display:none; }
+  .dt-card-copy ul { min-height:0; }
+}

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { assetPath } from "@/lib/site-content";
 import { designTests, designTestPath } from "@/lib/design-tests";
 import { ReviewNav } from "@/components/design-test/review-nav";
+import { DesignDirection } from "@/components/design-test/design-direction";
+import { PreviewHero, PreviewLineup } from "@/components/design-test/preview-hero";
 import { ShareButton } from "@/components/design-test/share-button";
 
 export const dynamicParams = false;
@@ -23,11 +25,8 @@ export default async function DesignPreview({ params }: { params: Promise<{ vari
     <ReviewNav current={design.slug} />
     <main id="main" className={`dt-preview dt-theme-${design.slug}`}>
       <header className="dt-store-header"><a href="#top" aria-label="この案のトップへ"><img src={assetPath(`/images/logos/lipo-plus-${classic ? "black" : "orange"}.svg`)} alt="LIPO PLUS" width="166" height="24" /></a><nav aria-label="トップページ内のメニュー"><a href="#about">About</a><a href="#campaign">キャンペーン</a></nav><a className="dt-pill" href="#products">商品を見る <span aria-hidden="true">→</span></a></header>
-      <section id="top" className="dt-hero" aria-labelledby="dt-hero-title">
-        <picture className="dt-hero-picture">{classic && <source media="(max-width: 700px)" srcSet={assetPath("/images/lipo-plus-hero-mobile.png")} />}<img src={assetPath(design.image)} alt="LIPO PLUSのパッケージ" width="1672" height="940" fetchPriority="high" /></picture>
-        <div className="dt-hero-copy"><h1 id="dt-hero-title"><span>続けたくなる、</span><br /><span>ビタミンC。</span></h1><img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" /></div>
-        <span className="dt-scroll" aria-hidden="true">SCROLL <span>↓</span></span>
-      </section>
+      <PreviewHero design={design} />
+      {design.slug === "lypo-inspired" && <PreviewLineup />}
       <section className="dt-about dt-section" id="about" aria-labelledby="dt-about-title">
         <div className="dt-about-art"><span className="dt-kicker"><i />LIPO PLUSについて</span><div className="dt-about-photo"><img src={assetPath("/images/products/powder-detail.jpg")} alt="LIPO PLUSのパウダーをグラスへ注ぐ様子" width="1920" height="1080" /></div><p>今の私も、これからの私も、大切に。</p></div>
         <div className="dt-about-copy"><h2 id="dt-about-title">続けたくなる、<br />ビタミンC。</h2><p>いつまでも、健康に、美しく。<br />自分らしく人生を楽しんでいたい。</p><p>その願いを支えるのは、毎日の小さな積み重ね。<br />だからこそ、自然と手が伸びる、続けたくなる習慣を。</p><p>安心して選べる品質。<br />美味しく、飲みやすく、明日も続けたくなること。</p><p>忙しい毎日の中に、<br />自分を大切にする時間を。</p><p>LIPO PLUSは、あなたの健康と美容を支える、<br />一番身近な存在でありたいと考えています。</p><a href="#products" className="dt-pill">View more <i aria-hidden="true" /></a></div>
@@ -39,6 +38,7 @@ export default async function DesignPreview({ params }: { params: Promise<{ vari
       <section className="dt-product dt-section" id="products" aria-labelledby="dt-product-title">
         <div className="dt-product-photo"><img src={assetPath(classic ? "/images/products/product-with-glass.jpg" : design.image)} alt="LIPO PLUSの商品写真" width="1672" height="940" /></div><div className="dt-product-copy"><span className="dt-kicker">OUR PRODUCT</span><h2 id="dt-product-title">あなたの毎日に、<br />LIPO PLUS。</h2><p><span className="dt-tagline">続けたくなる、ビタミンC。</span><br />リポソームビタミンCサプリを、<br />あなたの日常のひとつに。</p><ul><li>30本入り</li><li>10本入り</li><li>3本お試し</li></ul><Link href="/products/" className="dt-pill dt-accent">商品を見る <span aria-hidden="true">→</span></Link><p className="dt-fine">制作中のため、ご注文はできません。</p></div>
       </section>
+      <DesignDirection design={design} />
       <section className="dt-preview-end"><span className="dt-kicker">DESIGN {design.letter} / {design.title}</span><h2>このデザイン、<br className="dt-mobile-break" />いかがでしたか？</h2><p>{design.note}</p><div><Link className="dt-pill" href={`/design-test/?design=${design.slug}#feedback`}>この案の感想を書く <span aria-hidden="true">→</span></Link><Link className="dt-text-link" href="/design-test/">一覧で見比べる</Link><ShareButton path={designTestPath(design.slug)} label="この案のURLをコピー" /></div><small>デザイン確認用の簡易トップページです。商品・C Labのリンクは現在のサイトへ移動します。</small></section>
     </main>
   </>;

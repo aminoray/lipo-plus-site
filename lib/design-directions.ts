@@ -1,0 +1,95 @@
+import type { DesignTestSlug } from "./design-tests";
+
+const commonPalette = [
+  { role: "背景", hex: "#FFFFFF" },
+  { role: "本文", hex: "#555555" },
+  { role: "強調・ロゴ", hex: "#F1AB3F" },
+  { role: "面", hex: "#F4F1EC" },
+  { role: "区切り線", hex: "#E8E2D8" },
+];
+const serif = "游明朝 → ヒラギノ明朝 ProN → Noto Serif JP → serif";
+const sans = "ヒラギノ Sans → ヒラギノ角ゴ ProN → 游ゴシック → メイリオ → sans-serif";
+
+type Direction = {
+  concept: string;
+  palette: readonly { role: string; hex: string }[];
+  typography: { name: string; family: string; weight: string; size: string; className: string };
+  body: string;
+  features: readonly { title: string; text: string }[];
+  reference?: { label: string; href: string };
+};
+
+export const designDirections: Record<DesignTestSlug, Direction> = {
+  classic: {
+    concept: "落ち着きと、余韻を。",
+    palette: [
+      { role: "背景", hex: "#FFFFFF" }, { role: "本文", hex: "#382F26" },
+      { role: "ヒーロー文字", hex: "#693E1D" }, { role: "アクセント", hex: "#F1AB3F" },
+      { role: "区切り線", hex: "#E8E2D8" },
+    ],
+    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 20–34px / スマホ 20–23px", className: "serif" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "落ち着いた写真", text: "現在のグレートーンのメイン写真を使用。写真の中の光と陰影を主役に。" },
+      { title: "直線と余白", text: "写真は角丸なし。セクションの上下に約95px、スマホでは約65pxの余白。" },
+      { title: "スマホは縦の写真", text: "縦型のヒーロー写真に切り替え、見出しとロゴを上部に配置。" },
+    ],
+  },
+  soft: {
+    concept: "明るく、やわらかく。",
+    palette: commonPalette,
+    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 38–70px / スマホ 32–37px", className: "serif" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "朝のような明るさ", text: "明るく調整した商品写真。白と淡い暖色の背景に、オレンジのロゴ・見出しを添える。" },
+      { title: "丸みのあるレイアウト", text: "ヒーローの角丸は14px。Aboutの写真は有機的な丸形、背景には淡い光のグラデーション。" },
+      { title: "スマホは上から読む", text: "コピー、ロゴ、商品の順に縦に配置。カードも画像の下に文章を置く。" },
+    ],
+  },
+  minimal: {
+    concept: "白い余白に、言葉を。",
+    palette: commonPalette,
+    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 35–58px / スマホ 30–34px", className: "serif" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "白を広く使う", text: "メインの文字はグレー。オレンジをロゴと小さなアクセントに絞る。" },
+      { title: "写真と言葉を分ける", text: "PCでは左にコピー、右に写真。Aboutの上下余白は135pxで、静かなリズムをつくる。" },
+      { title: "端正なスマホ表示", text: "コピーの下に長方形の写真。左右25px、Aboutの上下80pxの余白。" },
+    ],
+  },
+  "light-gothic": {
+    concept: "軽やかに、暮らしに馴染む。",
+    palette: commonPalette,
+    typography: { name: "ゴシック体 / Light", family: sans, weight: "300", size: "PC 38–68px / スマホ 28–34px", className: "sans" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "細いゴシックのコピー", text: "見出しもゴシック体300に統一。本文は400を維持して、軽さと読みやすさを両立。" },
+      { title: "横長の写真とグリッド", text: "ヒーローは写真の上にコピーを独立して配置。左右7%、セクション上下110pxの余白。" },
+      { title: "小さくてもゆったり", text: "スマホの左右余白は24px。コピーを2行にし、写真・文章を一列で見せる。" },
+    ],
+  },
+  "giftee-inspired": {
+    concept: "やわらかな光を、日常に。",
+    palette: commonPalette,
+    typography: { name: "ゴシック体 / Light・縦書き", family: sans, weight: "300", size: "PC 38–54px / スマホ 29–34px", className: "sans" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "大きな円と淡い光", text: "#F1AB3Fの透明度を変えた円形グラデーション。白・グレーを基本に、あたたかさを添える。" },
+      { title: "非対称の構図", text: "商品写真の円と縦書きコピーをずらして配置。丸い写真と、線でつなぐ見出しで統一。" },
+      { title: "スマホにも縦書きの余韻", text: "縦書きコピーを上段に、丸い商品写真を下段に配置。文字と商品が重ならない設計。" },
+    ],
+    reference: { label: "giftee 採用サイト", href: "https://careers.giftee.co.jp/" },
+  },
+  "lypo-inspired": {
+    concept: "透明感と、商品の存在感。",
+    palette: commonPalette,
+    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 32–54px / スマホ 29–34px", className: "serif" },
+    body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
+    features: [
+      { title: "画面いっぱいの写真", text: "ヒーローの外側余白と角丸をなくし、商品写真を大きく見せる。ロゴは写真の下に独立。" },
+      { title: "商品へ自然につなぐ", text: "ヒーローの次に3種類の商品を紹介。中央揃えのコンセプトからキャンペーンへつなぐ。" },
+      { title: "白を活かすスマホ表示", text: "コピーと商品を縦に配置。商品一覧は3列、キャンペーンは1列で、写真を切らずに見せる。" },
+    ],
+    reference: { label: "Lypo-C 公式オンラインショップ", href: "https://lypo-c.shop/" },
+  },
+};
