@@ -7,6 +7,7 @@ import { CommerceProvider } from "@/components/commerce-provider";
 import { PageTransitionProvider } from "@/components/motion/page-transition";
 import { MotionEffects } from "@/components/motion/motion-effects";
 import { ReadingProgress } from "@/components/motion/reading-progress";
+import { MainSiteOnly } from "@/components/main-site-only";
 import "./globals.css";
 import "./pages.css";
 import "./about.css";
@@ -36,12 +37,16 @@ export default function RootLayout({
         </a>
         <PageTransitionProvider>
           <CommerceProvider>
-            <ReadingProgress />
-            <MotionEffects />
-            <Header />
+            <MainSiteOnly>
+              <ReadingProgress />
+              <MotionEffects />
+              <Header />
+            </MainSiteOnly>
             {children}
-            <LineInvitation />
-            <Footer />
+            <MainSiteOnly>
+              <LineInvitation />
+              <Footer />
+            </MainSiteOnly>
           </CommerceProvider>
         </PageTransitionProvider>
       </body>

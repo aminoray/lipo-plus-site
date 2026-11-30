@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { assetPath } from "@/lib/site-content";
+import { designTests, designTestPath, designTestRound } from "@/lib/design-tests";
+import { ShareButton } from "@/components/design-test/share-button";
+import { DesignFeedbackForm } from "@/components/design-test/feedback-form";
+
+export default function DesignTestIndex() {
+  return <main id="main" className="dt-hub">
+    <header className="dt-hub-header"><Link href="/" aria-label="現在のLIPO PLUSサイトへ"><img src={assetPath("/images/logos/lipo-plus-orange.svg")} alt="LIPO PLUS" width="166" height="24" /></Link><span>DESIGN TEST — ROUND {designTestRound}</span></header>
+    <section className="dt-hub-intro">
+      <span className="dt-kicker">LIPO PLUS / DESIGN PREVIEW</span>
+      <h1>デザインテスト</h1>
+      <p>これからのLIPO PLUSを、いっしょに。</p>
+      <p className="dt-hub-description">トップページの3つの案をご用意しました。<br />色、文字、写真、余白の印象を見比べて、お気に入りを教えてください。</p>
+      <div className="dt-hub-actions"><ShareButton path="/design-test/" label="この比較ページのURLをコピー" /><a href="#feedback" className="dt-text-link">感想を記入する ↓</a></div>
+    </section>
+    <section className="dt-design-grid" aria-label="比較する3つのデザイン">
+      {designTests.map((design) => <article key={design.slug} className={`dt-design-card dt-card-${design.slug}`}>
+        <Link className="dt-card-visual" href={`${designTestPath(design.slug)}#main`} aria-label={`${design.letter}：${design.title}を見る`}>
+          <div className="dt-thumbnail"><img src={assetPath(design.image)} alt="LIPO PLUSのヒーロー写真" width="1366" height="768" /><span>続けたくなる、<br />ビタミンC。</span></div>
+        </Link>
+        <div className="dt-card-copy"><span className="dt-design-letter">{design.letter}</span><h2>{design.title}</h2><p>{design.description}</p><ul>{design.points.map((point) => <li key={point}>{point}</li>)}</ul><Link className="dt-pill" href={`${designTestPath(design.slug)}#main`}>この案を見る <span aria-hidden="true">→</span></Link><ShareButton path={designTestPath(design.slug)} label={`${design.letter}案のURLをコピー`} /></div>
+      </article>)}
+    </section>
+    <aside className="dt-review-guide"><span>比べるポイント</span><p>第一印象は？　文字は読みやすい？　色と写真は好み？　LIPO PLUSらしい？</p><p className="dt-fine">各案は比較用の簡易トップページです。実際のご注文はできません。</p></aside>
+    <DesignFeedbackForm />
+    <footer className="dt-lab-footer"><Link href="/">現在のサイトを見る →</Link><span>LIPO PLUS DESIGN TEST / ROUND {designTestRound}</span></footer>
+  </main>;
+}

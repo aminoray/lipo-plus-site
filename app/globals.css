@@ -11,6 +11,8 @@
   --stone: #cfc7b8;
   --ink: #382f26;
   --muted: #6c6257;
+  --design-test-ink: #555555;
+  --design-test-muted: #777777;
   --amber: var(--accent);
   --gold: var(--accent);
   --line: var(--sand);

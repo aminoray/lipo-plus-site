@@ -45,6 +45,7 @@ export function Footer() {
       </nav>
       <div className="footer-contact-links">
         <Link href="/contact/">お問い合わせ</Link>
+        <Link href="/design-test/">デザインテスト</Link>
         <a
           href="https://www.instagram.com/lipo_plus_official/?hl=ja"
           target="_blank"
