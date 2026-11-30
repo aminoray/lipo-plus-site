@@ -38,12 +38,12 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   soft: {
     concept: "明るく、やわらかく。",
     palette: commonPalette,
-    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 38–70px / スマホ 32–37px", className: "serif" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "朝のような明るさ", text: "明るく調整した商品写真。白と淡い暖色の背景に、オレンジのロゴ・見出しを添える。" },
       { title: "丸みのあるレイアウト", text: "ヒーローの角丸は14px。Aboutの写真は有機的な丸形、背景には淡い光のグラデーション。" },
-      { title: "スマホは上から読む", text: "コピー、ロゴ、商品の順に縦に配置。カードも画像の下に文章を置く。" },
+      { title: "スマホは上から読む", text: "コピーはゴシック体で1行表示。その文字幅に下のロゴ幅を揃え、商品写真を下段に配置。" },
     ],
   },
   minimal: {

@@ -129,6 +129,15 @@
 .dt-preview-end .dt-text-link { padding-block:12px; }
 .dt-preview-end small { display:block; font-size:10px; color:var(--design-test-muted); }
 .dt-mobile-break { display:none; }
+/* B: one-line Gothic catchphrase with a wordmark matched to its text width. */
+.dt-theme-soft .dt-hero-copy { top:40%; width:max-content; }
+.dt-theme-soft .dt-hero h1 { font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(18px,2.4vw,36px); line-height:1.6; white-space:nowrap; }
+.dt-theme-soft .dt-hero h1 br { display:none; }
+.dt-theme-soft .dt-hero-copy > img { position:absolute; top:100%; left:0; width:100%; max-width:none; height:auto; margin-top:22px; }
+.dt-card-soft .dt-thumbnail > span { top:40%; width:max-content; font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(8px,.78vw,12px); white-space:nowrap; }
+.dt-card-soft .dt-thumbnail-logo { position:absolute; top:100%; left:0; width:100%; max-width:none; height:auto; margin-top:5px; object-fit:contain; }
+.dt-theme-soft .dt-type-sample { white-space:nowrap; font-size:clamp(16px,2.2vw,28px); }
+.dt-theme-soft .dt-type-sample br { display:none; }
 /* A: a compact excerpt of the existing visual direction. */
 .dt-theme-classic { --dt-ink:var(--ink); }
 .dt-theme-classic .dt-hero { margin:0; border-radius:0; }
@@ -534,4 +543,12 @@
   .dt-hub-shortcuts a { justify-content:center; }
   .dt-hub-shortcuts a > span { display:none; }
   .dt-card-copy ul { min-height:0; }
+}
+
+@media(max-width:700px) {
+  .dt-theme-soft .dt-hero-copy { top:50px; left:25px; }
+  .dt-theme-soft .dt-hero h1 { font-size:clamp(17px,5.5vw,26px); letter-spacing:.025em; }
+  .dt-theme-soft .dt-hero-copy > img { margin-top:18px; }
+  .dt-card-soft .dt-thumbnail > span { font-size:clamp(9px,2.6vw,16px); }
+  .dt-theme-soft .dt-type-sample { font-size:clamp(16px,5.5vw,24px); }
 }
