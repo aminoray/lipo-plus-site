@@ -8,7 +8,7 @@
 | 86.jpg                      | `public/images/products/powder-detail.jpg`      | トップのブランド紹介、About、商品ギャラリー                       |
 | 3のコピー2.jpg              | `public/images/products/product-flatlay.jpg`    | About、商品ギャラリー                                             |
 | 97.jpg                      | `public/images/products/stick-in-hand.jpg`      | About、商品ギャラリー                                             |
-| リポソームビタミンCとは.png | `public/images/about/liposomal-vitamin-c.png`   | Aboutのリポソーム説明。画像全体を表示し、原寸で開けるリンクを追加 |
+| リポソームビタミンCとは.png | `public/images/about/liposomal-vitamin-c.png`   | 特徴ページ・商品ページのリポソーム説明。画像全体を表示し、原寸で開けるリンクを追加 |
 
 商品ギャラリーはサプリメントの詳細ページに配置しています。10本入り・3本お試しには共通写真である旨を表示しています。ギフト・ショッパーの仕様を示す写真としては使用していません。
 

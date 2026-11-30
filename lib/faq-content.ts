@@ -27,8 +27,8 @@ export const faqs = [
     category: "商品・飲み方",
     question: "リポソームとは何ですか？",
     answer:
-      "リン脂質がつくる膜で、内側の成分を包む小さなカプセル状の構造です。Aboutページで図とともにご紹介しています。",
-    href: "/about/#liposome-title",
+      "リン脂質がつくる膜で、内側の成分を包む小さなカプセル状の構造です。「LIPO PLUSの特徴」ページで図とともにご紹介しています。",
+    href: "/features/#liposome-title",
     label: "リポソームについて",
   },
   {

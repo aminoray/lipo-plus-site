@@ -12,6 +12,7 @@ export const navigation: NavigationGroup[] = [
     children: [
       { label: "コンセプト・私たちの想い", href: "/about/" },
       { label: "開発者の想い", href: "/about/development-story/" },
+      { label: "LIPO PLUSの特徴", href: "/features/" },
       { label: "オフィシャルアンバサダー", href: "/ambassadors/" },
       { label: "お取扱いクリニック・店舗情報", href: "/stores/" },
       {
@@ -26,6 +27,7 @@ export const navigation: NavigationGroup[] = [
     href: "/products/",
     children: [
       { label: "すべての商品", href: "/products/" },
+      { label: "LIPO PLUSの特徴", href: "/features/" },
       { label: "30本入り", href: "/products/lipo-plus/" },
       { label: "10本入り", href: "/products/10-sticks/" },
       { label: "3本お試し", href: "/products/trial/" },

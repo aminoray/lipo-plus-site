@@ -1,14 +1,13 @@
-import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { aboutContent } from "@/lib/about-content";
 import { founderContent } from "@/lib/founder-content";
 import { StoryParagraph } from "@/components/story-paragraph";
-import { LiposomeDiagram } from "@/components/liposome-diagram";
-import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
 import { SplitReveal } from "@/components/motion/split-reveal";
+import { HeadingLines } from "@/components/heading-lines";
+import { AboutLegacyAnchors } from "@/components/about-legacy-anchors";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,29 +15,7 @@ export const metadata: Metadata = {
     "続けたくなる、ビタミンC。LIPO PLUSが大切にしたいことと、毎日に寄り添うブランドの想いをご紹介します。",
 };
 
-function HeadingLines({
-  text,
-  mobileOnly = false,
-}: {
-  text: string;
-  mobileOnly?: boolean;
-}) {
-  return text.split("\n").map((line) => (
-    <span
-      className={`about-heading-line${mobileOnly ? " about-heading-line--mobile" : ""}`}
-      key={line}
-    >
-      {line}
-    </span>
-  ));
-}
-
 export default function About() {
-  const approachPhotos = [
-    productImages.flatlay,
-    productImages.powder,
-    productImages.hand,
-  ];
   return (
     <main id="main" className="about-page">
       <section className="about-cover" aria-labelledby="about-title">
@@ -72,9 +49,7 @@ export default function About() {
       <nav className="about-chapters section-shell" aria-label="Aboutの目次">
         <a href="#concept-title">CONCEPT</a>
         <a href="#belief-title">OUR BELIEF</a>
-        <a href="#approach-title">OUR APPROACH</a>
         <a href="#founder-title">開発者の想い</a>
-        <a href="#liposome-title">リポソームとは？</a>
       </nav>
 
       <section
@@ -124,59 +99,6 @@ export default function About() {
       </section>
 
       <section
-        className="about-approach section-shell"
-        aria-labelledby="approach-title"
-      >
-        <header className="about-approach-heading">
-          <span className="about-kicker">OUR APPROACH</span>
-          <h2 id="approach-title">{aboutContent.approach.title}</h2>
-          <div className="about-prose supplied-prose">
-            {aboutContent.approach.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </header>
-        <div className="about-principles">
-          {aboutContent.approach.principles.map((principle, index) => (
-            <section
-              className="about-principle"
-              key={principle.number}
-              aria-labelledby={`principle-${principle.number}`}
-            >
-              <div className="about-principle-heading">
-                <h3 id={`principle-${principle.number}`}>
-                  <span className="principle-number">{principle.number}</span>
-                  <HeadingLines text={principle.title} />
-                </h3>
-                <img
-                  className="about-principle-photo"
-                  src={assetPath(approachPhotos[index].src)}
-                  alt={approachPhotos[index].alt}
-                  width="1920"
-                  height="1080"
-                  loading="lazy"
-                />
-              </div>
-              <div className="about-prose supplied-prose">
-                {principle.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-        <div className="about-approach-closing">
-          <h3>
-            <HeadingLines
-              text={aboutContent.approach.closingTitle}
-              mobileOnly
-            />
-          </h3>
-          <p className="supplied-prose">{aboutContent.approach.closing}</p>
-        </div>
-      </section>
-
-      <section
         className="about-founder section-shell"
         id="founder"
         aria-labelledby="founder-title"
@@ -215,45 +137,6 @@ export default function About() {
       </section>
 
       <section
-        className="about-liposome section-shell"
-        aria-labelledby="liposome-title"
-      >
-        <header className="about-liposome-heading">
-          <span className="about-kicker">LIPOSOME</span>
-          <h2 id="liposome-title">リポソームとは？</h2>
-        </header>
-        <LiposomeDiagram />
-        <div className="about-liposome-copy">
-          <p className="liposome-lead">脂質の膜で包まれた、小さなカプセル。</p>
-          <div className="about-prose">
-            <p>
-              リポソームは、リン脂質などからなる膜が、袋のように閉じた構造です。膜は二重になっていて、その内側には水の層があります。
-            </p>
-            <p>
-              リン脂質は、私たちの細胞膜にも含まれる成分。リポソームは、この膜のつくりを利用して、内側に水に溶ける物質などを包み込むことができます。
-            </p>
-          </div>
-          <p className="liposome-source">
-            参考：
-            <a
-              href="https://www.iis.u-tokyo.ac.jp/ja/news/2533/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              東京大学生産技術研究所「リポソーム」の用語説明
-              <ExternalLinkIcon />
-              <span className="sr-only">（新しいタブで開きます）</span>
-            </a>
-            <br />
-            一般的な構造の説明です。
-          </p>
-          <Link className="about-reading-link" href="/c-lab/">
-            ビタミンCの豆知識をC Labで読む
-          </Link>
-        </div>
-      </section>
-
-      <section
         className="about-signature section-shell"
         aria-labelledby="signature-title"
       >
@@ -272,12 +155,13 @@ export default function About() {
         className="about-explore section-shell"
         aria-labelledby="explore-title"
       >
+        <AboutLegacyAnchors />
         <div className="about-explore-heading">
           <span className="about-kicker">DISCOVER LIPO PLUS</span>
           <h2 id="explore-title">もっと、LIPO PLUSを。</h2>
         </div>
         <div className="about-explore-grid">
-          <Link className="about-explore-card" href="/products/">
+          <Link className="about-explore-card" href="/features/">
             <div className="about-explore-image">
               <img
                 src={assetPath(site.product.image)}
@@ -288,9 +172,9 @@ export default function About() {
               />
             </div>
             <div className="about-explore-copy">
-              <h3>商品一覧</h3>
-              <p>あなたに合う、はじめ方を。</p>
-              <span className="about-reading-link">商品を見る</span>
+              <h3>LIPO PLUSの特徴</h3>
+              <p>品質、飲みやすさ、リポソームの仕組み。</p>
+              <span className="about-reading-link">特徴を詳しく見る</span>
             </div>
           </Link>
           <Link className="about-explore-card" href="/ambassadors/">

@@ -439,6 +439,14 @@
 .about-chapters a:hover {
   border-color: var(--ink);
 }
+.about-moved-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: 96px;
+}
+.catalog-features-link {
+  margin-bottom: 36px;
+}
 .supplied-prose {
   white-space: pre-line;
 }
@@ -601,8 +609,8 @@
 @media (max-width: 760px) {
   .about-chapters {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
     font-size: 0.75rem;
     padding-block: 4px 24px;
     letter-spacing: 0.035em;
@@ -610,6 +618,7 @@
   .about-chapters a {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding-block: 10px;
   }
@@ -708,7 +717,7 @@
 
 /* A short introduction to the founder's long-form letter. */
 .about-founder {
-  padding-block: 96px 0;
+  padding-block: 0;
   scroll-margin-top: 96px;
 }
 .about-founder-inner {
@@ -778,7 +787,7 @@
 }
 @media (max-width: 760px) {
   .about-founder {
-    padding-block: 56px 0;
+    padding-block: 0;
   }
   .about-founder-inner {
     grid-template-columns: minmax(0, 1fr);

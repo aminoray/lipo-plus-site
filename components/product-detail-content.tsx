@@ -119,7 +119,7 @@ export function ProductDetailContent() {
           <p>リン脂質の膜で成分を包み込む構造を、イラストでご紹介します。</p>
         </header>
         <LiposomeDiagram />
-        <Link className="text-link" href="/about/#liposome-title">
+        <Link className="text-link" href="/features/#liposome-title">
           リポソームについて詳しく読む
         </Link>
       </section>

@@ -1,6 +1,6 @@
 # 開発者の想い・開発ストーリー
 
-AboutのOUR APPROACHの後、リポソーム説明の直前に「開発者の想い」の要約と詳細ページへのボタンを配置し、`/about/development-story/` に遷移します。About目次・共通メニューのAbout子階層・フッターにも導線があります。
+AboutのCONCEPT・OUR BELIEFの後に「開発者の想い」の要約と詳細ページへのボタンを配置し、`/about/development-story/` に遷移します。About目次・共通メニューのAbout子階層・フッターにも導線があります。3つの商品特徴とリポソーム説明は、独立した `/features/` に移しています。
 
 ## 原稿の扱い
 
