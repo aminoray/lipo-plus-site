@@ -817,6 +817,12 @@ input[readonly] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 60px 35px;
+  width: 100%;
+  min-width: 0;
+}
+.ambassador-card {
+  min-width: 0;
+  max-width: 100%;
 }
 .ambassador-photo {
   width: 100%;
@@ -830,8 +836,15 @@ input[readonly] {
   align-items: flex-start;
   gap: 22px;
   padding-top: 24px;
+  min-width: 0;
+}
+.ambassador-card-copy > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .ambassador-number {
+  flex-shrink: 0;
   border-top: 3px solid var(--accent);
   padding-top: 8px;
   font:
@@ -1252,8 +1265,13 @@ input[readonly] {
     padding: 25px 0;
   }
   .ambassador-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 42px;
+  }
+  .ambassador-photo {
+    aspect-ratio: auto;
+    object-fit: contain;
+    max-width: 100%;
   }
   .ambassador-card-copy {
     padding-top: 20px;

@@ -61,7 +61,16 @@ export default function About() {
         aria-labelledby="concept-title"
       >
         <span className="about-kicker">CONCEPT</span>
-        <h2 id="concept-title">{aboutContent.concept.title}</h2>
+        <h2 id="concept-title">
+          {aboutContent.concept.title
+            .split("、")
+            .map((phrase, index, phrases) => (
+              <span className="about-title-phrase" key={phrase}>
+                {phrase}
+                {index < phrases.length - 1 ? "、" : ""}
+              </span>
+            ))}
+        </h2>
         <div className="about-prose supplied-prose">
           {aboutContent.concept.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
