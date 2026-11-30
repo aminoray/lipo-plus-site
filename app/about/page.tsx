@@ -69,9 +69,9 @@ export default function About() {
 
       <nav className="about-chapters section-shell" aria-label="Aboutの目次">
         <a href="#concept-title">CONCEPT</a>
-        <a href="#founder-title">開発者の想い</a>
         <a href="#belief-title">OUR BELIEF</a>
         <a href="#approach-title">OUR APPROACH</a>
+        <a href="#founder-title">開発者の想い</a>
         <a href="#liposome-title">リポソームとは？</a>
       </nav>
 
@@ -94,43 +94,6 @@ export default function About() {
           {aboutContent.concept.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-        </div>
-      </section>
-
-      <section
-        className="about-founder section-shell"
-        id="founder"
-        aria-labelledby="founder-title"
-      >
-        <div className="about-founder-inner">
-          <div className="about-founder-photo">
-            <img
-              src={assetPath("/images/lifestyle/quiet-morning.png")}
-              alt="窓辺の自然光に包まれた、木のテーブルとリネンの椅子"
-              width={1536}
-              height={1024}
-              loading="lazy"
-            />
-          </div>
-          <div className="about-founder-copy">
-            <span className="about-kicker">OUR STORY</span>
-            <h2 id="founder-title">開発者の想い</h2>
-            <p className="about-founder-lead">
-              {founderContent.headline.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-            <p className="about-founder-introduction">
-              {founderContent.teaser}
-            </p>
-            <Link
-              className="button button-outline"
-              href="/about/development-story/"
-              aria-label="もっと見る：創業者の想い"
-            >
-              もっと見る
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -208,6 +171,43 @@ export default function About() {
             />
           </h3>
           <p className="supplied-prose">{aboutContent.approach.closing}</p>
+        </div>
+      </section>
+
+      <section
+        className="about-founder section-shell"
+        id="founder"
+        aria-labelledby="founder-title"
+      >
+        <div className="about-founder-inner">
+          <div className="about-founder-photo">
+            <img
+              src={assetPath("/images/lifestyle/quiet-morning.png")}
+              alt="窓辺の自然光に包まれた、木のテーブルとリネンの椅子"
+              width={1536}
+              height={1024}
+              loading="lazy"
+            />
+          </div>
+          <div className="about-founder-copy">
+            <span className="about-kicker">OUR STORY</span>
+            <h2 id="founder-title">開発者の想い</h2>
+            <p className="about-founder-lead">
+              {founderContent.headline.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+            <p className="about-founder-introduction">
+              {founderContent.teaser}
+            </p>
+            <Link
+              className="button button-outline"
+              href="/about/development-story/"
+              aria-label="もっと見る：創業者の想い"
+            >
+              もっと見る
+            </Link>
+          </div>
         </div>
       </section>
 

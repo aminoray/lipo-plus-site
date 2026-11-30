@@ -708,7 +708,7 @@
 
 /* A short introduction to the founder's long-form letter. */
 .about-founder {
-  padding-block: 0 96px;
+  padding-block: 96px 0;
   scroll-margin-top: 96px;
 }
 .about-founder-inner {
@@ -771,7 +771,7 @@
 }
 @media (max-width: 760px) {
   .about-founder {
-    padding-bottom: 56px;
+    padding-block: 56px 0;
   }
   .about-founder-inner {
     grid-template-columns: minmax(0, 1fr);

@@ -1,6 +1,6 @@
 # 創業者の想い
 
-2026-11-30追加。AboutのCONCEPTの下に、短い「開発者の想い」紹介と「もっと見る」を配置し、`/about/development-story/` に遷移します。About目次・共通メニューのAbout子階層・フッターにも導線があります。
+2026-11-30追加。AboutのOUR APPROACHの後、リポソーム説明の直前に、短い「開発者の想い」紹介と「もっと見る」を配置し、`/about/development-story/` に遷移します。About目次・共通メニューのAbout子階層・フッターにも導線があります。
 
 ## 原稿の扱い
 
