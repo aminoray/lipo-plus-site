@@ -71,12 +71,12 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   "giftee-inspired": {
     concept: "やわらかな光を、日常に。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light・縦書き", family: sans, weight: "300", size: "PC 38–54px / スマホ 29–34px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・横書き", family: sans, weight: "300", size: "PC 25–50px / スマホ 29–34px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "大きな円と淡い光", text: "#F1AB3Fの透明度を変えた円形グラデーション。白・グレーを基本に、あたたかさを添える。" },
-      { title: "非対称の構図", text: "商品写真の円と縦書きコピーをずらして配置。丸い写真と、線でつなぐ見出しで統一。" },
-      { title: "スマホにも縦書きの余韻", text: "縦書きコピーを上段に、丸い商品写真を下段に配置。文字と商品が重ならない設計。" },
+      { title: "非対称の構図", text: "商品写真の円と横書きコピーを左右にずらして配置。丸い写真と、線でつなぐ見出しで統一。" },
+      { title: "スマホでも自然な横書き", text: "横書きコピーを上段に、丸い商品写真を下段に配置。文字と商品が重ならない設計。" },
     ],
     reference: { label: "giftee 採用サイト", href: "https://careers.giftee.co.jp/" },
   },

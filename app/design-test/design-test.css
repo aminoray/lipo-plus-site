@@ -371,8 +371,8 @@
 .dt-hero-orb { position:absolute; width:760px; height:760px; border-radius:50%; left:5%; top:-145px; background:radial-gradient(circle at 58% 45%,#f1ab3f05 5%,#f1ab3f29 50%,#f1ab3f50 70%,#f1ab3f08 100%); }
 .dt-theme-giftee-inspired .dt-hero-picture { position:absolute; width:390px; height:390px; left:19%; top:150px; border-radius:50%; overflow:hidden; box-shadow:0 25px 70px #5555550a; }
 .dt-theme-giftee-inspired .dt-hero-picture img { object-position:89%; }
-.dt-theme-giftee-inspired .dt-hero-copy { top:50px; right:12%; left:auto; display:flex; flex-direction:column; align-items:center; }
-.dt-theme-giftee-inspired .dt-hero h1 { writing-mode:vertical-rl; color:var(--design-test-ink); font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(38px,3.6vw,54px); line-height:1.9; letter-spacing:.08em; }
+.dt-theme-giftee-inspired .dt-hero-copy { top:180px; left:60%; right:5%; display:flex; flex-direction:column; align-items:flex-start; }
+.dt-theme-giftee-inspired .dt-hero h1 { writing-mode:horizontal-tb; color:var(--design-test-ink); font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(32px,3.25vw,50px); line-height:1.9; letter-spacing:.08em; }
 .dt-theme-giftee-inspired .dt-hero h1 span { display:block; white-space:nowrap; }
 .dt-theme-giftee-inspired .dt-hero h1 br { display:none; }
 .dt-theme-giftee-inspired .dt-hero-copy > img { width:200px; margin-top:38px; }
@@ -389,8 +389,8 @@
 .dt-theme-giftee-inspired .dt-product { background:white; }
 .dt-theme-giftee-inspired .dt-product-photo { border-radius:50% 50% 4px 50%; }
 .dt-card-giftee-inspired .dt-thumbnail { background:radial-gradient(circle at 35% 45%,#f1ab3f15,#f1ab3f50 40%,var(--surface) 70%); }
-.dt-card-giftee-inspired .dt-thumbnail img { position:absolute; width:45%; height:74%; left:12%; top:16%; border-radius:50%; object-position:90%; }
-.dt-card-giftee-inspired .dt-thumbnail > span { writing-mode:vertical-rl; top:10%; left:auto; right:13%; font-family:"Hiragino Sans",var(--sans); font-weight:300; color:var(--design-test-ink); font-size:clamp(12px,1.3vw,19px); }
+.dt-card-giftee-inspired .dt-thumbnail img { position:absolute; width:40%; height:66%; left:8%; top:20%; border-radius:50%; object-position:90%; }
+.dt-card-giftee-inspired .dt-thumbnail > span { writing-mode:horizontal-tb; top:30%; left:55%; right:4%; font-family:"Hiragino Sans",var(--sans); font-weight:300; color:var(--design-test-ink); font-size:clamp(9px,1vw,14px); white-space:nowrap; }
 
 /* F: an immersive photograph, clear product lineup, and centered concept. */
 .dt-theme-lypo-inspired .dt-store-header { padding-inline:5%; }
@@ -430,8 +430,9 @@
 @media(min-width:701px) and (max-width:1050px) {
   .dt-theme-light-gothic .dt-hero { grid-template-columns:1fr; }
   .dt-theme-light-gothic .dt-hero-aside { display:none; }
-  .dt-theme-giftee-inspired .dt-hero-picture { width:340px; height:340px; left:13%; top:175px; }
-  .dt-theme-giftee-inspired .dt-hero-copy { right:9%; }
+  .dt-theme-giftee-inspired .dt-hero-picture { width:min(38vw,340px); height:min(38vw,340px); left:7%; top:175px; }
+  .dt-theme-giftee-inspired .dt-hero-copy { left:52%; right:5%; top:190px; }
+  .dt-theme-giftee-inspired .dt-hero h1 { font-size:clamp(25px,3.5vw,37px); }
   .dt-theme-giftee-inspired .dt-hero-aside { left:16%; }
   .dt-direction-layout > div { gap:24px; }
   .dt-mini-palette { gap:4px; }
@@ -478,13 +479,13 @@
   .dt-theme-light-gothic .dt-campaign-grid { gap:40px; }
   .dt-theme-light-gothic .dt-product-photo { width:100%; }
   .dt-card-light-gothic .dt-thumbnail > span { font-size:18px; }
-  .dt-theme-giftee-inspired .dt-hero { height:740px; }
+  .dt-theme-giftee-inspired .dt-hero { height:650px; }
   .dt-hero-orb { width:580px; height:580px; left:-280px; top:155px; }
-  .dt-hero-side-label { top:30px; left:24px; font-size:8px; }
-  .dt-theme-giftee-inspired .dt-hero-copy { top:28px; right:26px; }
+  .dt-hero-side-label { top:auto; bottom:94px; left:25px; font-size:8px; writing-mode:horizontal-tb; }
+  .dt-theme-giftee-inspired .dt-hero-copy { top:35px; left:25px; right:25px; }
   .dt-theme-giftee-inspired .dt-hero h1 { font-size:clamp(29px,8.5vw,34px); line-height:1.8; }
   .dt-theme-giftee-inspired .dt-hero-copy > img { width:155px; margin-top:25px; }
-  .dt-theme-giftee-inspired .dt-hero-picture { left:24px; top:380px; width:265px; height:265px; bottom:auto; }
+  .dt-theme-giftee-inspired .dt-hero-picture { left:24px; top:260px; width:265px; height:265px; bottom:auto; }
   .dt-theme-giftee-inspired .dt-hero-picture img { mask-image:none; }
   .dt-theme-giftee-inspired .dt-hero-aside { left:25px; bottom:32px; font-size:10px; }
   .dt-theme-giftee-inspired .dt-scroll { right:25px; bottom:34px; }
@@ -493,7 +494,7 @@
   .dt-theme-giftee-inspired .dt-about-copy h2 { font-size:30px; }
   .dt-theme-giftee-inspired .dt-campaign-card > img { width:170px; height:170px; aspect-ratio:1; }
   .dt-theme-giftee-inspired .dt-campaign-card > div { padding:25px 28px; }
-  .dt-card-giftee-inspired .dt-thumbnail > span { font-size:18px; }
+  .dt-card-giftee-inspired .dt-thumbnail > span { font-size:clamp(11px,3.2vw,14px); }
   .dt-theme-lypo-inspired .dt-hero { height:650px; background:var(--surface); }
   .dt-theme-lypo-inspired .dt-hero-picture { top:150px; bottom:auto; height:390px; }
   .dt-theme-lypo-inspired .dt-hero-picture img { object-position:90%; mask-image:linear-gradient(to bottom,transparent,#000 20%); }
@@ -516,8 +517,8 @@
   .dt-card-lypo-inspired .dt-thumbnail > span { font-size:18px; }
 }
 @media(max-width:370px) {
-  .dt-theme-giftee-inspired .dt-hero-picture { width:235px; height:235px; left:20px; top:370px; }
-  .dt-theme-giftee-inspired .dt-hero { height:710px; }
+  .dt-theme-giftee-inspired .dt-hero-picture { width:235px; height:235px; left:20px; top:260px; }
+  .dt-theme-giftee-inspired .dt-hero { height:620px; }
   .dt-direction-heading h2 { font-size:23px; }
   .dt-mini-palette { gap:4px; }
   .dt-mini-palette small { font-size:7px; }
