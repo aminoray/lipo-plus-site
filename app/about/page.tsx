@@ -227,7 +227,7 @@ export default function About() {
             </div>
           </Link>
           <Link className="about-explore-card" href="/ambassadors/">
-            <div className="about-explore-image">
+            <div className="about-explore-image about-explore-image--ambassadors">
               <img
                 src={assetPath("/images/ambassadors/hero.png")}
                 alt="LIPO PLUSのオフィシャルアンバサダーたち"
