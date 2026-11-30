@@ -1,4 +1,6 @@
 "use client";
+
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { useEffect, useState } from "react";
 import Link from "@/components/transition-link";
 import { isCampaignVisible, nextCampaignChange } from "@/lib/campaigns";
@@ -81,9 +83,16 @@ export function MagazineBanners({
                 {banner.description && <p>{banner.description}</p>}
                 <span className="clab-promo-link">
                   {banner.linkLabel ?? "詳しく見る"}
-                  <span aria-hidden="true">↗</span>
+                  {external ? (
+                    <ExternalLinkIcon />
+                  ) : (
+                    <span aria-hidden="true">↗</span>
+                  )}
                 </span>
               </div>
+            )}
+            {external && banner.layout === "image" && (
+              <ExternalLinkIcon className="external-image-link-icon" />
             )}
           </Link>
         );

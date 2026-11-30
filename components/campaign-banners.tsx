@@ -1,4 +1,6 @@
 "use client";
+
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { useEffect, useState } from "react";
 import Link from "@/components/transition-link";
 import {
@@ -83,9 +85,16 @@ export function CampaignBanners() {
                   {campaign.description && <p>{campaign.description}</p>}
                   <span className="campaign-link-label">
                     {campaign.linkLabel ?? "詳しく見る"}
-                    <span aria-hidden="true">↗</span>
+                    {external ? (
+                      <ExternalLinkIcon />
+                    ) : (
+                      <span aria-hidden="true">↗</span>
+                    )}
                   </span>
                 </div>
+              )}
+              {external && campaign.layout === "image" && (
+                <ExternalLinkIcon className="external-image-link-icon" />
               )}
             </Link>
           );

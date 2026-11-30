@@ -1,8 +1,10 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { aboutContent } from "@/lib/about-content";
 import { founderContent } from "@/lib/founder-content";
+import { StoryParagraph } from "@/components/story-paragraph";
 import { LiposomeDiagram } from "@/components/liposome-diagram";
 import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
@@ -182,10 +184,10 @@ export default function About() {
         <div className="about-founder-inner">
           <div className="about-founder-photo">
             <img
-              src={assetPath("/images/lifestyle/quiet-morning.png")}
-              alt="窓辺の自然光に包まれた、木のテーブルとリネンの椅子"
-              width={1536}
-              height={1024}
+              src={assetPath(founderContent.photo.src)}
+              alt={founderContent.photo.alt}
+              width={founderContent.photo.width}
+              height={founderContent.photo.height}
               loading="lazy"
             />
           </div>
@@ -193,19 +195,20 @@ export default function About() {
             <span className="about-kicker">OUR STORY</span>
             <h2 id="founder-title">開発者の想い</h2>
             <p className="about-founder-lead">
-              {founderContent.headline.map((line) => (
+              {founderContent.teaserHeadline.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </p>
-            <p className="about-founder-introduction">
-              {founderContent.teaser}
-            </p>
+            <div className="about-founder-introduction">
+              {founderContent.teaser.map((paragraph) => (
+                <StoryParagraph key={paragraph.text} paragraph={paragraph} />
+              ))}
+            </div>
             <Link
               className="button button-outline"
               href="/about/development-story/"
-              aria-label="もっと見る：創業者の想い"
             >
-              もっと見る
+              {founderContent.teaserLinkLabel}
             </Link>
           </div>
         </div>
@@ -238,6 +241,7 @@ export default function About() {
               rel="noopener noreferrer"
             >
               東京大学生産技術研究所「リポソーム」の用語説明
+              <ExternalLinkIcon />
               <span className="sr-only">（新しいタブで開きます）</span>
             </a>
             <br />

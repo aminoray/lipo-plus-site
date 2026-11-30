@@ -1,4 +1,6 @@
 "use client";
+
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Keyboard, A11y } from "swiper/modules";
@@ -80,7 +82,7 @@ export function ReviewSlider() {
         公式サイト掲載コメントの要約です。個人の感想です。
         <br />
         <a href={voiceSource} target="_blank" rel="noopener noreferrer">
-          公式サイトで元のコメントを読む ↗
+          公式サイトで元のコメントを読む <ExternalLinkIcon />
         </a>
       </p>
     </div>

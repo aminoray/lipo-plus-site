@@ -1,5 +1,7 @@
 "use client";
 
+import { ExternalLinkIcon } from "@/components/external-link-icon";
+
 import Link from "@/components/transition-link";
 import { useEffect, useRef, useState } from "react";
 import { navigation, policyLinks, type NavigationLink } from "@/lib/navigation";
@@ -94,7 +96,7 @@ export function Header() {
         rel="noopener noreferrer"
         onClick={closeMenus}
       >
-        {item.label} <span aria-hidden="true">↗</span>
+        {item.label} <ExternalLinkIcon />
         <span className="sr-only">（新しいタブで開きます）</span>
       </a>
     ) : (

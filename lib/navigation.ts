@@ -11,7 +11,7 @@ export const navigation: NavigationGroup[] = [
     href: "/about/",
     children: [
       { label: "コンセプト・私たちの想い", href: "/about/" },
-      { label: "創業者の想い", href: "/about/development-story/" },
+      { label: "開発者の想い", href: "/about/development-story/" },
       { label: "オフィシャルアンバサダー", href: "/ambassadors/" },
       { label: "お取扱いクリニック・店舗情報", href: "/stores/" },
       {

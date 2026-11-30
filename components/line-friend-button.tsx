@@ -1,5 +1,7 @@
 "use client";
 
+import { ExternalLinkIcon } from "@/components/external-link-icon";
+
 import { useId, useRef } from "react";
 import { site, assetPath } from "@/lib/site-content";
 
@@ -31,6 +33,7 @@ export function LineFriendButton() {
         aria-label="LINE登録で1,000円OFFクーポンGET（新しいタブで開きます）"
       >
         {label}
+        <ExternalLinkIcon />
       </a>
     );
   }

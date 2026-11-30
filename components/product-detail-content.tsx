@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import Link from "@/components/transition-link";
 import { ProductFaq } from "@/components/product-faq";
 import { LiposomeDiagram } from "@/components/liposome-diagram";
@@ -198,6 +199,7 @@ export function ProductDetailContent() {
           出典：
           <a href={detail.productUrl} target="_blank" rel="noopener noreferrer">
             公式商品ページ（30包入り）
+            <ExternalLinkIcon />
           </a>{" "}
           ／ 確認日：2026.11.30
           <br />
@@ -230,7 +232,9 @@ export function ProductDetailContent() {
               rel="noopener noreferrer"
               className="button button-outline"
             >
-              公式ショップで確認<span className="sr-only">（新しいタブ）</span>
+              公式ショップで確認
+              <ExternalLinkIcon />
+              <span className="sr-only">（新しいタブ）</span>
             </a>
           </article>
           <article>
@@ -254,6 +258,7 @@ export function ProductDetailContent() {
             rel="noopener noreferrer"
           >
             現行公式ショップ
+            <ExternalLinkIcon />
           </a>
           をご確認ください。このプレビューでの注文・決済はできません。
         </p>

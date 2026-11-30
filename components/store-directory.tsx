@@ -1,4 +1,6 @@
 "use client";
+
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { useState } from "react";
 import { stores } from "@/lib/support-content";
 export function StoreDirectory() {
@@ -57,7 +59,7 @@ export function StoreDirectory() {
               className="text-link"
               aria-label={`${store.name}の公式サイト（新しいタブで開きます）`}
             >
-              店舗サイトへ ↗
+              店舗サイトへ <ExternalLinkIcon />
             </a>
           </article>
         ))}

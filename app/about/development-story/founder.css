@@ -52,9 +52,8 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: 52% center;
+  aspect-ratio: 3/2;
+  object-fit: contain;
 }
 .founder-cover-photo figcaption,
 .founder-interlude-photo figcaption {
@@ -66,7 +65,7 @@
 }
 .founder-reading-layout {
   display: grid;
-  grid-template-columns: 190px minmax(0, 660px);
+  grid-template-columns: 210px minmax(0, 660px);
   justify-content: center;
   gap: clamp(48px, 7vw, 100px);
   padding-top: 66px;
@@ -120,6 +119,7 @@
 .founder-introduction {
   font: 19px/2.25 var(--serif);
   letter-spacing: 0.035em;
+  white-space: pre-line;
 }
 .founder-introduction p + p {
   margin-top: 24px;
@@ -154,9 +154,30 @@
   letter-spacing: 0.035em;
   line-break: strict;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
-.founder-prose p + p {
+.founder-prose > * + * {
   margin-top: 26px;
+}
+.founder-prose strong {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: var(--brand-brown);
+}
+.story-quote {
+  margin-inline: 0;
+  padding: 18px 24px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--brand-brown);
+}
+.story-reference {
+  display: block;
+  font: 12px/1.9 var(--sans);
+  margin-top: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .founder-interlude-photo {
   margin: 54px 0 0;
@@ -186,6 +207,11 @@
   font: 22px/1.5 var(--serif);
   letter-spacing: 0.2em;
   margin-top: 26px;
+}
+.founder-signature > span {
+  font: 11px/1.5 var(--sans);
+  letter-spacing: 0.08em;
+  margin-right: 12px;
 }
 .founder-return {
   border-top: 1px solid var(--line);
@@ -241,9 +267,6 @@
     margin-top: 24px;
     font-size: 13px;
   }
-  .founder-cover-photo img {
-    aspect-ratio: 4/3;
-  }
   .founder-cover-photo figcaption,
   .founder-interlude-photo figcaption {
     font-size: 10px;
@@ -294,7 +317,7 @@
     line-height: 2.15;
     letter-spacing: 0.025em;
   }
-  .founder-prose p + p {
+  .founder-prose > * + * {
     margin-top: 22px;
   }
   .founder-interlude-photo {

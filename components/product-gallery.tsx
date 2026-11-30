@@ -1,5 +1,7 @@
 "use client";
 
+import { ExternalLinkIcon } from "@/components/external-link-icon";
+
 import { useId, useState } from "react";
 import { productGalleryImages } from "@/lib/product-images";
 import { assetPath } from "@/lib/site-content";
@@ -16,6 +18,7 @@ export function ProductGallery() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${image.caption}の画像を拡大して見る（新しいタブ）`}
+          className="external-image-link"
         >
           <img
             id={imageId}
@@ -26,6 +29,7 @@ export function ProductGallery() {
             height="1080"
             fetchPriority="high"
           />
+          <ExternalLinkIcon className="external-image-link-icon" />
         </a>
         <figcaption>
           <span aria-live="polite">{image.caption}</span>
@@ -34,7 +38,9 @@ export function ProductGallery() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            画像を拡大<span className="sr-only">（新しいタブ）</span>
+            画像を拡大
+            <ExternalLinkIcon />
+            <span className="sr-only">（新しいタブ）</span>
           </a>
         </figcaption>
       </figure>

@@ -1303,6 +1303,35 @@ h3 {
     justify-content: center;
   }
 }
+/* New-tab links share the supplied overlapping-window mark. */
+.external-link-icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  flex-shrink: 0;
+  vertical-align: -0.1em;
+  margin-inline-start: 0.4em;
+}
+.external-image-link,
+.campaign-image-only,
+.clab-promo-image {
+  display: block;
+  position: relative;
+}
+.external-image-link-icon {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  pointer-events: none;
+}
+.button:has(> .external-link-icon)::after {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

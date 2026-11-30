@@ -1,4 +1,6 @@
 "use client";
+
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { useEffect, useState, type CSSProperties } from "react";
 import { assetPath } from "@/lib/site-content";
 import { stores } from "@/lib/support-content";
@@ -42,7 +44,10 @@ export function LogoMarquee({ duration = 20 }: { duration?: number }) {
                     width={164}
                     height={56}
                   />
-                  <span>{store.name.replace("BEYOND ", "")}</span>
+                  <span>
+                    {store.name.replace("BEYOND ", "")}
+                    <ExternalLinkIcon />
+                  </span>
                   <span className="sr-only">（新しいタブで開きます）</span>
                 </a>
               </li>
@@ -58,7 +63,10 @@ export function LogoMarquee({ duration = 20 }: { duration?: number }) {
                     width={164}
                     height={56}
                   />
-                  <span>{store.name.replace("BEYOND ", "")}</span>
+                  <span>
+                    {store.name.replace("BEYOND ", "")}
+                    <ExternalLinkIcon />
+                  </span>
                 </span>
               </li>
             ))}

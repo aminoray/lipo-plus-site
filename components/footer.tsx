@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { navigation, policyLinks } from "@/lib/navigation";
@@ -30,7 +31,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.label} ↗
+                      {item.label} <ExternalLinkIcon />
                       <span className="sr-only">（新しいタブで開きます）</span>
                     </a>
                   ) : (
@@ -49,7 +50,8 @@ export function Footer() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Instagram ↗<span className="sr-only">（新しいタブで開きます）</span>
+          Instagram <ExternalLinkIcon />
+          <span className="sr-only">（新しいタブで開きます）</span>
         </a>
       </div>
       <nav className="footer-policy-links" aria-label="規約・ポリシー">

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { BrandLogo } from "@/components/brand-logo";
+import { StoryParagraph } from "@/components/story-paragraph";
 import { founderContent as content } from "@/lib/founder-content";
 import { assetPath } from "@/lib/site-content";
 import "./founder.css";
 
 export const metadata: Metadata = {
-  title: "創業者の想い｜About",
+  title: "開発者の想い｜LIPO PLUS 開発ストーリー",
   description:
-    "LIPO PLUSに込めた想いを、竹田の言葉で。毎日の小さな習慣と、続けたくなるものづくりについて。",
+    "大切な人と過ごす、何気ない毎日のために。母との別れから生まれた想いと、LIPO PLUSのものづくりについて、CEO・竹田が綴ります。",
 };
 
 export default function FounderPage() {
@@ -24,7 +25,7 @@ export default function FounderPage() {
       <article>
         <header className="founder-cover section-shell">
           <div className="founder-cover-copy">
-            <span className="about-kicker">FOUNDER’S LETTER</span>
+            <span className="about-kicker">DEVELOPMENT STORY</span>
             <h1>{content.title}</h1>
             <p className="founder-cover-lead">
               {content.headline.map((line) => (
@@ -33,25 +34,27 @@ export default function FounderPage() {
             </p>
             <div className="founder-byline">
               <span>LIPO PLUS</span>
-              <span>{content.author}</span>
+              <span>
+                {content.authorRole} {content.author}
+              </span>
             </div>
           </div>
           <figure className="founder-cover-photo">
             <img
-              src={assetPath("/images/lifestyle/quiet-morning.png")}
-              alt="朝の光が差し込む窓辺。木のテーブルに置かれたカップと本"
-              width={1536}
-              height={1024}
+              src={assetPath(content.photo.src)}
+              alt={content.photo.alt}
+              width={content.photo.width}
+              height={content.photo.height}
               fetchPriority="high"
             />
-            <figcaption>毎日の中に、自分を大切にする時間を。</figcaption>
+            <figcaption>LIPO PLUS CEO {content.author}</figcaption>
           </figure>
         </header>
 
         <div className="founder-reading-layout section-shell">
           <aside className="founder-contents">
-            <nav aria-label="創業者の想いの目次">
-              <p>IN THIS LETTER</p>
+            <nav aria-label="開発者の想いの目次">
+              <p>CONTENTS</p>
               {content.chapters.map((chapter, index) => (
                 <a href={`#${chapter.id}`} key={chapter.id}>
                   <span aria-hidden="true">0{index + 1}</span>
@@ -69,7 +72,7 @@ export default function FounderPage() {
             )}
             <div className="founder-introduction">
               {content.introduction.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <StoryParagraph key={paragraph.text} paragraph={paragraph} />
               ))}
             </div>
             {content.chapters.map((chapter, index) => (
@@ -89,7 +92,10 @@ export default function FounderPage() {
                 </h2>
                 <div className="founder-prose">
                   {chapter.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <StoryParagraph
+                      key={paragraph.text}
+                      paragraph={paragraph}
+                    />
                   ))}
                 </div>
                 {index === 1 && (
@@ -113,7 +119,9 @@ export default function FounderPage() {
               <div className="founder-signoff-logo">
                 <BrandLogo color="brown" />
               </div>
-              <p className="founder-signature">{content.author}</p>
+              <p className="founder-signature">
+                <span>{content.authorRole}</span> {content.author}
+              </p>
             </footer>
           </div>
         </div>

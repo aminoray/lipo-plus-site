@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 import { StoreDirectory } from "@/components/store-directory";
@@ -40,7 +41,7 @@ export default function StoresPage() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          東京サプリメントラボの取扱店舗案内 ↗
+          東京サプリメントラボの取扱店舗案内 <ExternalLinkIcon />
         </a>
         <br />
         情報確認日：2026.11.29
@@ -57,7 +58,7 @@ export default function StoresPage() {
           rel="noopener noreferrer"
           className="button button-outline"
         >
-          法人のお問い合わせ ↗
+          法人のお問い合わせ <ExternalLinkIcon />
         </a>
       </aside>
     </main>

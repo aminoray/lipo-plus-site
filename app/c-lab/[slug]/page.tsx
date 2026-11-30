@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { SplitReveal } from "@/components/motion/split-reveal";
@@ -91,6 +92,7 @@ export default async function MagazineArticlePage({
                     rel="noopener noreferrer"
                   >
                     {source.label}
+                    <ExternalLinkIcon />
                     <span className="sr-only">（新しいタブで開きます）</span>
                   </a>
                 </li>

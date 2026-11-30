@@ -1,5 +1,7 @@
 "use client";
 
+import { ExternalLinkIcon } from "@/components/external-link-icon";
+
 import Link from "@/components/transition-link";
 import { useId, useState } from "react";
 import { MAX_QUANTITY, Product, products } from "@/lib/catalog";
@@ -109,7 +111,7 @@ export function PurchasePanel({ product }: { product: Product }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              公式ショップで条件を確認 ↗
+              公式ショップで条件を確認 <ExternalLinkIcon />
               <span className="sr-only">（新しいタブ）</span>
             </a>
             <p className="quiet-note">

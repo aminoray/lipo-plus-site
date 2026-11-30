@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { ambassadors, ambassadorSource } from "@/lib/ambassadors";
@@ -87,7 +88,7 @@ export default function Ambassadors() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        インタビューを読む <span aria-hidden="true">↗</span>
+                        インタビューを読む <ExternalLinkIcon />
                         <span className="sr-only">
                           （外部サイト・新しいタブ）
                         </span>
@@ -106,7 +107,7 @@ export default function Ambassadors() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            愛用アスリートの最新情報を見る <span aria-hidden="true">↗</span>
+            愛用アスリートの最新情報を見る <ExternalLinkIcon />
             <span className="sr-only">
               （東京サプリメントラボ・新しいタブ）
             </span>

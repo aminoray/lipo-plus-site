@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import Link from "@/components/transition-link";
 import { PageHeading } from "@/components/page-heading";
 import type { SupportSection } from "@/lib/support-content";
@@ -74,7 +75,7 @@ export function SupportDocument({
           ))}
           <div className="support-source">
             <a href={source} target="_blank" rel="noopener noreferrer">
-              {sourceLabel} <span aria-hidden="true">↗</span>
+              {sourceLabel} <ExternalLinkIcon />
               <span className="sr-only">（新しいタブで開きます）</span>
             </a>
             <p>公式情報確認日：2026.11.29</p>

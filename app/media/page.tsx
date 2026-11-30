@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { PageHeading } from "@/components/page-heading";
@@ -34,7 +35,7 @@ export default function MediaPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  公式の掲載情報を見る ↗
+                  公式の掲載情報を見る <ExternalLinkIcon />
                 </a>
                 {entry.publication && (
                   <a
@@ -43,7 +44,7 @@ export default function MediaPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    掲載記事を見る ↗
+                    掲載記事を見る <ExternalLinkIcon />
                   </a>
                 )}
               </div>

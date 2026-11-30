@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import { assetPath } from "@/lib/site-content";
 
 export function LiposomeDiagram() {
@@ -9,6 +10,7 @@ export function LiposomeDiagram() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="リポソームビタミンCの説明画像を拡大して見る（新しいタブ）"
+        className="external-image-link"
       >
         <img
           src={image}
@@ -17,11 +19,14 @@ export function LiposomeDiagram() {
           height="941"
           loading="lazy"
         />
+        <ExternalLinkIcon className="external-image-link-icon" />
       </a>
       <figcaption>
         リポソームビタミンCのイメージ{" "}
         <a href={image} target="_blank" rel="noopener noreferrer">
-          画像を拡大して見る<span className="sr-only">（新しいタブ）</span>
+          画像を拡大して見る
+          <ExternalLinkIcon />
+          <span className="sr-only">（新しいタブ）</span>
         </a>
       </figcaption>
     </figure>

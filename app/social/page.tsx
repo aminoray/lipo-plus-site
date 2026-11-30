@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from "@/components/external-link-icon";
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 import { LineFriendButton } from "@/components/line-friend-button";
@@ -35,7 +36,7 @@ export default function SocialPage() {
             rel="noopener noreferrer"
             className="text-link"
           >
-            @lipo_plus_official ↗
+            @lipo_plus_official <ExternalLinkIcon />
             <span className="sr-only">（新しいタブで開きます）</span>
           </a>
         </div>
