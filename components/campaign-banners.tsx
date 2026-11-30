@@ -45,7 +45,7 @@ export function CampaignBanners() {
     >
       <div className="campaigns-heading">
         <span className="eyebrow">NEWS & CAMPAIGN</span>
-        <h2 id="campaigns-title">今、お届けしたいこと。</h2>
+        <h2 id="campaigns-title">キャンペーン情報</h2>
       </div>
       <div className={`campaign-grid${active.length === 1 ? " has-one" : ""}`}>
         {active.map((campaign) => {
