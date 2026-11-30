@@ -85,6 +85,12 @@
 .about-title-phrase {
   display: inline-block;
 }
+.about-heading-line {
+  display: block;
+}
+.about-heading-line--mobile {
+  display: inline;
+}
 .about-prose {
   font-size: 16px;
   line-height: 2.5;
@@ -581,6 +587,9 @@
     grid-template-columns: 0.7fr 1.3fr;
     gap: 5%;
   }
+  .about-principle h3 {
+    font-size: 24px;
+  }
   .about-principle .supplied-prose,
   .about-belief .supplied-prose {
     white-space: normal;
@@ -619,7 +628,7 @@
     position: static;
   }
   .about-belief h2 {
-    font-size: clamp(1.5rem, 6.65vw, 1.625rem);
+    font-size: clamp(1.125rem, 6.4vw, 1.5rem);
     text-wrap: balance;
   }
   .about-prose-emphasis strong {
@@ -658,10 +667,13 @@
     text-align: left;
   }
   .about-approach-closing h3 {
-    font-size: 1.4375rem;
+    font-size: clamp(1.125rem, 6.4vw, 1.4375rem);
     line-height: 1.8;
     letter-spacing: 0.025em;
     margin-bottom: 20px;
+  }
+  .about-heading-line--mobile {
+    display: block;
   }
   .about-approach-closing p {
     font-size: 0.9375rem;

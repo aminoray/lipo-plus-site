@@ -1,5 +1,5 @@
 // Brand copy supplied by the user on 2026-11-29.
-// Newlines preserve the intended rhythm on wider screens; mobile reflows naturally.
+// Paragraphs reflow on mobile. Heading newlines follow the user's requested breaks.
 export const aboutContent = {
   concept: {
     title: "続けたくなる、ビタミンC。",
@@ -16,7 +16,7 @@ export const aboutContent = {
     ],
   },
   belief: {
-    title: "これからも、好きなことを楽しめる私で。",
+    title: "これからも、\n好きなことを楽しめる私で。",
     paragraphs: [
       "自分の足で、行きたい場所へ行ける。\n好きなものを、おいしく食べられる。\n会いたい人に会い、時間を忘れて笑い合える。",
       "私たちが大切にしたいのは、\nそんな日々の中にある喜びです。",
@@ -39,7 +39,7 @@ export const aboutContent = {
     principles: [
       {
         number: "01",
-        title: "安心して使える品質であること。",
+        title: "安心して使える\n品質であること。",
         paragraphs: [
           "毎日口にするものだからこそ、\n安心して選び、続けられること。",
           "自分にも、大切な人にも、安心して勧めたい。",
@@ -49,7 +49,7 @@ export const aboutContent = {
       },
       {
         number: "02",
-        title: "美味しく、飲みやすいこと。",
+        title: "美味しく、\n飲みやすいこと。",
         paragraphs: [
           "口にする時間が、ちょっとした楽しみになること。",
           "毎日飲むものだからこそ、\n味にも、飲みやすさにも妥協したくありません。",
@@ -58,7 +58,7 @@ export const aboutContent = {
       },
       {
         number: "03",
-        title: "小さな実感が、続ける楽しみに。",
+        title: "小さな実感が、\n続ける楽しみに。",
         paragraphs: [
           "飲み始めて3日で、変化を感じた。\nそんな声も寄せられています。",
           "少し変化を感じると、うれしくなる。\nうれしくなると、もう少し続けてみたくなる。",
@@ -70,7 +70,7 @@ export const aboutContent = {
         ],
       },
     ],
-    closingTitle: "「続けられる」から、自然と「続けたくなる」へ。",
+    closingTitle: "「続けられる」から、\n自然と「続けたくなる」へ。",
     closing: "その気持ちを育てることまでが、\n私たちのものづくりです。",
   },
 };

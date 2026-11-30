@@ -13,6 +13,23 @@ export const metadata: Metadata = {
     "続けたくなる、ビタミンC。LIPO PLUSが大切にしたいことと、毎日に寄り添うブランドの想いをご紹介します。",
 };
 
+function HeadingLines({
+  text,
+  mobileOnly = false,
+}: {
+  text: string;
+  mobileOnly?: boolean;
+}) {
+  return text.split("\n").map((line) => (
+    <span
+      className={`about-heading-line${mobileOnly ? " about-heading-line--mobile" : ""}`}
+      key={line}
+    >
+      {line}
+    </span>
+  ));
+}
+
 export default function About() {
   const approachPhotos = [
     productImages.flatlay,
@@ -87,7 +104,9 @@ export default function About() {
           <p>私たちが大切にしたいこと</p>
         </div>
         <div>
-          <h2 id="belief-title">{aboutContent.belief.title}</h2>
+          <h2 id="belief-title">
+            <HeadingLines text={aboutContent.belief.title} />
+          </h2>
           <div className="about-prose supplied-prose">
             {aboutContent.belief.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -123,7 +142,7 @@ export default function About() {
               <div className="about-principle-heading">
                 <h3 id={`principle-${principle.number}`}>
                   <span className="principle-number">{principle.number}</span>
-                  {principle.title}
+                  <HeadingLines text={principle.title} />
                 </h3>
                 <img
                   className="about-principle-photo"
@@ -143,7 +162,12 @@ export default function About() {
           ))}
         </div>
         <div className="about-approach-closing">
-          <h3>{aboutContent.approach.closingTitle}</h3>
+          <h3>
+            <HeadingLines
+              text={aboutContent.approach.closingTitle}
+              mobileOnly
+            />
+          </h3>
           <p className="supplied-prose">{aboutContent.approach.closing}</p>
         </div>
       </section>
