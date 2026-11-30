@@ -607,7 +607,7 @@
     max-width: 540px;
   }
   .about-page .supplied-prose {
-    white-space: pre-line;
+    white-space: normal;
   }
   .about-belief-label {
     position: static;
