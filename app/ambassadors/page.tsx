@@ -65,7 +65,7 @@ export default function Ambassadors() {
                   className="ambassador-photo"
                   src={assetPath(person.image)}
                   alt={`${person.name} ${person.discipline}`}
-                  width={1000}
+                  width={person.imageWidth}
                   height={person.imageHeight}
                   loading="lazy"
                   decoding="async"
@@ -106,7 +106,7 @@ export default function Ambassadors() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            アンバサダーの最新情報を見る <span aria-hidden="true">↗</span>
+            愛用アスリートの最新情報を見る <span aria-hidden="true">↗</span>
             <span className="sr-only">
               （東京サプリメントラボ・新しいタブ）
             </span>
