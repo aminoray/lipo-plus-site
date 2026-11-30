@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
-import type { DesignTest } from "@/lib/design-tests";
+import { hasSingleLineHero, type DesignTest } from "@/lib/design-tests";
 
 export function PreviewHero({ design }: { design: DesignTest }) {
   const classic = design.slug === "classic";
+  const singleLine = hasSingleLineHero(design.slug);
   return <section id="top" className="dt-hero" aria-labelledby="dt-hero-title">
     {design.slug === "giftee-inspired" && <><div className="dt-hero-orb" aria-hidden="true" /><span className="dt-hero-side-label">LIPO PLUS / ABOUT OUR EVERYDAY</span><p className="dt-hero-aside">今の私も、<br />これからの私も、大切に。</p></>}
     <picture className="dt-hero-picture">{classic && <source media="(max-width: 700px)" srcSet={assetPath("/images/lipo-plus-hero-mobile.png")} />}<img src={assetPath(design.image)} alt="LIPO PLUSのパッケージ" width="1672" height="940" fetchPriority="high" /></picture>
-    <div className="dt-hero-copy"><h1 id="dt-hero-title"><span>続けたくなる、</span><br /><span>ビタミンC。</span></h1><img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" /></div>
+    <div className={`dt-hero-copy${singleLine ? " dt-hero-copy--matched" : ""}`}>
+      <h1 id="dt-hero-title">{singleLine ? "続けたくなる、ビタミンC。" : <><span>続けたくなる、</span><br /><span>ビタミンC。</span></>}</h1>
+      {singleLine ? <div className="dt-hero-wordmark"><img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" /></div> : <img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" />}
+    </div>
     {design.slug === "light-gothic" && <p className="dt-hero-aside">いつまでも、健康に、美しく。<br />自分らしく人生を楽しんでいたい。</p>}
     <span className="dt-scroll" aria-hidden="true">SCROLL <span>↓</span></span>
   </section>;

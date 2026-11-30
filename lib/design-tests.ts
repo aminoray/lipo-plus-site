@@ -29,7 +29,7 @@ export const designTests = [
     points: ["白い背景", "余白を広めに", "写真と文字を分離"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "Bと同じ写真・文字色を使い、レイアウトと余白を変えています。",
+    note: "Bと同じ写真・1行のゴシックコピーを使い、写真の配置と余白を変えています。ロゴはコピーと同じ幅です。",
   },
   {
     slug: "light-gothic",
@@ -39,7 +39,7 @@ export const designTests = [
     points: ["細いゴシック", "横長の写真", "整ったグリッド"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "キャッチコピーはゴシック体の300。軽い文字と横長の写真のバランスをご覧ください。",
+    note: "1行のゴシックコピーと同じ幅のロゴを、その下に配置。軽い文字と横長の写真のバランスをご覧ください。",
   },
   {
     slug: "giftee-inspired",
@@ -59,10 +59,13 @@ export const designTests = [
     points: ["Lypo-Cを参考に", "画面いっぱいの写真", "商品を一覧で紹介"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "Lypo-Cの写真・コンセプト・商品一覧の見せ方を参考にした案です。キャッチコピーは明朝体です。",
+    note: "Lypo-Cの写真・コンセプト・商品一覧の見せ方を参考にした案です。キャッチコピーは1行のゴシック体で、その下に同じ幅のロゴを配置しています。",
   },
 ] as const;
 
 export type DesignTest = (typeof designTests)[number];
 export type DesignTestSlug = DesignTest["slug"];
 export const designTestPath = (slug: string) => `/design-test/${slug}/`;
+
+export const hasSingleLineHero = (slug: DesignTestSlug) =>
+  ["soft", "minimal", "light-gothic", "lypo-inspired"].includes(slug);

@@ -552,3 +552,31 @@
   .dt-card-soft .dt-thumbnail > span { font-size:clamp(9px,2.6vw,16px); }
   .dt-theme-soft .dt-type-sample { font-size:clamp(16px,5.5vw,24px); }
 }
+
+/* B / C / D / F share one horizontal Gothic line and an equally wide wordmark. */
+.dt-preview .dt-hero-copy--matched { width:max-content; }
+.dt-preview .dt-hero-copy--matched h1 { position:static; font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(18px,2.4vw,36px); line-height:1.6; letter-spacing:.025em; white-space:nowrap; }
+.dt-hero-wordmark { position:relative; width:100%; aspect-ratio:1685 / 244; margin-top:22px; }
+.dt-hero-wordmark img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.dt-theme-lypo-inspired .dt-hero { height:530px; }
+.dt-theme-lypo-inspired .dt-hero-picture { height:100%; }
+.dt-theme-lypo-inspired .dt-hero-copy--matched { position:absolute; top:32%; left:10%; padding:0; }
+.dt-theme-lypo-inspired .dt-scroll { bottom:28px; }
+.dt-card-matched .dt-thumbnail > span { width:max-content; font-family:"Hiragino Sans",var(--sans); font-weight:300; font-size:clamp(8px,.78vw,12px); line-height:1.8; white-space:nowrap; }
+.dt-card-matched .dt-thumbnail img.dt-thumbnail-logo { position:absolute; top:100%; left:0; width:100%; height:auto; max-width:none; margin:5px 0 0; object-fit:contain; object-position:center; border-radius:0; }
+.dt-card-minimal.dt-card-matched .dt-thumbnail > span { font-size:clamp(6px,.65vw,11px); }
+.dt-card-lypo-inspired .dt-thumbnail { padding-bottom:0; }
+.dt-card-lypo-inspired .dt-thumbnail > span { top:40%; }
+.dt-preview:is(.dt-theme-soft,.dt-theme-minimal,.dt-theme-light-gothic,.dt-theme-lypo-inspired) .dt-type-sample { white-space:nowrap; font-size:clamp(16px,2.2vw,28px); }
+.dt-preview:is(.dt-theme-soft,.dt-theme-minimal,.dt-theme-light-gothic,.dt-theme-lypo-inspired) .dt-type-sample br { display:none; }
+@media(max-width:700px) {
+  .dt-preview .dt-hero-copy--matched h1 { font-size:clamp(17px,5.5vw,26px); }
+  .dt-hero-wordmark { margin-top:18px; }
+  .dt-theme-lypo-inspired .dt-hero { height:600px; }
+  .dt-theme-lypo-inspired .dt-hero-picture { top:auto; bottom:0; height:435px; }
+  .dt-theme-lypo-inspired .dt-hero-copy--matched { top:35px; left:25px; }
+  .dt-theme-lypo-inspired .dt-scroll { bottom:22px; }
+  .dt-card-matched .dt-thumbnail > span { font-size:clamp(9px,2.6vw,16px); }
+  .dt-card-minimal.dt-card-matched .dt-thumbnail > span { font-size:clamp(8px,2.2vw,14px); }
+  .dt-preview:is(.dt-theme-soft,.dt-theme-minimal,.dt-theme-light-gothic,.dt-theme-lypo-inspired) .dt-type-sample { font-size:clamp(16px,5.5vw,24px); }
+}

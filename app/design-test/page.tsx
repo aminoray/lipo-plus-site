@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
-import { designTests, designTestPath, designTestRound } from "@/lib/design-tests";
+import { designTests, designTestPath, designTestRound, hasSingleLineHero } from "@/lib/design-tests";
 import { DesignDirection } from "@/components/design-test/design-direction";
 import { ShareButton } from "@/components/design-test/share-button";
 import { DesignFeedbackForm } from "@/components/design-test/feedback-form";
@@ -17,9 +17,9 @@ export default function DesignTestIndex() {
       <nav className="dt-hub-shortcuts" aria-label="一覧内のデザインへ移動">{designTests.map(design => <a key={design.slug} href={`#design-${design.letter}`}>{design.letter}<span>{design.title}</span></a>)}</nav>
     </section>
     <section className="dt-design-grid" aria-label={`比較する${designTests.length}つのデザイン`}>
-      {designTests.map((design) => <article key={design.slug} id={`design-${design.letter}`} className={`dt-design-card dt-card-${design.slug}`}>
+      {designTests.map((design) => <article key={design.slug} id={`design-${design.letter}`} className={`dt-design-card dt-card-${design.slug}${hasSingleLineHero(design.slug) ? " dt-card-matched" : ""}`}>
         <Link className="dt-card-visual" href={`${designTestPath(design.slug)}#main`} aria-label={`${design.letter}：${design.title}を見る`}>
-          <div className="dt-thumbnail"><img src={assetPath(design.image)} alt="LIPO PLUSのヒーロー写真" width="1366" height="768" /><span>{design.slug === "soft" ? <>続けたくなる、ビタミンC。<img className="dt-thumbnail-logo" src={assetPath("/images/logos/lipo-plus-orange.svg")} alt="LIPO PLUS" width="320" height="47" /></> : <>続けたくなる、<br />ビタミンC。</>}</span></div>
+          <div className="dt-thumbnail"><img src={assetPath(design.image)} alt="LIPO PLUSのヒーロー写真" width="1366" height="768" /><span>{hasSingleLineHero(design.slug) ? <>続けたくなる、ビタミンC。<img className="dt-thumbnail-logo" src={assetPath("/images/logos/lipo-plus-orange.svg")} alt="LIPO PLUS" width="320" height="47" /></> : <>続けたくなる、<br />ビタミンC。</>}</span></div>
         </Link>
         <div className="dt-card-copy"><span className="dt-design-letter">{design.letter}</span><h2>{design.title}</h2><p>{design.description}</p><ul>{design.points.map((point) => <li key={point}>{point}</li>)}</ul><Link className="dt-pill" href={`${designTestPath(design.slug)}#main`}>この案を見る <span aria-hidden="true">→</span></Link><ShareButton path={designTestPath(design.slug)} label={`${design.letter}案のURLをコピー`} /></div>
         <DesignDirection design={design} compact />

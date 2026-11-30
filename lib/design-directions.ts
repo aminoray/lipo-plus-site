@@ -49,23 +49,23 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   minimal: {
     concept: "白い余白に、言葉を。",
     palette: commonPalette,
-    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 35–58px / スマホ 30–34px", className: "serif" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "白を広く使う", text: "メインの文字はグレー。オレンジをロゴと小さなアクセントに絞る。" },
-      { title: "写真と言葉を分ける", text: "PCでは左にコピー、右に写真。Aboutの上下余白は135pxで、静かなリズムをつくる。" },
+      { title: "写真と言葉を分ける", text: "PCでは左に1行のゴシックコピーと同幅のロゴ、右に写真。Aboutの上下余白は135pxで、静かなリズムをつくる。" },
       { title: "端正なスマホ表示", text: "コピーの下に長方形の写真。左右25px、Aboutの上下80pxの余白。" },
     ],
   },
   "light-gothic": {
     concept: "軽やかに、暮らしに馴染む。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light", family: sans, weight: "300", size: "PC 38–68px / スマホ 28–34px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "細いゴシックのコピー", text: "見出しもゴシック体300に統一。本文は400を維持して、軽さと読みやすさを両立。" },
       { title: "横長の写真とグリッド", text: "ヒーローは写真の上にコピーを独立して配置。左右7%、セクション上下110pxの余白。" },
-      { title: "小さくてもゆったり", text: "スマホの左右余白は24px。コピーを2行にし、写真・文章を一列で見せる。" },
+      { title: "小さくてもゆったり", text: "スマホの左右余白は24px。1行のコピーの下に同じ幅のロゴを配置し、写真・文章を一列で見せる。" },
     ],
   },
   "giftee-inspired": {
@@ -83,10 +83,10 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   "lypo-inspired": {
     concept: "透明感と、商品の存在感。",
     palette: commonPalette,
-    typography: { name: "明朝体 / Regular", family: serif, weight: "400", size: "PC 32–54px / スマホ 29–34px", className: "serif" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
-      { title: "画面いっぱいの写真", text: "ヒーローの外側余白と角丸をなくし、商品写真を大きく見せる。ロゴは写真の下に独立。" },
+      { title: "画面いっぱいの写真", text: "ヒーローの外側余白と角丸をなくし、商品写真を大きく見せる。コピーを1行にし、同じ幅のロゴをその直下に配置。" },
       { title: "商品へ自然につなぐ", text: "ヒーローの次に3種類の商品を紹介。中央揃えのコンセプトからキャンペーンへつなぐ。" },
       { title: "白を活かすスマホ表示", text: "コピーと商品を縦に配置。商品一覧は3列、キャンペーンは1列で、写真を切らずに見せる。" },
     ],
