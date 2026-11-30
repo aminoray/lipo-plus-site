@@ -23,7 +23,7 @@
   margin-top: 26px;
 }
 .founder-cover-lead {
-  font: clamp(27px, 2.8vw, 40px) / 1.9 var(--serif);
+  font: clamp(27px, 2.8vw, 40px) / 1.9 var(--display-font, var(--serif));
   letter-spacing: 0.025em;
   margin-top: 30px;
   color: var(--brand-brown);
@@ -92,7 +92,7 @@
   border-bottom: 1px solid var(--line);
 }
 .founder-contents a > span {
-  font: 15px/1.5 var(--serif);
+  font: 15px/1.5 var(--display-font, var(--serif));
   color: var(--brand-brown);
 }
 .founder-contents a:hover {
@@ -117,7 +117,7 @@
   margin-bottom: 4px;
 }
 .founder-introduction {
-  font: 19px/2.25 var(--serif);
+  font: 19px/2.25 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   white-space: pre-line;
 }
@@ -132,7 +132,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  font: 18px/1 var(--serif);
+  font: 18px/1 var(--display-font, var(--serif));
   color: var(--brand-brown);
 }
 .founder-chapter-number::after {
@@ -142,7 +142,7 @@
   background: var(--border);
 }
 .founder-chapter h2 {
-  font: 28px/1.9 var(--serif);
+  font: 28px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.045em;
   margin: 24px 0 32px;
 }
@@ -150,7 +150,7 @@
   display: block;
 }
 .founder-prose {
-  font: 16px/2.35 var(--serif);
+  font: 16px/2.35 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   line-break: strict;
   overflow-wrap: anywhere;
@@ -196,7 +196,7 @@
   text-align: right;
 }
 .founder-signoff > p:first-child {
-  font: 15px/1.9 var(--serif);
+  font: 15px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.06em;
 }
 .founder-signoff-logo {
@@ -204,7 +204,7 @@
   margin: 18px 0 0 auto;
 }
 .founder-signature {
-  font: 22px/1.5 var(--serif);
+  font: 22px/1.5 var(--display-font, var(--serif));
   letter-spacing: 0.2em;
   margin-top: 26px;
 }

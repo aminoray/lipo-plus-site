@@ -7,6 +7,7 @@ import { CommerceProvider } from "@/components/commerce-provider";
 import { PageTransitionProvider } from "@/components/motion/page-transition";
 import { MotionEffects } from "@/components/motion/motion-effects";
 import { ReadingProgress } from "@/components/motion/reading-progress";
+import { SiteDesign } from "@/components/site-design";
 import { MainSiteOnly } from "@/components/main-site-only";
 import "./globals.css";
 import "./pages.css";
@@ -16,6 +17,7 @@ import "./support.css";
 import "./product-detail.css";
 import "./home-updates.css";
 import "./motion.css";
+import "./design-d.css";
 
 export const metadata: Metadata = {
   title: {
@@ -37,16 +39,18 @@ export default function RootLayout({
         </a>
         <PageTransitionProvider>
           <CommerceProvider>
-            <MainSiteOnly>
-              <ReadingProgress />
-              <MotionEffects />
-              <Header />
-            </MainSiteOnly>
-            {children}
-            <MainSiteOnly>
-              <LineInvitation />
-              <Footer />
-            </MainSiteOnly>
+            <SiteDesign>
+              <MainSiteOnly>
+                <ReadingProgress />
+                <MotionEffects />
+                <Header />
+              </MainSiteOnly>
+              {children}
+              <MainSiteOnly>
+                <LineInvitation />
+                <Footer />
+              </MainSiteOnly>
+            </SiteDesign>
           </CommerceProvider>
         </PageTransitionProvider>
       </body>

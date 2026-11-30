@@ -29,7 +29,7 @@
   border-radius: 10px;
 }
 .interview-hero h1 {
-  font: clamp(26px, 2.5vw, 37px) / 1.85 var(--serif);
+  font: clamp(26px, 2.5vw, 37px) / 1.85 var(--display-font, var(--serif));
   margin: 26px 0;
   letter-spacing: 0.04em;
 }
@@ -37,7 +37,7 @@
   display: block;
 }
 .interview-hero-name {
-  font: 23px/1.8 var(--serif);
+  font: 23px/1.8 var(--display-font, var(--serif));
 }
 .interview-hero-name > span {
   display: block;
@@ -70,7 +70,7 @@
   background: var(--surface);
 }
 .interview-profile h2 {
-  font: 23px/1.8 var(--serif);
+  font: 23px/1.8 var(--display-font, var(--serif));
   margin: 14px 0 8px;
 }
 .interview-profile > p {
@@ -140,7 +140,7 @@
   margin-bottom: 9px;
 }
 .interview-chapter h2 {
-  font: clamp(24px, 2.2vw, 30px) / 1.7 var(--serif);
+  font: clamp(24px, 2.2vw, 30px) / 1.7 var(--display-font, var(--serif));
 }
 .interview-exchange {
   margin-top: 34px;
@@ -158,7 +158,7 @@
   height: 36px;
   display: grid;
   place-items: center;
-  font: 16px/1 var(--serif);
+  font: 16px/1 var(--display-font, var(--serif));
 }
 .interview-speaker {
   font-size: 10px;
@@ -240,7 +240,7 @@
   border-radius: 0 0 12px 12px;
 }
 .interview-message h2 {
-  font: 27px/1.9 var(--serif);
+  font: 27px/1.9 var(--display-font, var(--serif));
   margin: 20px 0;
 }
 .interview-message > p {
@@ -277,7 +277,7 @@
   padding: 30px 40px;
 }
 .interview-feature-copy h2 {
-  font: clamp(24px, 2.3vw, 32px) / 1.8 var(--serif);
+  font: clamp(24px, 2.3vw, 32px) / 1.8 var(--display-font, var(--serif));
   margin: 18px 0;
 }
 .interview-feature-copy h2 > span {

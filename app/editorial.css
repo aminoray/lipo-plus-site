@@ -171,7 +171,7 @@
   max-width: 580px;
 }
 .magazine-heading h2 {
-  font: 26px/1.8 var(--serif);
+  font: 26px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.06em;
   margin-bottom: 14px;
 }
@@ -226,7 +226,7 @@
   font-family: Arial, sans-serif;
 }
 .magazine-feature-copy h2 {
-  font: clamp(22px, 2.08vw, 30px) / 1.8 var(--serif);
+  font: clamp(22px, 2.08vw, 30px) / 1.8 var(--display-font, var(--serif));
   letter-spacing: 0.045em;
   margin-top: 20px;
   text-wrap: balance;
@@ -253,7 +253,7 @@
   margin-bottom: 42px;
 }
 .magazine-toolbar h2 {
-  font: 25px/1.6 var(--serif);
+  font: 25px/1.6 var(--display-font, var(--serif));
 }
 .magazine-grid {
   display: grid;
@@ -268,7 +268,7 @@
   gap: 14px;
 }
 .magazine-card h3 {
-  font: 22px/1.8 var(--serif);
+  font: 22px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.025em;
   text-wrap: pretty;
 }
@@ -301,7 +301,7 @@
   letter-spacing: -0.04em;
 }
 .cover-phrase {
-  font: clamp(24px, 2.3vw, 36px) / 1.65 var(--serif);
+  font: clamp(24px, 2.3vw, 36px) / 1.65 var(--display-font, var(--serif));
   letter-spacing: 0.09em;
   white-space: pre-line;
 }
@@ -327,11 +327,11 @@
   margin-bottom: 40px;
 }
 .editorial-section-heading > div > p {
-  font-family: var(--serif);
+  font-family: var(--display-font, var(--serif));
   margin-top: 18px;
 }
 .editorial-section-heading h2:not(.clab-wordmark) {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   margin-top: 12px;
 }
 .home-news {
@@ -388,7 +388,7 @@
 }
 .article-heading h1,
 .news-article h1 {
-  font: clamp(28px, 3vw, 42px) / 1.75 var(--serif);
+  font: clamp(28px, 3vw, 42px) / 1.75 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   margin: 24px 0;
   text-wrap: pretty;
@@ -428,7 +428,7 @@
   font-size: 16px;
 }
 .article-contents > p {
-  font-family: var(--serif);
+  font-family: var(--display-font, var(--serif));
   font-size: 20px;
 }
 .article-contents ul {
@@ -446,7 +446,7 @@
   margin-top: 64px;
 }
 .article-body h2 {
-  font: 27px/1.8 var(--serif);
+  font: 27px/1.8 var(--display-font, var(--serif));
   margin-bottom: 22px;
 }
 .article-body p,
@@ -472,7 +472,7 @@
   padding-top: 30px;
 }
 .article-body .article-sources h2 {
-  font: 18px/1.8 var(--serif);
+  font: 18px/1.8 var(--display-font, var(--serif));
   margin-bottom: 16px;
 }
 .article-sources ul {
@@ -501,7 +501,7 @@
   border-top: 1px solid var(--border);
 }
 .related-articles > h2 {
-  font: 28px/1.8 var(--serif);
+  font: 28px/1.8 var(--display-font, var(--serif));
   margin-bottom: 35px;
 }
 .magazine-grid-pair {
@@ -535,7 +535,7 @@
   border-top: 1px solid var(--border);
 }
 .line-invitation h2 {
-  font: 28px/1.8 var(--serif);
+  font: 28px/1.8 var(--display-font, var(--serif));
   margin: 14px 0 12px;
 }
 .line-invitation p {
@@ -578,7 +578,7 @@
   padding: 40px;
 }
 .line-dialog h2 {
-  font: 24px/1.7 var(--serif);
+  font: 24px/1.7 var(--display-font, var(--serif));
   margin: 20px 0;
 }
 .line-dialog p {

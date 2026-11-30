@@ -1,0 +1,415 @@
+/* Adopted direction D. Scoped so A–F remain independent comparison pages. */
+.site-design-d {
+  --ink: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --brand-brown: var(--ink);
+  --sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
+    sans-serif;
+  --display-font: var(--sans);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 2.1;
+}
+.site-design-d main :is(h1, h2, h3),
+.site-design-d .site-footer h2,
+.site-design-d .line-invitation h2 {
+  font-family: var(--display-font);
+  font-weight: 300;
+}
+.site-design-d .section-shell {
+  padding-inline: 7%;
+}
+.site-design-d .site-header {
+  padding-inline: 7%;
+}
+.site-design-d .desktop-nav a {
+  font-size: 12px;
+}
+.site-design-d .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.site-design-d
+  .button:not(.button-solid):not(.button-orange):not(.button-white):not(
+    :disabled
+  ) {
+  color: var(--ink);
+}
+.site-design-d .button.home-more {
+  font: 14px/1.7 var(--sans);
+  min-width: 210px;
+}
+.site-design-d .section-heading h2 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  letter-spacing: 0.035em;
+}
+.site-design-d .home-hero {
+  width: min(86%, 1400px);
+  margin-inline: auto;
+  padding-top: 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 36px 40px;
+}
+.site-design-d .home-hero-title {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+}
+.site-design-d .home-hero-tagline {
+  display: block;
+  font-size: clamp(18px, 2.4vw, 36px);
+  font-weight: 300;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.site-design-d .home-hero-logo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1685/244;
+  margin-top: 22px;
+}
+.site-design-d .home-hero-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.site-design-d .home-hero-aside {
+  padding-bottom: 5px;
+  font-size: 12px;
+  line-height: 2.3;
+}
+.site-design-d .home-hero-photo {
+  position: relative;
+  grid-column: 1/-1;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 2.4;
+}
+.site-design-d .home-hero-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 65%;
+  transform-origin: 80% 65%;
+}
+.site-design-d .home-hero-scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font:
+    9px/1.6 Arial,
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.site-design-d .home-hero-scroll > span {
+  font-size: 22px;
+}
+.site-design-d .intro {
+  padding-block: 110px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13%;
+  align-items: start;
+}
+.site-design-d .intro-lead {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+}
+.site-design-d .intro h2 {
+  font-size: clamp(30px, 3.1vw, 42px);
+  letter-spacing: 0.035em;
+  line-height: 1.65;
+  margin: 0 0 30px;
+}
+.site-design-d .intro-copy p {
+  font-size: 14px;
+  line-height: 2.1;
+  letter-spacing: 0.015em;
+  margin-top: 22px;
+}
+.site-design-d .intro-copy p:first-child {
+  margin-top: 0;
+}
+.site-design-d .intro-photograph {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: auto;
+  background: none;
+  overflow: visible;
+}
+.site-design-d .intro-photo-frame {
+  overflow: hidden;
+  aspect-ratio: 0.9;
+  margin-top: 32px;
+}
+.site-design-d .intro-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65%;
+}
+.site-design-d .intro-photograph > p {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin-top: 28px;
+}
+.site-design-d .home-campaigns {
+  background: var(--surface);
+  padding-block: 110px;
+}
+.site-design-d .campaigns-heading {
+  display: block;
+  position: relative;
+  margin-bottom: 38px;
+}
+.site-design-d .campaigns-heading h2 {
+  font-size: 30px;
+  margin-top: 12px;
+}
+.site-design-d .campaign-grid {
+  gap: 7%;
+}
+.site-design-d .campaign-banner.campaign-editorial {
+  display: block;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.site-design-d .campaign-editorial .campaign-image {
+  min-height: 0;
+  aspect-ratio: 1.7;
+}
+.site-design-d .campaign-editorial .campaign-image img {
+  position: static;
+  height: 100%;
+  object-fit: cover;
+}
+.site-design-d .campaign-copy {
+  padding: 28px 0 0;
+}
+.site-design-d .campaign-copy h3 {
+  font-size: 25px;
+  line-height: 1.65;
+}
+.site-design-d .campaign-copy p {
+  font-size: 13px;
+}
+.site-design-d .campaign-link-label {
+  border-color: var(--line);
+  padding-top: 16px;
+}
+.site-design-d .campaign-link-label > span {
+  color: var(--accent);
+}
+.site-design-d .product-section {
+  padding-block: 110px;
+}
+.site-design-d .product-description {
+  font-weight: 300;
+  font-size: 18px;
+}
+.site-design-d .daily-section {
+  padding-block: 110px;
+  background: var(--white);
+}
+.site-design-d .daily-heading h2 {
+  letter-spacing: 0.04em;
+}
+.site-design-d .voices-section,
+.site-design-d .faq-section {
+  padding-block: 110px;
+}
+.site-design-d .voice-initial {
+  color: var(--ink);
+  font-weight: 300;
+}
+.site-design-d .count-value {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--accent);
+}
+.site-design-d .swiper-pagination-bullet {
+  border-color: var(--ink);
+}
+.site-design-d .swiper-pagination-bullet-active {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.site-design-d .about-cover h1 {
+  font-size: clamp(72px, 8vw, 112px);
+  letter-spacing: 0.02em;
+}
+.site-design-d .about-cover-copy > p {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+.site-design-d .about-page h2 {
+  letter-spacing: 0.035em;
+}
+.site-design-d .about-prose {
+  font-size: 15px;
+  line-height: 2.3;
+}
+.site-design-d .about-prose strong {
+  font-weight: 500;
+}
+.site-design-d
+  :is(
+    .column-hero-image,
+    .column-intro,
+    .column-chapter figure img,
+    .column-takeaway,
+    .story-product-note,
+    .interview-feature > a,
+    .interview-hero > img
+  ) {
+  border-radius: 0;
+}
+.site-design-d .column-hero h1 {
+  letter-spacing: 0.025em;
+}
+.site-design-d .story-kicker {
+  color: var(--ink);
+}
+.site-design-d .line-invitation {
+  background: var(--surface);
+}
+.site-design-d .footer-top > p {
+  font-family: var(--sans);
+  font-weight: 300;
+}
+@media (max-width: 1100px) {
+  .site-design-d .site-header {
+    padding-inline: 5%;
+  }
+}
+@media (max-width: 900px) {
+  .site-design-d .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-design-d .home-hero-aside {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .site-design-d .section-shell {
+    padding-inline: 24px;
+  }
+  .site-design-d .story-shell {
+    width: calc(100% - 48px);
+  }
+  .site-design-d .site-header {
+    padding-inline: 20px;
+  }
+  .site-design-d .home-hero {
+    width: calc(100% - 48px);
+    padding-top: 30px;
+    padding-bottom: 30px;
+    gap: 25px;
+  }
+  .site-design-d .home-hero-tagline {
+    font-size: clamp(17px, 5.5vw, 26px);
+  }
+  .site-design-d .home-hero-logo {
+    margin-top: 18px;
+  }
+  .site-design-d .home-hero-photo {
+    aspect-ratio: 1.1;
+  }
+  .site-design-d .home-hero-photo > img {
+    object-position: 90% center;
+    transform-origin: 90% center;
+  }
+  .site-design-d .home-hero-scroll {
+    bottom: 12px;
+    right: 12px;
+    left: auto;
+    font-size: 7px;
+    gap: 10px;
+  }
+  .site-design-d .home-hero-scroll > span {
+    font-size: 16px;
+  }
+  .site-design-d .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-block: 70px;
+  }
+  .site-design-d .intro-photograph {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .site-design-d .intro-lead {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .site-design-d .intro-photo-frame {
+    aspect-ratio: 1.2;
+    margin-top: 24px;
+  }
+  .site-design-d .intro h2 {
+    font-size: 30px;
+  }
+  .site-design-d .intro-copy p {
+    font-size: 13px;
+    line-height: 2.15;
+  }
+  .site-design-d .intro-photograph > p {
+    font-size: 11px;
+    margin-top: 20px;
+  }
+  .site-design-d .home-campaigns,
+  .site-design-d .product-section,
+  .site-design-d .daily-section,
+  .site-design-d .voices-section,
+  .site-design-d .faq-section {
+    padding-block: 70px;
+  }
+  .site-design-d .campaigns-heading h2 {
+    font-size: 26px;
+  }
+  .site-design-d .campaign-grid {
+    gap: 40px;
+  }
+  .site-design-d .campaign-copy {
+    padding-top: 22px;
+  }
+  .site-design-d .campaign-copy h3 {
+    font-size: 24px;
+  }
+  .site-design-d .campaign-editorial .campaign-image {
+    aspect-ratio: auto;
+  }
+  .site-design-d .campaign-editorial .campaign-image img {
+    height: auto;
+  }
+  .site-design-d .about-cover h1 {
+    font-size: 72px;
+  }
+  .site-design-d .about-prose {
+    font-size: 14px;
+    line-height: 2.15;
+  }
+  .site-design-d .inner-page-heading h1 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+}
+@media (max-width: 360px) {
+  .site-design-d .intro h2 {
+    font-size: 28px;
+  }
+  .site-design-d .section-heading h2 {
+    font-size: 25px;
+  }
+}

@@ -3,7 +3,7 @@ export const site = {
   tagline: "続けたくなる、ビタミンC。",
   description:
     "毎日に、小さなプラスを。LIPO PLUS（リポプラス）の新しいオンラインストアを検討するデザインプレビューです。",
-  heroImage: "/images/lipo-plus-hero-clean.png",
+  heroImage: "/images/design-test/hero-light.png",
   mobileHeroImage: "/images/lipo-plus-hero-mobile.png",
   // Replace with the confirmed official friend-add URL when available.
   line: { friendUrl: null as string | null },

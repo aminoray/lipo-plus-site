@@ -16,12 +16,12 @@
   font-size: 11px;
 }
 .features-cover h1 {
-  font: clamp(28px, 3.2vw, 46px) / 1.7 var(--serif);
+  font: clamp(28px, 3.2vw, 46px) / 1.7 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   margin-top: 28px;
 }
 .features-cover-copy > p {
-  font: 16px/2.2 var(--serif);
+  font: 16px/2.2 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   margin-top: 22px;
 }

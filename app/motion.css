@@ -57,7 +57,7 @@
   display: inline-flex;
   padding-inline: 42px;
   min-width: 220px;
-  font: 20px/1.5 var(--serif);
+  font: 20px/1.5 var(--display-font, var(--serif));
 }
 .button-solid::before {
   content: "";
@@ -420,7 +420,7 @@ html {
 }
 .voice-card h3 {
   margin: 20px 0;
-  font: 22px/1.8 var(--serif);
+  font: 22px/1.8 var(--display-font, var(--serif));
 }
 .voice-card p {
   font-size: 14px;

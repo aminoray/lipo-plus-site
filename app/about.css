@@ -42,7 +42,7 @@
 }
 .about-cover-copy > p {
   margin-top: 35px;
-  font: 32px/1.9 var(--serif);
+  font: 32px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.13em;
 }
 .about-page > .breadcrumbs {
@@ -65,7 +65,7 @@
   background: var(--accent);
 }
 .about-page h2 {
-  font: 38px/1.9 var(--serif);
+  font: 38px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.1em;
   font-weight: 400;
   text-wrap: balance;
@@ -183,7 +183,7 @@
 }
 .about-signature > p {
   margin-top: 36px;
-  font-family: var(--serif);
+  font-family: var(--display-font, var(--serif));
   font-size: 18px;
   letter-spacing: 0.1em;
 }
@@ -239,7 +239,7 @@
   padding: 25px 0;
 }
 .about-explore-copy h3 {
-  font: 26px/1.7 var(--serif);
+  font: 26px/1.7 var(--display-font, var(--serif));
   letter-spacing: 0.08em;
 }
 .about-explore-copy p {
@@ -465,7 +465,7 @@
   font-size: clamp(28px, 2.6vw, 38px);
 }
 .about-prose-emphasis strong {
-  font-family: var(--serif);
+  font-family: var(--display-font, var(--serif));
   font-size: 21px;
   font-weight: 500;
 }
@@ -495,7 +495,7 @@
   border-top: 1px solid var(--border);
 }
 .about-principle h3 {
-  font: 27px/1.9 var(--serif);
+  font: 27px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.06em;
   max-width: 370px;
   text-wrap: balance;
@@ -517,7 +517,7 @@
   text-align: center;
 }
 .about-approach-closing h3 {
-  font: 30px/1.9 var(--serif);
+  font: 30px/1.9 var(--display-font, var(--serif));
   letter-spacing: 0.05em;
   margin-bottom: 28px;
   text-wrap: balance;
@@ -549,7 +549,7 @@
   margin: 28px 0;
 }
 .liposome-lead {
-  font: 23px/1.9 var(--serif);
+  font: 23px/1.9 var(--display-font, var(--serif));
   margin-bottom: 25px;
   text-wrap: balance;
 }
@@ -752,7 +752,7 @@
   text-wrap: initial;
 }
 .about-founder-lead {
-  font: clamp(22px, 2vw, 30px) / 1.85 var(--serif);
+  font: clamp(22px, 2vw, 30px) / 1.85 var(--display-font, var(--serif));
   letter-spacing: 0.035em;
   margin-top: 18px;
 }

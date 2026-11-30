@@ -12,41 +12,38 @@ import { CampaignBanners } from "@/components/campaign-banners";
 
 export default function Home() {
   return (
-    <main id="main">
-      <section className="hero" aria-labelledby="hero-heading">
-        <picture className="hero-picture">
-          <source
-            media="(max-width: 600px)"
-            srcSet={assetPath(site.mobileHeroImage)}
-            width="1024"
-            height="1536"
-          />
-          <img
-            className="hero-image"
-            data-ken-burns
-            src={assetPath(site.heroImage)}
-            alt="白とゴールドのLIPO PLUSのパッケージ"
-            width="1366"
-            height="768"
-            fetchPriority="high"
-          />
-        </picture>
-        <h1 id="hero-heading" className="hero-brand">
-          <span className="hero-tagline">
+    <main id="main" className="home-page">
+      <section className="home-hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" className="home-hero-title">
+          <span className="home-hero-tagline">
             <SplitReveal text={site.tagline} />
           </span>
-          <BrandLogo color="brown" />
+          <span className="home-hero-logo">
+            <BrandLogo color="orange" />
+          </span>
         </h1>
-        <div className="hero-caption">
-          <span className="scroll-label">
-            SCROLL <i />
+        <p className="home-hero-aside">
+          いつまでも、健康に、美しく。
+          <br />
+          自分らしく人生を楽しんでいたい。
+        </p>
+        <div className="home-hero-photo">
+          <img
+            data-ken-burns
+            src={assetPath(site.heroImage)}
+            alt="明るい自然光の中に置かれたLIPO PLUSのパッケージ"
+            width={1672}
+            height={940}
+            fetchPriority="high"
+          />
+          <span className="home-hero-scroll" aria-hidden="true">
+            SCROLL <span>↓</span>
           </span>
         </div>
       </section>
 
       <section className="intro section-shell" id="about">
         <div className="intro-lead">
-          <span className="eyebrow">LIPO PLUSについて</span>
           <h2>
             <span className="nowrap">続けたくなる、</span>
             <wbr />
@@ -73,7 +70,6 @@ export default function Home() {
               <br />
               自分を大切にする時間を。
             </p>
-            <p>今の私も、これからの私も、大切に。</p>
             <p>
               LIPO PLUSは、あなたの健康と美容を支える、
               <br />
@@ -89,13 +85,17 @@ export default function Home() {
           </Link>
         </div>
         <div className="intro-photograph">
-          <img
-            src={assetPath(productImages.powder.src)}
-            alt={productImages.powder.alt}
-            width="1920"
-            height="1080"
-            loading="lazy"
-          />
+          <span className="eyebrow">LIPO PLUSについて</span>
+          <div className="intro-photo-frame">
+            <img
+              src={assetPath(productImages.powder.src)}
+              alt={productImages.powder.alt}
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+          </div>
+          <p>今の私も、これからの私も、大切に。</p>
         </div>
       </section>
 

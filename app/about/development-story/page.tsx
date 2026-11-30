@@ -117,7 +117,7 @@ export default function FounderPage() {
             <footer className="founder-signoff">
               <p>続けたくなる、ビタミンC。</p>
               <div className="founder-signoff-logo">
-                <BrandLogo color="brown" />
+                <BrandLogo color="orange" />
               </div>
               <p className="founder-signature">
                 <span>{content.authorRole}</span> {content.author}

@@ -175,7 +175,7 @@ export function Header() {
             aria-label="LIPO PLUS トップページ"
             onClick={closeMenus}
           >
-            <BrandLogo />
+            <BrandLogo color="orange" />
           </Link>
           <nav aria-label="メインナビゲーション" className="desktop-nav">
             <ul className="navigation-list">{navItems("desktop")}</ul>

@@ -7,7 +7,7 @@
   max-width: 900px;
 }
 .inner-page-heading h1 {
-  font-family: var(--serif);
+  font-family: var(--display-font, var(--serif));
   font-size: clamp(30px, 3.5vw, 48px);
   letter-spacing: 0.06em;
   line-height: 1.65;
@@ -37,7 +37,7 @@
   padding: 85px 20px 0;
 }
 .inner-closing h2 {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.05em;
   margin: 25px 0 30px;
 }
@@ -231,7 +231,7 @@
   padding-top: 23px;
 }
 .catalog-card-copy h2 {
-  font: 23px/1.6 var(--serif);
+  font: 23px/1.6 var(--display-font, var(--serif));
   margin: 13px 0 15px;
 }
 .catalog-card-copy > p:not(.eyebrow) {
@@ -314,7 +314,7 @@
   object-fit: cover;
 }
 .product-subtitle {
-  font: 24px/1.8 var(--serif);
+  font: 24px/1.8 var(--display-font, var(--serif));
   margin-top: 15px;
 }
 .purchase-panel {
@@ -334,7 +334,7 @@
   color: var(--muted);
 }
 .purchase-price strong {
-  font: 24px var(--serif);
+  font: 24px var(--display-font, var(--serif));
 }
 .pack-options {
   display: flex;
@@ -421,11 +421,11 @@ select {
   border-top: 1px solid var(--line);
 }
 .product-editorial-section h2 {
-  font: 28px/1.8 var(--serif);
+  font: 28px/1.8 var(--display-font, var(--serif));
   margin-top: 20px;
 }
 .product-editorial-section h3 {
-  font: 22px/1.8 var(--serif);
+  font: 22px/1.8 var(--display-font, var(--serif));
   margin-bottom: 18px;
 }
 .product-editorial-section p {
@@ -486,7 +486,7 @@ select {
   border-top: 1px solid var(--line);
 }
 .related-products > h2 {
-  font: 28px/1.8 var(--serif);
+  font: 28px/1.8 var(--display-font, var(--serif));
   margin: 20px 0 40px;
 }
 
@@ -524,7 +524,7 @@ select {
   border-bottom: 1px solid var(--line);
 }
 .cart-item h2 {
-  font: 21px/1.65 var(--serif);
+  font: 21px/1.65 var(--display-font, var(--serif));
   margin-bottom: 10px;
 }
 .cart-item .catalog-visual-label,
@@ -563,7 +563,7 @@ select {
   top: 120px;
 }
 .cart-summary h2 {
-  font: 27px/1.8 var(--serif);
+  font: 27px/1.8 var(--display-font, var(--serif));
   margin: 20px 0;
 }
 .cart-summary dl {
@@ -608,7 +608,7 @@ select {
   padding: 70px 30px;
 }
 .empty-state h2 {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   margin: 20px 0;
 }
 .empty-state p {
@@ -631,7 +631,7 @@ select {
   padding: 0 0 25px;
 }
 .account-form h2 {
-  font: 27px/1.8 var(--serif);
+  font: 27px/1.8 var(--display-font, var(--serif));
   margin: 35px 0 18px;
 }
 .account-form > p {
@@ -683,7 +683,7 @@ input[readonly] {
   margin: 25px 0;
 }
 .account-message h2 {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.07em;
 }
 .account-message p {
@@ -718,7 +718,7 @@ input[readonly] {
   min-width: 0;
 }
 .member-content h2 {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   margin: 20px 0;
 }
 .member-shortcuts {
@@ -788,7 +788,7 @@ input[readonly] {
 }
 .ambassador-introduction h2 {
   margin-top: 24px;
-  font: clamp(30px, 3vw, 43px) / 1.85 var(--serif);
+  font: clamp(30px, 3vw, 43px) / 1.85 var(--display-font, var(--serif));
   letter-spacing: 0.08em;
 }
 .ambassador-introduction > p {
@@ -860,7 +860,7 @@ input[readonly] {
 }
 .ambassador-card h3 {
   margin: 8px 0 2px;
-  font: 28px/1.6 var(--serif);
+  font: 28px/1.6 var(--display-font, var(--serif));
   letter-spacing: 0.12em;
 }
 .ambassador-english-name {
@@ -892,7 +892,7 @@ input[readonly] {
   padding: 25px 0;
 }
 .contact-layout > aside h2 {
-  font: 30px/1.8 var(--serif);
+  font: 30px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.07em;
   margin: 25px 0;
 }
@@ -948,7 +948,7 @@ input[readonly] {
 }
 .contact-review h2,
 .form-result h2 {
-  font: 27px/1.8 var(--serif);
+  font: 27px/1.8 var(--display-font, var(--serif));
   margin: 15px 0 25px;
 }
 .contact-review .prototype-note {

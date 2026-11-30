@@ -12,7 +12,7 @@
   font-size: 10px;
 }
 .campaigns-heading h2 {
-  font: 21px/1.8 var(--serif);
+  font: 21px/1.8 var(--display-font, var(--serif));
   margin: 0;
   letter-spacing: 0.04em;
 }
@@ -66,7 +66,7 @@
   letter-spacing: 0.13em;
 }
 .campaign-copy h3 {
-  font: 21px/1.7 var(--serif);
+  font: 21px/1.7 var(--display-font, var(--serif));
   letter-spacing: 0.03em;
   margin: 14px 0;
   text-wrap: balance;
@@ -126,7 +126,7 @@
   object-fit: cover;
 }
 .voice-initial {
-  font: 26px/1 var(--serif);
+  font: 26px/1 var(--display-font, var(--serif));
   color: var(--brand-brown);
 }
 .voice-name {

@@ -12,7 +12,7 @@ export function Footer() {
           href="/"
           aria-label="LIPO PLUS トップページ"
         >
-          <BrandLogo />
+          <BrandLogo color="orange" />
         </Link>
         <p>続けたくなる、ビタミンC。</p>
       </div>

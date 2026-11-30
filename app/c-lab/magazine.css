@@ -10,7 +10,7 @@
   margin: 0 auto 18px;
 }
 .clab-masthead > p {
-  font: 22px/1.8 var(--serif);
+  font: 22px/1.8 var(--display-font, var(--serif));
   letter-spacing: 0.07em;
 }
 .clab-masthead > span {
@@ -76,7 +76,7 @@
   letter-spacing: 0.18em;
 }
 .clab-section-heading h2 {
-  font: 27px/1.5 var(--serif);
+  font: 27px/1.5 var(--display-font, var(--serif));
   letter-spacing: 0.05em;
   margin-top: 8px;
 }
@@ -119,7 +119,7 @@
   padding-left: 8px;
 }
 .clab-cover-copy h3 {
-  font: clamp(24px, 2.25vw, 33px) / 1.65 var(--serif);
+  font: clamp(24px, 2.25vw, 33px) / 1.65 var(--display-font, var(--serif));
   margin: 15px 0 14px;
   letter-spacing: 0.035em;
   text-wrap: pretty;
@@ -159,7 +159,7 @@
   color: var(--muted);
 }
 .clab-secondary-picks h3 {
-  font: 18px/1.75 var(--serif);
+  font: 18px/1.75 var(--display-font, var(--serif));
   margin: 7px 0 9px;
   text-wrap: pretty;
 }
@@ -220,7 +220,7 @@
   margin-bottom: 14px;
 }
 .clab-side-heading h2 {
-  font: 18px/1.7 var(--serif);
+  font: 18px/1.7 var(--display-font, var(--serif));
   margin-top: 8px;
 }
 .clab-category-list {
@@ -266,7 +266,7 @@
 }
 .clab-side-about h2,
 .clab-side-line h2 {
-  font: 18px/1.9 var(--serif);
+  font: 18px/1.9 var(--display-font, var(--serif));
   margin: 15px 0;
 }
 .clab-side-about p {
@@ -320,7 +320,7 @@
 }
 .clab-promo-copy h3 {
   white-space: pre-line;
-  font: 21px/1.8 var(--serif);
+  font: 21px/1.8 var(--display-font, var(--serif));
   margin: 12px 0;
   text-wrap: pretty;
 }

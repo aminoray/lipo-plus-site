@@ -42,7 +42,7 @@
   align-self: center;
 }
 .story-product-note h2 {
-  font: clamp(23px, 2.3vw, 32px) / 1.8 var(--serif);
+  font: clamp(23px, 2.3vw, 32px) / 1.8 var(--display-font, var(--serif));
   margin: 18px 0 16px;
 }
 .story-product-note p {
