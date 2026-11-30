@@ -13,6 +13,8 @@
   --muted: #6c6257;
   --design-test-ink: #555555;
   --design-test-muted: #777777;
+  --editorial-ink: #555555;
+  --editorial-muted: #737373;
   --amber: var(--accent);
   --gold: var(--accent);
   --line: var(--sand);

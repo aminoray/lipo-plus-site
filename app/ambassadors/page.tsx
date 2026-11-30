@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import Link from "@/components/transition-link";
 import { ambassadors, ambassadorSource } from "@/lib/ambassadors";
 import { assetPath } from "@/lib/site-content";
+import { ambassadorInterviews } from "@/lib/interviews";
+import "../editorial-stories.css";
+import "./interview.css";
 
 export const metadata: Metadata = {
   title: "オフィシャルアンバサダー",
@@ -51,6 +54,40 @@ export default function Ambassadors() {
             アスリートをご紹介します。
           </p>
         </section>
+        {ambassadorInterviews.map((interview) => (
+          <section
+            className="interview-feature"
+            aria-label={`${interview.name}さんのインタビュー`}
+            key={interview.slug}
+          >
+            <Link href={`/ambassadors/${interview.slug}/`}>
+              <img
+                src={assetPath(interview.image)}
+                alt={`LIPO PLUSを手にした${interview.name}さん`}
+                width={1536}
+                height={1024}
+                loading="lazy"
+              />
+              <div className="interview-feature-copy">
+                <span className="story-kicker">AMBASSADOR INTERVIEW</span>
+                <h2>
+                  {interview.titleLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </h2>
+                <p>
+                  {interview.name} / {interview.englishName}
+                </p>
+                {interview.isDraft && (
+                  <small>サンプル記事・本文はダミー原稿です</small>
+                )}
+                <span className="text-link">
+                  インタビューを読む <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </Link>
+          </section>
+        ))}
         <section
           className="ambassador-profiles"
           aria-labelledby="ambassador-list-title"
