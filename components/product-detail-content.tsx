@@ -1,13 +1,9 @@
 import Link from "@/components/transition-link";
-import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
+import { ProductFaq } from "@/components/product-faq";
 import { LiposomeDiagram } from "@/components/liposome-diagram";
 import { productImages } from "@/lib/product-images";
 import { assetPath } from "@/lib/site-content";
-import {
-  lipoPlusReference as detail,
-  productQuestions,
-  formatYen,
-} from "@/lib/product-detail";
+import { lipoPlusReference as detail, formatYen } from "@/lib/product-detail";
 
 export function ProductHighlights() {
   return (
@@ -84,7 +80,7 @@ export function ProductDetailContent() {
           <span className="eyebrow">WHY LIPO PLUS</span>
           <h2 id="features-title">続けたくなる理由。</h2>
         </header>
-        {stories.map((story) => (
+        {stories.map((story, index) => (
           <div className="product-story-row" key={story.label}>
             <div className="product-story-image">
               <img
@@ -96,7 +92,10 @@ export function ProductDetailContent() {
               />
             </div>
             <div className="product-story-copy">
-              <span className="eyebrow">{story.label}</span>
+              <span className="product-chapter-label">
+                <span>0{index + 1}</span>
+                <span className="eyebrow">{story.label}</span>
+              </span>
               <h3>{story.title}</h3>
               <p>{story.text}</p>
             </div>
@@ -273,13 +272,7 @@ export function ProductDetailContent() {
             よくあるご質問。
           </h2>
         </header>
-        <div className="faq-list">
-          {productQuestions.map((item) => (
-            <AnimatedFaqItem key={item.question} question={item.question}>
-              <p>{item.answer}</p>
-            </AnimatedFaqItem>
-          ))}
-        </div>
+        <ProductFaq />
         <div className="product-help-links">
           <Link href="/policies/shipping/">配送について</Link>
           <Link href="/policies/refund/">返品・交換について</Link>

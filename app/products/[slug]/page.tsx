@@ -3,7 +3,7 @@ import Link from "@/components/transition-link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/catalog";
 import { ProductCard, ProductVisual } from "@/components/catalog";
-import { PurchasePanel } from "@/components/purchase-panel";
+import { PurchasePanel, PurchaseDetails } from "@/components/purchase-panel";
 import { ProductGallery } from "@/components/product-gallery";
 import { ReviewSlider } from "@/components/motion/review-slider";
 import {
@@ -48,6 +48,7 @@ export default async function ProductPage({
           {product.category === "supplement" ? (
             <>
               <ProductGallery />
+              {product.slug === "lipo-plus" && <ProductHighlights />}
               {product.slug !== "lipo-plus" && (
                 <p className="quiet-note image-caption">
                   商品写真はLIPO
@@ -68,12 +69,13 @@ export default async function ProductPage({
           <span className="eyebrow">{product.label}</span>
           <h1>LIPO PLUS</h1>
           <p className="product-subtitle">
-            {product.name.replace("LIPO PLUS ", "")}
+            {product.category === "supplement"
+              ? "リポソームビタミンC"
+              : product.name.replace("LIPO PLUS ", "")}
           </p>
-          <h2>{product.occasion}</h2>
           <p className="detail-description">{product.introduction}</p>
-          {product.slug === "lipo-plus" && <ProductHighlights />}
           <PurchasePanel key={product.slug} product={product} />
+          <PurchaseDetails product={product} />
         </section>
       </div>
       <nav className="product-section-nav" aria-label="商品ページ内メニュー">
