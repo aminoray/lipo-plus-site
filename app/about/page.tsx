@@ -12,7 +12,7 @@ import { AboutLegacyAnchors } from "@/components/about-legacy-anchors";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "続けたくなる、ビタミンC。LIPO PLUSが大切にしたいことと、毎日に寄り添うブランドの想いをご紹介します。",
+    "「続けたくなる、ビタミンC」LIPO PLUSが大切にしたいことと、毎日に寄り添うブランドの想いをご紹介します。",
 };
 
 export default function About() {
@@ -35,7 +35,7 @@ export default function About() {
           <p>
             続けたくなる、
             <br />
-            ビタミンC。
+            ビタミンC
           </p>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function About() {
           <br />
           ひとつ、いいことを。
         </h2>
-        <p>続けたくなる、ビタミンC。</p>
+        <p>続けたくなる、ビタミンC</p>
         <div className="about-signature-logo">
           <BrandLogo color="orange" />
         </div>

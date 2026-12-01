@@ -21,7 +21,7 @@ import "./design-d.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "LIPO PLUS｜続けたくなる、ビタミンC。",
+    default: "LIPO PLUS｜続けたくなる、ビタミンC",
     template: "%s｜LIPO PLUS",
   },
   description: site.description,

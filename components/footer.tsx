@@ -14,7 +14,7 @@ export function Footer() {
         >
           <BrandLogo color="orange" />
         </Link>
-        <p>続けたくなる、ビタミンC。</p>
+        <p>続けたくなる、ビタミンC</p>
       </div>
       <nav className="footer-directory" aria-label="フッターナビゲーション">
         {groups.map((group) => (

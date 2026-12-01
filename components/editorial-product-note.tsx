@@ -12,7 +12,7 @@ export function EditorialProductNote() {
       />
       <div>
         <span className="story-kicker">A LITTLE PLUS, EVERY DAY</span>
-        <h2>続けたくなる、ビタミンC。</h2>
+        <h2>続けたくなる、ビタミンC</h2>
         <p>
           今の私も、これからの私も、大切に。
           <br />

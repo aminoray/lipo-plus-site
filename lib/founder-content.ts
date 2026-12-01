@@ -47,7 +47,7 @@ export const founderContent: StoryContent = {
       text: "自分にも、大切な人にも、心から勧められるものを。",
     },
     {
-      text: "「続けたくなる、ビタミンC。」",
+      text: "「続けたくなる、ビタミンC」",
       emphasis: true,
     },
     {
@@ -230,7 +230,7 @@ export const founderContent: StoryContent = {
           text: "美容も健康も、日々の積み重ねが大切だからこそ、口にする人の気持ちまで考えたい。品質に納得して選べること。美味しく、飲みやすいこと。そして、自分のために取り入れてよかったと思えること。",
         },
         {
-          text: "続けたくなる、ビタミンC。",
+          text: "続けたくなる、ビタミンC",
           emphasis: true,
         },
         {

@@ -36,7 +36,7 @@ export default function Home() {
           <h2>
             <span className="nowrap">続けたくなる、</span>
             <wbr />
-            <span className="nowrap">ビタミンC。</span>
+            <span className="nowrap">ビタミンC</span>
           </h2>
           <div className="intro-copy">
             <p>
@@ -109,7 +109,7 @@ export default function Home() {
             <h3>LIPO PLUS</h3>
             <p className="product-kana">リポプラス</p>
             <p className="product-description">
-              続けたくなる、ビタミンC。
+              続けたくなる、ビタミンC
               <br />
               リポソームビタミンCサプリを、
               <br />
@@ -202,7 +202,7 @@ export default function Home() {
         </div>
         <div className="closing-copy">
           <h2>
-            <Typewriter text="続けたくなる、ビタミンC。" />
+            <Typewriter text="続けたくなる、ビタミンC" />
           </h2>
           <Link href="/products/" className="button button-solid">
             商品一覧を見る

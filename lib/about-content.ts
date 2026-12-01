@@ -2,7 +2,7 @@
 // Paragraphs reflow on mobile. Heading newlines follow the user's requested breaks.
 export const aboutContent = {
   concept: {
-    title: "続けたくなる、ビタミンC。",
+    title: "続けたくなる、ビタミンC",
     paragraphs: [
       "いつまでも、健康に、美しく。\n自分らしく人生を楽しみたい。",
       "その願いを支えるのは、\n毎日の小さな積み重ねだと、私たちは考えています。",

@@ -22,7 +22,7 @@ export const magazineBanners: MagazineBanner[] = [
     placement: "sidebar-top",
     layout: "editorial",
     label: "LIPO PLUS",
-    title: "続けたくなる、\nビタミンC。",
+    title: "続けたくなる、\nビタミンC",
     description: "あなたの毎日に合う、はじめ方を。",
     linkLabel: "商品を見る",
     href: "/products/",

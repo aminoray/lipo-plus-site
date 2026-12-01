@@ -1,6 +1,6 @@
 export const site = {
   name: "LIPO PLUS",
-  tagline: "続けたくなる、ビタミンC。",
+  tagline: "続けたくなる、ビタミンC",
   description:
     "毎日に、小さなプラスを。LIPO PLUS（リポプラス）の新しいオンラインストアを検討するデザインプレビューです。",
   heroImage: "/images/design-test/hero-light.png",
