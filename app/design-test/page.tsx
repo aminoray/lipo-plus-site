@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
-import { designTests, designTestPath, designTestRound, hasSingleLineHero } from "@/lib/design-tests";
+import { designTests, designTestPath, designTestRound, hasCampaignHero, hasSingleLineHero } from "@/lib/design-tests";
 import { DesignDirection } from "@/components/design-test/design-direction";
 import { ShareButton } from "@/components/design-test/share-button";
 import { DesignFeedbackForm } from "@/components/design-test/feedback-form";
@@ -20,7 +20,7 @@ export default function DesignTestIndex() {
     <section className="dt-design-grid" aria-label={`比較する${designTests.length}つのデザイン`}>
       {designTests.map((design) => <article key={design.slug} id={`design-${design.letter}`} className={`dt-design-card dt-card-${design.slug}${hasSingleLineHero(design.slug) ? " dt-card-matched" : ""}`}>
         <Link className="dt-card-visual" href={`${designTestPath(design.slug)}#main`} aria-label={`${design.letter}：${design.title}を見る`}>
-          <div className="dt-thumbnail"><img src={assetPath(design.slug === "light-gothic" ? heroSlides[0].src : design.image)} alt="LIPO PLUSのヒーロー写真" width={design.slug === "light-gothic" ? 1942 : 1366} height={design.slug === "light-gothic" ? 809 : 768} />{design.slug !== "light-gothic" && <span>{hasSingleLineHero(design.slug) ? <>続けたくなる、ビタミンC<img className="dt-thumbnail-logo" src={assetPath("/images/logos/lipo-plus-orange.svg")} alt="LIPO PLUS" width="320" height="47" /></> : <>続けたくなる、<br />ビタミンC</>}</span>}</div>
+          <div className="dt-thumbnail"><img src={assetPath(hasCampaignHero(design.slug) ? heroSlides[0].src : design.image)} alt="LIPO PLUSのヒーロー写真" width={hasCampaignHero(design.slug) ? 1942 : 1366} height={hasCampaignHero(design.slug) ? 809 : 768} />{(!hasCampaignHero(design.slug) || design.slug === "minimal" || design.slug === "giftee-inspired") && <span>{(hasSingleLineHero(design.slug) || design.slug === "giftee-inspired") ? <>続けたくなる、ビタミンC<img className="dt-thumbnail-logo" src={assetPath("/images/logos/lipo-plus-orange.svg")} alt="LIPO PLUS" width="320" height="47" /></> : <>続けたくなる、<br />ビタミンC</>}</span>}</div>
         </Link>
         <div className="dt-card-copy"><span className="dt-design-letter">{design.letter}</span><h2>{design.title}</h2><p>{design.description}</p><ul>{design.points.map((point) => <li key={point}>{point}</li>)}</ul><Link className="dt-pill" href={`${designTestPath(design.slug)}#main`}>この案を見る <span aria-hidden="true">→</span></Link><ShareButton path={designTestPath(design.slug)} label={`${design.letter}案のURLをコピー`} /></div>
         <DesignDirection design={design} compact />

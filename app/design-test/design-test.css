@@ -578,3 +578,100 @@
   .dt-card-minimal.dt-card-matched .dt-thumbnail > span { font-size:clamp(8px,2.2vw,14px); }
   .dt-preview:is(.dt-theme-soft,.dt-theme-minimal,.dt-theme-light-gothic,.dt-theme-lypo-inspired) .dt-type-sample { font-size:clamp(16px,5.5vw,24px); }
 }
+
+/* Selected artwork across C–F; each direction keeps its own composition. */
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  align-items:center;
+  gap:7%;
+  padding-block:48px 12px;
+}
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .home-hero-title {
+  position:static; width:max-content; max-width:100%; height:auto; margin:0;
+  padding:0 0 80px; overflow:visible; clip-path:none; white-space:normal;
+  grid-column:1; grid-row:1;
+}
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-slideshow {
+  grid-column:2; grid-row:1;
+}
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .home-hero-photo { aspect-ratio:1; }
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-slide-image { object-position:var(--hero-mobile-position); }
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-controls {
+  grid-template-columns:minmax(0,1fr) auto; gap:0 12px; padding-top:8px; min-height:94px;
+}
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .hero-slide-count { grid-row:1; grid-column:1; }
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .hero-navigation { grid-row:1; grid-column:2; }
+.dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .hero-progress { grid-row:2; grid-column:1/-1; gap:4px; }
+.dt-theme-minimal .home-hero--campaign .home-hero-tagline { font-size:clamp(17px,2.15vw,32px); }
+.dt-theme-giftee-inspired .dt-campaign-hero { position:relative; isolation:isolate; overflow:hidden; background:var(--surface); }
+.dt-theme-giftee-inspired .dt-campaign-hero::before {
+  content:""; position:absolute; z-index:-1; width:76%; aspect-ratio:1;
+  top:-20%; left:-10%; border-radius:50%; background:radial-gradient(circle at 60% 45%,#f1ab3f12,#f1ab3f30 65%,#f1ab3f08);
+}
+.dt-preview.dt-theme-giftee-inspired .home-hero--campaign { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:9%; }
+.dt-preview.dt-theme-giftee-inspired .home-hero--campaign .home-hero-title { grid-column:2; }
+.dt-preview.dt-theme-giftee-inspired .home-hero--campaign .hero-slideshow { grid-column:1; }
+.dt-preview.dt-theme-giftee-inspired .home-hero--campaign .home-hero-tagline { font-size:clamp(17px,2.15vw,32px); }
+.dt-preview.dt-theme-giftee-inspired .home-hero--campaign .home-hero-photo { border-radius:32px; }
+.dt-preview.dt-theme-lypo-inspired .home-hero--campaign { width:100%; max-width:none; padding-top:0; }
+.dt-preview.dt-theme-lypo-inspired .home-hero--campaign .hero-controls { width:90%; margin-inline:auto; }
+
+/* E: a photo-led pause between the story, campaign and product sections. */
+.dt-e-gallery-heading h2 { font-family:"Hiragino Sans",var(--sans); font-size:clamp(26px,3vw,42px); font-weight:300; line-height:1.8; }
+.dt-e-gallery-heading > p { margin-top:24px; font-size:16px; line-height:2; }
+.dt-e-everyday { background:linear-gradient(180deg,white,var(--surface)); }
+.dt-e-everyday .dt-e-gallery-heading { text-align:center; }
+.dt-e-moments { display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:36px; margin-top:56px; align-items:start; }
+.dt-e-moments figure { min-width:0; margin:0; }
+.dt-e-moments figure:first-child { margin-top:60px; }
+.dt-e-moments figure:last-child { margin-top:130px; }
+.dt-e-scene { aspect-ratio:1; overflow:hidden; }
+.dt-e-scene img { width:100%; height:100%; object-fit:cover; }
+.dt-e-moments figure:first-child .dt-e-scene { border-radius:70px 70px 8px 8px; }
+.dt-e-moments figure:nth-child(2) .dt-e-scene { border-radius:24px; }
+.dt-e-moments figure:last-child .dt-e-scene { border-radius:50%; }
+.dt-e-moments figcaption { margin-top:24px; }
+.dt-e-moments figcaption > span { font-size:12px; letter-spacing:.12em; }
+.dt-e-moments figcaption p { margin-top:8px; font-size:16px; }
+.dt-e-journal { background:var(--surface); }
+.dt-e-journal-grid { display:grid; grid-template-columns:1fr 1fr; gap:7%; margin-top:45px; }
+.dt-e-story { display:block; min-width:0; }
+.dt-e-story .dt-e-scene { border-radius:40px 40px 4px 4px; }
+.dt-e-story:nth-child(2) { margin-top:72px; }
+.dt-e-story-copy { padding-top:24px; }
+.dt-e-story-copy > span { font-size:14px; }
+.dt-e-story-copy h3 { margin:10px 0 22px; font-size:clamp(20px,2vw,28px); font-weight:300; line-height:1.7; }
+.dt-e-story:focus-visible { outline:2px solid var(--design-test-ink); outline-offset:8px; }
+
+/* Comparison cards mirror the new hero layout without repeating image copy. */
+.dt-card-minimal .dt-thumbnail > img { width:55%; height:100%; margin-left:45%; object-position:95% center; }
+.dt-card-giftee-inspired .dt-thumbnail > img { width:42%; height:72%; left:6%; top:14%; border-radius:12px; object-position:95% center; }
+.dt-card-giftee-inspired .dt-thumbnail > span { top:36%; left:53%; font-size:clamp(6px,.65vw,10px); }
+.dt-card-giftee-inspired .dt-thumbnail img.dt-thumbnail-logo { position:static; width:100%; height:auto; border-radius:0; margin-top:7px; object-fit:contain; }
+.dt-card-lypo-inspired .dt-thumbnail { aspect-ratio:1942/809; padding:0; }
+
+@media(max-width:1000px) and (min-width:761px) {
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-navigation { gap:2px; }
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-control { width:32px; flex-basis:32px; }
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .hero-slide-label { font-size:10px; letter-spacing:0; }
+}
+@media(max-width:760px) {
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign { grid-template-columns:minmax(0,1fr); gap:25px; padding-block:30px 0; }
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .home-hero-title { grid-column:1; grid-row:1; padding:0; }
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .hero-slideshow { grid-column:1; grid-row:2; }
+  .dt-preview:is(.dt-theme-minimal,.dt-theme-giftee-inspired) .home-hero--campaign .home-hero-tagline { font-size:clamp(17px,5.5vw,26px); }
+  .dt-theme-giftee-inspired .dt-campaign-hero::before { width:145%; top:9%; left:-45%; }
+  .dt-preview.dt-theme-giftee-inspired .home-hero--campaign .home-hero-photo { border-radius:24px; }
+  .dt-preview.dt-theme-lypo-inspired .home-hero--campaign { width:100%; gap:25px; padding-top:30px; }
+  .dt-preview.dt-theme-lypo-inspired .home-hero--campaign .home-hero-title { margin-inline:24px; }
+  .dt-preview.dt-theme-lypo-inspired .home-hero--campaign .hero-controls { width:calc(100% - 48px); }
+  .dt-e-everyday.dt-section,.dt-e-journal.dt-section { padding-block:64px; }
+  .dt-e-moments { grid-template-columns:1fr; gap:38px; margin-top:38px; }
+  .dt-e-moments figure { width:88%; }
+  .dt-e-moments figure:first-child,.dt-e-moments figure:last-child { margin-top:0; }
+  .dt-e-moments figure:nth-child(2) { margin-left:auto; }
+  .dt-e-moments figure:last-child { width:78%; }
+  .dt-e-journal-grid { grid-template-columns:1fr; gap:42px; }
+  .dt-e-story:nth-child(2) { margin-top:0; }
+  .dt-card-giftee-inspired .dt-thumbnail > span { font-size:clamp(8px,2.2vw,14px); }
+}

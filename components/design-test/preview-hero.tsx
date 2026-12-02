@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
-import { hasSingleLineHero, type DesignTest } from "@/lib/design-tests";
+import { hasCampaignHero, hasSingleLineHero, type DesignTest } from "@/lib/design-tests";
 import { CampaignHero } from "@/components/campaign-hero";
 
 export function PreviewHero({ design }: { design: DesignTest }) {
-  if (design.slug === "light-gothic") {
-    return <div className="site-design-d"><CampaignHero id="top" headingId="dt-hero-title" /></div>;
+  if (hasCampaignHero(design.slug)) {
+    return <div className="site-design-d dt-campaign-hero"><CampaignHero id="top" headingId="dt-hero-title" /></div>;
   }
   const classic = design.slug === "classic";
   const singleLine = hasSingleLineHero(design.slug);
   return <section id="top" className="dt-hero" aria-labelledby="dt-hero-title">
-    {design.slug === "giftee-inspired" && <><div className="dt-hero-orb" aria-hidden="true" /><span className="dt-hero-side-label">LIPO PLUS / ABOUT OUR EVERYDAY</span><p className="dt-hero-aside">今の私も、<br />これからの私も、大切に。</p></>}
     <picture className="dt-hero-picture">{classic && <source media="(max-width: 700px)" srcSet={assetPath("/images/lipo-plus-hero-mobile.png")} />}<img src={assetPath(design.image)} alt="LIPO PLUSのパッケージ" width="1672" height="940" fetchPriority="high" /></picture>
     <div className={`dt-hero-copy${singleLine ? " dt-hero-copy--matched" : ""}`}>
       <h1 id="dt-hero-title">{singleLine ? "続けたくなる、ビタミンC" : <><span>続けたくなる、</span><br /><span>ビタミンC</span></>}</h1>

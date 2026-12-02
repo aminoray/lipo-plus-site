@@ -49,12 +49,12 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   minimal: {
     concept: "白い余白に、言葉を。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 17–32px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "白を広く使う", text: "メインの文字はグレー。オレンジをロゴと小さなアクセントに絞る。" },
-      { title: "写真と言葉を分ける", text: "PCでは左に1行のゴシックコピーと同幅のロゴ、右に写真。Aboutの上下余白は135pxで、静かなリズムをつくる。" },
-      { title: "端正なスマホ表示", text: "コピーの下に長方形の写真。左右25px、Aboutの上下80pxの余白。" },
+      { title: "写真と言葉を分ける", text: "PCでは左にコピーとロゴ、右に選んだ9枚の商品写真。余白を広くとり、下の操作部で1枚ずつ比較できる。" },
+      { title: "端正なスマホ表示", text: "スマホではコピーとロゴを上に、正方形の商品写真を下に配置。文字と商品の両方を見やすくする。" },
     ],
   },
   "light-gothic": {
@@ -71,22 +71,22 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   "giftee-inspired": {
     concept: "やわらかな光を、日常に。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light・横書き", family: sans, weight: "300", size: "PC 25–50px / スマホ 29–34px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・横書き", family: sans, weight: "300", size: "PC 17–32px / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "大きな円と淡い光", text: "#F1AB3Fの透明度を変えた円形グラデーション。白・グレーを基本に、あたたかさを添える。" },
-      { title: "非対称の構図", text: "商品写真の円と横書きコピーを左右にずらして配置。丸い写真と、線でつなぐ見出しで統一。" },
-      { title: "スマホでも自然な横書き", text: "横書きコピーを上段に、丸い商品写真を下段に配置。文字と商品が重ならない設計。" },
+      { title: "非対称の構図", text: "円の光を背景に、左に丸みのある大きな商品写真、右にコピー。選んだ9枚を切り替えて見せる。" },
+      { title: "写真を楽しむスクロール", text: "暮らしの3枚のギャラリーと、読みものへつながる2枚の写真を追加。スマホでは余白を残し、1枚ずつ見せる。" },
     ],
     reference: { label: "giftee 採用サイト", href: "https://careers.giftee.co.jp/" },
   },
   "lypo-inspired": {
     concept: "透明感と、商品の存在感。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PCは画像内コピー / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
-      { title: "画面いっぱいの写真", text: "ヒーローの外側余白と角丸をなくし、商品写真を大きく見せる。コピーを1行にし、同じ幅のロゴをその直下に配置。" },
+      { title: "画面いっぱいの写真", text: "選んだ9枚を、コピーとロゴも含めて大きく見せる。ヒーローの外側余白と角丸をなくし、写真の広がりを活かす。" },
       { title: "商品へ自然につなぐ", text: "ヒーローの次に3種類の商品を紹介。中央揃えのコンセプトからキャンペーンへつなぐ。" },
       { title: "白を活かすスマホ表示", text: "コピーと商品を縦に配置。商品一覧は3列、キャンペーンは1列で、写真を切らずに見せる。" },
     ],

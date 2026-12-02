@@ -26,10 +26,10 @@ export const designTests = [
     letter: "C",
     title: "白く、すっきりと",
     description: "白い余白を広くとり、写真と言葉を分けて見せるシンプルな案。",
-    points: ["白い背景", "余白を広めに", "写真と文字を分離"],
+    points: ["選定した9枚の画像", "余白を広めに", "写真と文字を分離"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "Bと同じ写真・1行のゴシックコピーを使い、写真の配置と余白を変えています。ロゴはコピーと同じ幅です。",
+    note: "選んだ9枚を、商品に寄った写真と独立したコピーで比較できます。PCでは左右に分け、スマートフォンでは上から順に読める構成です。",
   },
   {
     slug: "light-gothic",
@@ -45,21 +45,21 @@ export const designTests = [
     slug: "giftee-inspired",
     letter: "E",
     title: "円と光の世界観",
-    description: "gifteeの余白と円の使い方を参考に。横書きのコピーとやわらかな光で印象をつくる案。",
-    points: ["gifteeを参考に", "大きな円と横書き", "淡いオレンジの光"],
+    description: "円とやわらかな光を背景に、選んだ9枚を大きく表示。暮らしの写真を増やして、見て楽しめる案。",
+    points: ["選定した9枚の画像", "円と丸みのある写真", "暮らしの写真を5点追加"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "gifteeの円・非対称の構成を参考に、LIPO PLUSの色と細めの文字で組み立てています。",
+    note: "選んだ9枚のスライドに加え、暮らしを感じる3枚のギャラリーと、読みものへつながる2枚の写真を追加。円と丸みのある構図で、写真を楽しみながら読み進められます。",
   },
   {
     slug: "lypo-inspired",
     letter: "F",
     title: "写真で伝える透明感",
     description: "Lypo-Cの大きなビジュアルと商品への導線を参考に。白と写真で透明感を出した案。",
-    points: ["Lypo-Cを参考に", "画面いっぱいの写真", "商品を一覧で紹介"],
+    points: ["選定した9枚の画像", "画面いっぱいの写真", "商品を一覧で紹介"],
     image: "/images/design-test/hero-light.png",
     logo: "orange",
-    note: "Lypo-Cの写真・コンセプト・商品一覧の見せ方を参考にした案です。キャッチコピーは1行のゴシック体で、その下に同じ幅のロゴを配置しています。",
+    note: "選んだ9枚を画面いっぱいの横長写真で比較できます。PCでは画像内のコピーとロゴを見せ、スマートフォンでは商品を大きく、文字を上に配置しています。",
   },
 ] as const;
 
@@ -69,3 +69,6 @@ export const designTestPath = (slug: string) => `/design-test/${slug}/`;
 
 export const hasSingleLineHero = (slug: DesignTestSlug) =>
   ["soft", "minimal", "light-gothic", "lypo-inspired"].includes(slug);
+
+export const hasCampaignHero = (slug: DesignTestSlug) =>
+  ["minimal", "light-gothic", "giftee-inspired", "lypo-inspired"].includes(slug);
