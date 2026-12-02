@@ -60,12 +60,12 @@ export const designDirections: Record<DesignTestSlug, Direction> = {
   "light-gothic": {
     concept: "軽やかに、暮らしに馴染む。",
     palette: commonPalette,
-    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PC 18–36px / スマホ 17–26px", className: "sans" },
+    typography: { name: "ゴシック体 / Light・1行", family: sans, weight: "300", size: "PCは画像内コピー / スマホ 17–26px", className: "sans" },
     body: "ゴシック体 400 / PC 14px・スマホ 13px / 行間 2.1–2.15",
     features: [
       { title: "細いゴシックのコピー", text: "見出しもゴシック体300に統一。本文は400を維持して、軽さと読みやすさを両立。" },
-      { title: "横長の写真とグリッド", text: "ヒーローは写真の上にコピーを独立して配置。左右7%、セクション上下110pxの余白。" },
-      { title: "小さくてもゆったり", text: "スマホの左右余白は24px。1行のコピーの下に同じ幅のロゴを配置し、写真・文章を一列で見せる。" },
+      { title: "9枚の光と透明感", text: "PCではコピーとロゴを含む横長の画像を全体表示。9枚をゆっくり切り替え、下のラインや矢印でも選べる。" },
+      { title: "小さくても読みやすく", text: "スマホの左右余白は24px。コピーとロゴを上に配置し、商品側を正方形で大きく見せる。" },
     ],
   },
   "giftee-inspired": {

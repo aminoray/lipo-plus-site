@@ -370,7 +370,7 @@
 .dt-theme-light-gothic .dt-campaign-card > div { padding:28px 0 0; }
 .dt-theme-light-gothic .dt-product { background:white; }
 .dt-theme-light-gothic .dt-product-photo { aspect-ratio:1.2; border-radius:0; }
-.dt-card-light-gothic .dt-thumbnail { padding-top:32%; background:white; }
+.dt-card-light-gothic .dt-thumbnail { padding-top:0; aspect-ratio:1942/809; background:white; }
 .dt-card-light-gothic .dt-thumbnail img { height:100%; object-position:80%; }
 .dt-card-light-gothic .dt-thumbnail > span { font-family:"Hiragino Sans",var(--sans); font-weight:300; color:var(--design-test-ink); top:5%; left:7%; font-size:clamp(12px,1.25vw,18px); line-height:1.5; }
 
@@ -536,8 +536,6 @@
 .dt-hub-shortcuts a { display:flex; gap:9px; align-items:center; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font-size:12px; }
 .dt-hub-shortcuts a > span { font-size:10px; }
 .dt-card-copy ul { min-height:48px; align-content:flex-start; }
-.dt-card-light-gothic .dt-thumbnail { padding-top:23%; }
-.dt-card-light-gothic .dt-thumbnail img { object-position:80% 65%; }
 @media(max-width:700px) {
   .dt-hub-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .dt-hub-shortcuts a { justify-content:center; }

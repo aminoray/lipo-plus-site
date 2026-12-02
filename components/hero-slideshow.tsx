@@ -12,8 +12,6 @@ import "swiper/css/effect-fade";
 
 export function HeroSlideshow() {
   const root = useRef<HTMLDivElement>(null);
-  const images = useRef<(HTMLImageElement | null)[]>([]);
-  const cameras = useRef(new Map<number, Animation>());
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -22,49 +20,6 @@ export function HeroSlideshow() {
   const [hovered, setHovered] = useState(false);
   const reduced = useReducedMotion();
   const shouldPlay = playing && !reduced && inView && pageVisible && !hovered;
-  const motionAllowed = useRef(shouldPlay);
-  motionAllowed.current = shouldPlay;
-
-  useEffect(() => {
-    const currentCameras = cameras.current;
-    return () => {
-      currentCameras.forEach((animation) => animation.cancel());
-    };
-  }, []);
-
-  useEffect(() => {
-    if (reduced) {
-      cameras.current.forEach((animation) => animation.cancel());
-      cameras.current.clear();
-      return;
-    }
-    const image = images.current[active];
-    if (!image?.animate) return;
-    const begin = () => {
-      cameras.current.get(active)?.cancel();
-      const animation = image.animate(
-        [{ transform: "scale(1)" }, { transform: "scale(1.04)" }],
-        {
-          duration: heroTiming.hold + heroTiming.fade,
-          easing: "linear",
-          fill: "forwards",
-        },
-      );
-      cameras.current.set(active, animation);
-      if (!motionAllowed.current) animation.pause();
-    };
-    if (image.complete && image.naturalWidth) begin();
-    else image.addEventListener("load", begin, { once: true });
-    // The outgoing photo keeps its transform throughout the crossfade.
-    return () => image.removeEventListener("load", begin);
-  }, [active, reduced]);
-
-  useEffect(() => {
-    cameras.current.forEach((animation) => {
-      if (!shouldPlay && animation.playState === "running") animation.pause();
-      else if (shouldPlay && animation.playState === "paused") animation.play();
-    });
-  }, [shouldPlay, active]);
 
   useEffect(() => {
     const node = root.current;
@@ -101,6 +56,7 @@ export function HeroSlideshow() {
       ref={root}
       className="hero-slideshow"
       data-autoplay={shouldPlay ? "running" : "paused"}
+      data-concept={heroSlides[active].concept}
       role="region"
       aria-roledescription="カルーセル"
       aria-label="LIPO PLUSの商品写真"
@@ -151,9 +107,6 @@ export function HeroSlideshow() {
           {heroSlides.map((slide, index) => (
             <SwiperSlide key={slide.src} aria-hidden={index !== active}>
               <img
-                ref={(element) => {
-                  images.current[index] = element;
-                }}
                 className="hero-slide-image"
                 src={assetPath(slide.src)}
                 alt={slide.alt}
@@ -183,6 +136,9 @@ export function HeroSlideshow() {
         <span className="hero-slide-count" aria-hidden="true">
           <b>{String(active + 1).padStart(2, "0")}</b>
           <span> / {String(heroSlides.length).padStart(2, "0")}</span>
+          <span className="hero-slide-label">
+            {heroSlides[active].concept}｜{heroSlides[active].label}
+          </span>
         </span>
         <div className="hero-progress">
           {heroSlides.map((slide, index) => (
@@ -190,6 +146,7 @@ export function HeroSlideshow() {
               key={slide.src}
               type="button"
               aria-label={`${index + 1}枚目：${slide.label}`}
+              title={`${slide.concept}｜${slide.label}`}
               aria-current={active === index ? "true" : undefined}
               disabled={!swiper}
               onClick={() => {

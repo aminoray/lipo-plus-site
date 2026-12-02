@@ -1,35 +1,18 @@
 import Link from "@/components/transition-link";
 import { ProductPhoto } from "@/components/product-photo";
-import { BrandLogo } from "@/components/brand-logo";
 import { EditorialPreview } from "@/components/editorial-preview";
 import { productImages } from "@/lib/product-images";
 import { assetPath, site } from "@/lib/site-content";
-import { SplitReveal } from "@/components/motion/split-reveal";
 import { Typewriter } from "@/components/motion/typewriter";
 import { ReviewSlider } from "@/components/motion/review-slider";
 import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 import { CampaignBanners } from "@/components/campaign-banners";
-import { HeroSlideshow } from "@/components/hero-slideshow";
+import { CampaignHero } from "@/components/campaign-hero";
 
 export default function Home() {
   return (
     <main id="main" className="home-page">
-      <section className="home-hero" aria-labelledby="hero-heading">
-        <h1 id="hero-heading" className="home-hero-title">
-          <span className="home-hero-tagline">
-            <SplitReveal text={site.tagline} />
-          </span>
-          <span className="home-hero-logo">
-            <BrandLogo color="orange" />
-          </span>
-        </h1>
-        <p className="home-hero-aside">
-          いつまでも、健康に、美しく。
-          <br />
-          自分らしく人生を楽しんでいたい。
-        </p>
-        <HeroSlideshow />
-      </section>
+      <CampaignHero />
 
       <section className="intro section-shell" id="about">
         <div className="intro-lead">

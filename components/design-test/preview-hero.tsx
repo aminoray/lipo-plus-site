@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
 import { hasSingleLineHero, type DesignTest } from "@/lib/design-tests";
+import { CampaignHero } from "@/components/campaign-hero";
 
 export function PreviewHero({ design }: { design: DesignTest }) {
+  if (design.slug === "light-gothic") {
+    return <div className="site-design-d"><CampaignHero id="top" headingId="dt-hero-title" /></div>;
+  }
   const classic = design.slug === "classic";
   const singleLine = hasSingleLineHero(design.slug);
   return <section id="top" className="dt-hero" aria-labelledby="dt-hero-title">
@@ -12,7 +16,6 @@ export function PreviewHero({ design }: { design: DesignTest }) {
       <h1 id="dt-hero-title">{singleLine ? "続けたくなる、ビタミンC" : <><span>続けたくなる、</span><br /><span>ビタミンC</span></>}</h1>
       {singleLine ? <div className="dt-hero-wordmark"><img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" /></div> : <img src={assetPath(`/images/logos/lipo-plus-${design.logo}.svg`)} alt="LIPO PLUS" width="320" height="47" />}
     </div>
-    {design.slug === "light-gothic" && <p className="dt-hero-aside">いつまでも、健康に、美しく。<br />自分らしく人生を楽しんでいたい。</p>}
     <span className="dt-scroll" aria-hidden="true">SCROLL <span>↓</span></span>
   </section>;
 }
