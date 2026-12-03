@@ -8,13 +8,12 @@ import { ReviewSlider } from "@/components/motion/review-slider";
 import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 import { CampaignBanners } from "@/components/campaign-banners";
 import { CampaignHero } from "@/components/campaign-hero";
-import { AmbassadorPreview } from "@/components/ambassador-preview";
+import { AmbassadorBanner } from "@/components/ambassador-banner";
 
 export default function Home() {
   return (
     <main id="main" className="home-page">
       <CampaignHero />
-      <AmbassadorPreview />
 
       <section className="intro section-shell" id="about">
         <div className="intro-lead">
@@ -117,6 +116,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AmbassadorBanner />
 
       <section
         className="daily-section section-shell"

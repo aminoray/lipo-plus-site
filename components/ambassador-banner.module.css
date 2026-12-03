@@ -1,0 +1,53 @@
+.section {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 64px 7%;
+  scroll-margin-top: 100px;
+}
+
+.banner {
+  display: block;
+  color: var(--editorial-ink);
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.rounded img {
+  border-radius: 16px;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-height: 48px;
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.banner:hover .caption {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.banner:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 40px 24px;
+  }
+
+  .rounded img {
+    border-radius: 8px;
+  }
+}
