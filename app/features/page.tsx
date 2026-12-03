@@ -11,7 +11,7 @@ import "./features.css";
 export const metadata: Metadata = {
   title: "LIPO PLUSの特徴",
   description:
-    "安心して選べる品質、美味しさと飲みやすさ、続ける楽しみ。LIPO PLUSの3つのこだわりとリポソームの仕組みをご紹介します。",
+    "朝の一杯、おやすみ前のひと息、気づけば毎日の習慣に。日常に寄り添うLIPO PLUSの3つのこだわりとリポソームの仕組みをご紹介します。",
 };
 
 export default function FeaturesPage() {
@@ -51,15 +51,11 @@ export default function FeaturesPage() {
         className="features-chapters section-shell"
         aria-label="LIPO PLUSの特徴の目次"
       >
-        <a href="#principle-01">
-          <span>01</span>安心して使える品質
-        </a>
-        <a href="#principle-02">
-          <span>02</span>美味しさ・飲みやすさ
-        </a>
-        <a href="#principle-03">
-          <span>03</span>続ける楽しみ
-        </a>
+        {featuresContent.principles.map((principle) => (
+          <a key={principle.number} href={`#principle-${principle.number}`}>
+            <span>{principle.number}</span>{principle.title.replace(/\n/g, "")}
+          </a>
+        ))}
         <a href="#liposome-title">
           <span>LIPOSOME</span>リポソームとは？
         </a>

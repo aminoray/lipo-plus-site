@@ -1,5 +1,5 @@
 // User-supplied product approach, moved from About on 2026-11-30.
-// Preserve the wording and requested heading line breaks.
+// Body copy is user-supplied; headings revised toward daily routines on 2026-12-03.
 export const featuresContent = {
   title: "「また明日も」と思える習慣を。",
   paragraphs: [
@@ -11,7 +11,7 @@ export const featuresContent = {
   principles: [
     {
       number: "01",
-      title: "安心して使える\n品質であること。",
+      title: "朝の一杯に、\n自然と手が伸びる。",
       paragraphs: [
         "毎日口にするものだからこそ、\n安心して選び、続けられること。",
         "自分にも、大切な人にも、安心して勧めたい。",
@@ -21,7 +21,7 @@ export const featuresContent = {
     },
     {
       number: "02",
-      title: "美味しく、\n飲みやすいこと。",
+      title: "おやすみ前の、\nひと息に。",
       paragraphs: [
         "口にする時間が、ちょっとした楽しみになること。",
         "毎日飲むものだからこそ、\n味にも、飲みやすさにも妥協したくありません。",
@@ -30,7 +30,7 @@ export const featuresContent = {
     },
     {
       number: "03",
-      title: "小さな実感が、\n続ける楽しみに。",
+      title: "気づけば、\n毎日の習慣に。",
       paragraphs: [
         "飲み始めて3日で、変化を感じた。\nそんな声も寄せられています。",
         "少し変化を感じると、うれしくなる。\nうれしくなると、もう少し続けてみたくなる。",
