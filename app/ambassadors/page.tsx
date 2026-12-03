@@ -98,7 +98,7 @@ export default function Ambassadors() {
           </div>
           <div className="ambassador-grid">
             {ambassadors.map((person, index) => (
-              <article className="ambassador-card" key={person.id}>
+              <article className="ambassador-card" id={person.id} key={person.id} style={{ scrollMarginTop: 110 }}>
                 <img
                   className="ambassador-photo"
                   src={assetPath(person.image)}

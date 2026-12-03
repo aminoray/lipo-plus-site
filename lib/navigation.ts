@@ -10,6 +10,7 @@ export const navigation: NavigationGroup[] = [
     label: "About",
     href: "/about/",
     children: [
+      { label: "はじめてのLIPO PLUS", href: "/lp/" },
       { label: "コンセプト・私たちの想い", href: "/about/" },
       { label: "開発者の想い", href: "/about/development-story/" },
       { label: "LIPO PLUSの特徴", href: "/features/" },

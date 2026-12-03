@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-/** Test pages have their own navigation and must not inherit storefront chrome. */
+/** Comparison and landing pages provide their own navigation. */
 export function MainSiteOnly({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/design-test" || pathname.startsWith("/design-test/")) return null;
+  if (pathname === "/design-test" || pathname.startsWith("/design-test/") || pathname === "/lp" || pathname.startsWith("/lp/")) return null;
   return children;
 }

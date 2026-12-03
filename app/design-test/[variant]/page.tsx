@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { assetPath } from "@/lib/site-content";
-import { designTests, designTestPath } from "@/lib/design-tests";
+import { designTests, designTestPath, hasCampaignHero } from "@/lib/design-tests";
+import { AmbassadorPreview } from "@/components/ambassador-preview";
 import { ReviewNav } from "@/components/design-test/review-nav";
 import { DesignDirection } from "@/components/design-test/design-direction";
 import { PreviewHero, PreviewLineup } from "@/components/design-test/preview-hero";
@@ -28,6 +29,7 @@ export default async function DesignPreview({ params }: { params: Promise<{ vari
       <header className="dt-store-header"><a href="#top" aria-label="この案のトップへ"><img src={assetPath(`/images/logos/lipo-plus-${classic ? "black" : "orange"}.svg`)} alt="LIPO PLUS" width="166" height="24" /></a><nav aria-label="トップページ内のメニュー"><a href="#about">About</a><a href="#campaign">キャンペーン</a></nav><a className="dt-pill" href="#products">商品を見る <span aria-hidden="true">→</span></a></header>
       <PreviewHero design={design} />
       {design.slug === "lypo-inspired" && <PreviewLineup />}
+      {hasCampaignHero(design.slug) && <AmbassadorPreview variant={design.slug} />}
       <section className="dt-about dt-section" id="about" aria-labelledby="dt-about-title">
         <div className="dt-about-art"><span className="dt-kicker"><i />LIPO PLUSについて</span><div className="dt-about-photo"><img src={assetPath("/images/products/powder-detail.jpg")} alt="LIPO PLUSのパウダーをグラスへ注ぐ様子" width="1920" height="1080" /></div><p>今の私も、これからの私も、大切に。</p></div>
         <div className="dt-about-copy"><h2 id="dt-about-title">続けたくなる、<br />ビタミンC</h2><p>いつまでも、健康に、美しく。<br />自分らしく人生を楽しんでいたい。</p><p>その願いを支えるのは、毎日の小さな積み重ね。<br />だからこそ、自然と手が伸びる、続けたくなる習慣を。</p><p>安心して選べる品質。<br />美味しく、飲みやすく、明日も続けたくなること。</p><p>忙しい毎日の中に、<br />自分を大切にする時間を。</p><p>LIPO PLUSは、あなたの健康と美容を支える、<br />一番身近な存在でありたいと考えています。</p><a href="#products" className="dt-pill">View more <i aria-hidden="true" /></a></div>

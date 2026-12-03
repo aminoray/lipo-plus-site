@@ -8,11 +8,13 @@ import { ReviewSlider } from "@/components/motion/review-slider";
 import { AnimatedFaqItem } from "@/components/motion/animated-faq-item";
 import { CampaignBanners } from "@/components/campaign-banners";
 import { CampaignHero } from "@/components/campaign-hero";
+import { AmbassadorPreview } from "@/components/ambassador-preview";
 
 export default function Home() {
   return (
     <main id="main" className="home-page">
       <CampaignHero />
+      <AmbassadorPreview />
 
       <section className="intro section-shell" id="about">
         <div className="intro-lead">
@@ -54,6 +56,9 @@ export default function Home() {
             aria-label="View more：LIPO PLUSについて詳しく読む"
           >
             View more
+          </Link>
+          <Link href="/lp/" className="text-link home-more" style={{ display: "block", width: "fit-content", marginTop: 20 }}>
+            はじめてのLIPO PLUS
           </Link>
         </div>
         <div className="intro-photograph">

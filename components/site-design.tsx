@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export function SiteDesign({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const comparison =
-    pathname === "/design-test" || pathname.startsWith("/design-test/");
+    pathname === "/design-test" || pathname.startsWith("/design-test/") || pathname === "/lp" || pathname.startsWith("/lp/");
   return (
     <div className={comparison ? undefined : "site-design-d"}>{children}</div>
   );

@@ -14,6 +14,7 @@ export default function DesignTestIndex() {
       <h1>デザインテスト</h1>
       <p>これからのLIPO PLUSを、いっしょに。</p>
       <p className="dt-hub-description">トップページの{designTests.length}つの案をご用意しました。<br />色、文字、写真、余白の印象を見比べて、お気に入りを教えてください。</p>
+      <p className="dt-hub-description"><Link href="/lp/" className="dt-text-link">商品紹介LP「はじめてのLIPO PLUS」を見る</Link></p>
       <div className="dt-hub-actions"><ShareButton path="/design-test/" label="この比較ページのURLをコピー" /><a href="#feedback" className="dt-text-link">感想を記入する ↓</a></div>
       <nav className="dt-hub-shortcuts" aria-label="一覧内のデザインへ移動">{designTests.map(design => <a key={design.slug} href={`#design-${design.letter}`}>{design.letter}<span>{design.title}</span></a>)}</nav>
     </section>
