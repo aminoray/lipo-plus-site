@@ -1,4 +1,6 @@
-export const designTestRound = "02";
+import { copyDesigns } from "./copy-designs";
+
+export const designTestRound = "03";
 
 export const designTests = [
   {
@@ -61,6 +63,7 @@ export const designTests = [
     logo: "orange",
     note: "選んだ9枚を画面いっぱいの横長写真で比較できます。PCでは画像内のコピーとロゴを見せ、スマートフォンでは商品を大きく、文字を上に配置しています。",
   },
+  ...copyDesigns,
 ] as const;
 
 export type DesignTest = (typeof designTests)[number];

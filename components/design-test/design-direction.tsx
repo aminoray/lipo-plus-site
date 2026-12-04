@@ -4,6 +4,7 @@ import { designTestPath, type DesignTest } from "@/lib/design-tests";
 
 export function DesignDirection({ design, compact = false }: { design: DesignTest; compact?: boolean }) {
   const direction = designDirections[design.slug];
+  if (!direction) return null;
   if (compact) return <div className="dt-spec-compact">
     <span className="dt-kicker">DESIGN NOTES / {design.letter}</span>
     <div className="dt-mini-palette">{direction.palette.map(color => <span key={color.role} title={`${color.role} ${color.hex}`}><i style={{ backgroundColor: color.hex }} aria-hidden="true" /><small>{color.hex}</small></span>)}</div>

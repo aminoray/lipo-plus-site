@@ -1,4 +1,9 @@
 /* Scoped to the review area; the storefront keeps its existing appearance. */
+.dt-copy-thumbnail { aspect-ratio:2; }
+.dt-copy-thumbnail img { display:block; width:100%; height:auto; }
+.dt-preview.dt-copy-preview .dt-product-photo { aspect-ratio:1; }
+.dt-copy-preview .dt-product-photo img { object-position:95% center; }
+.dt-design-card { scroll-margin-top:24px; }
 .dt-app { color:var(--design-test-ink); background:var(--white); font-family:"Hiragino Sans",var(--sans); font-size:15px; line-height:1.9; }
 .dt-app h1,.dt-app h2,.dt-app h3 { font-weight:400; letter-spacing:.04em; }
 .dt-app img { height:auto; }
@@ -674,4 +679,14 @@
   .dt-e-journal-grid { grid-template-columns:1fr; gap:42px; }
   .dt-e-story:nth-child(2) { margin-top:0; }
   .dt-card-giftee-inspired .dt-thumbnail > span { font-size:clamp(8px,2.2vw,14px); }
+}
+
+/* Twelve review choices remain reachable without squeezing the mobile header. */
+@media(max-width:700px) {
+  .dt-review-nav { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; padding:10px 16px; }
+  .dt-review-home,.dt-review-feedback { font-size:12px; }
+  .dt-review-feedback { justify-self:end; grid-column:2; grid-row:1; }
+  .dt-review-nav nav { grid-column:1/-1; grid-row:2; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+  .dt-review-nav nav a { justify-content:center; min-height:34px; padding:6px; font-size:14px; }
+  .dt-copy-preview #top,.dt-copy-preview #copy-comparison { scroll-margin-top:140px; }
 }

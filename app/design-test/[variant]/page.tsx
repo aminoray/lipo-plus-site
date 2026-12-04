@@ -9,6 +9,7 @@ import { DesignDirection } from "@/components/design-test/design-direction";
 import { PreviewHero, PreviewLineup } from "@/components/design-test/preview-hero";
 import { ShareButton } from "@/components/design-test/share-button";
 import { PreviewEverydayGallery, PreviewPhotoJournal } from "@/components/design-test/preview-e-gallery";
+import { CopyComparison } from "@/components/design-test/copy-exploration";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return designTests.map((design) => ({ variant: design.slug })); }
@@ -23,9 +24,10 @@ export default async function DesignPreview({ params }: { params: Promise<{ vari
   const design = designTests.find((item) => item.slug === variant);
   if (!design) notFound();
   const classic = design.slug === "classic";
+  const copyDesign = "copies" in design ? design : undefined;
   return <>
     <ReviewNav current={design.slug} />
-    <main id="main" className={`dt-preview dt-theme-${design.slug}`}>
+    <main id="main" className={`dt-preview dt-theme-${copyDesign ? "light-gothic" : design.slug}${copyDesign ? " dt-copy-preview" : ""}`}>
       <header className="dt-store-header"><a href="#top" aria-label="この案のトップへ"><img src={assetPath(`/images/logos/lipo-plus-${classic ? "black" : "orange"}.svg`)} alt="LIPO PLUS" width="166" height="24" /></a><nav aria-label="トップページ内のメニュー"><a href="#about">About</a><a href="#campaign">キャンペーン</a></nav><a className="dt-pill" href="#products">商品を見る <span aria-hidden="true">→</span></a></header>
       <PreviewHero design={design} />
       {design.slug === "lypo-inspired" && <PreviewLineup />}
@@ -41,8 +43,9 @@ export default async function DesignPreview({ params }: { params: Promise<{ vari
       <section className="dt-product dt-section" id="products" aria-labelledby="dt-product-title">
         <div className="dt-product-photo"><img src={assetPath(classic ? "/images/products/product-with-glass.jpg" : design.image)} alt="LIPO PLUSの商品写真" width="1672" height="940" /></div><div className="dt-product-copy"><span className="dt-kicker">OUR PRODUCT</span><h2 id="dt-product-title">あなたの毎日に、<br />LIPO PLUS。</h2><p><span className="dt-tagline">続けたくなる、ビタミンC</span><br />リポソームビタミンCサプリを、<br />あなたの日常のひとつに。</p><ul><li>30本入り</li><li>10本入り</li><li>3本お試し</li></ul><Link href="/products/" className="dt-pill dt-accent">商品を見る <span aria-hidden="true">→</span></Link><p className="dt-fine">制作中のため、ご注文はできません。</p></div>
       </section>
-      {hasCampaignHero(design.slug) && <AmbassadorBanner variant={design.slug} />}
+      {(hasCampaignHero(design.slug) || copyDesign) && <AmbassadorBanner variant={design.slug} />}
       {design.slug === "giftee-inspired" && <PreviewPhotoJournal />}
+      {copyDesign && <CopyComparison design={copyDesign} />}
       <DesignDirection design={design} />
       <section className="dt-preview-end"><span className="dt-kicker">DESIGN {design.letter} / {design.title}</span><h2>このデザイン、<br className="dt-mobile-break" />いかがでしたか？</h2><p>{design.note}</p><div><Link className="dt-pill" href={`/design-test/?design=${design.slug}#feedback`}>この案の感想を書く <span aria-hidden="true">→</span></Link><Link className="dt-text-link" href="/design-test/">一覧で見比べる</Link><ShareButton path={designTestPath(design.slug)} label="この案のURLをコピー" /></div><small>デザイン確認用の簡易トップページです。商品・C Labのリンクは現在のサイトへ移動します。</small></section>
     </main>

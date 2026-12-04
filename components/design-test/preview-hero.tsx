@@ -2,8 +2,10 @@ import Link from "next/link";
 import { assetPath } from "@/lib/site-content";
 import { hasCampaignHero, hasSingleLineHero, type DesignTest } from "@/lib/design-tests";
 import { CampaignHero } from "@/components/campaign-hero";
+import { CopyHero } from "./copy-exploration";
 
 export function PreviewHero({ design }: { design: DesignTest }) {
+  if ("copies" in design) return <CopyHero design={design} />;
   if (hasCampaignHero(design.slug)) {
     return <div className="site-design-d dt-campaign-hero"><CampaignHero id="top" headingId="dt-hero-title" /></div>;
   }

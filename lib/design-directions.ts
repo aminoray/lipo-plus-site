@@ -19,7 +19,7 @@ type Direction = {
   reference?: { label: string; href: string };
 };
 
-export const designDirections: Record<DesignTestSlug, Direction> = {
+export const designDirections: Partial<Record<DesignTestSlug, Direction>> = {
   classic: {
     concept: "落ち着きと、余韻を。",
     palette: [

@@ -1,0 +1,85 @@
+.hero { position:relative; display:grid; grid-template-columns:1fr 1fr; aspect-ratio:2; width:100%; background:var(--white); overflow:hidden; scroll-margin-top:60px; isolation:isolate; }
+.words { position:relative; min-width:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:8%; z-index:1; }
+.eyebrow { font:400 12px/1.6 Arial,sans-serif; letter-spacing:.17em; margin:0 0 34px; }
+.hero .headline { font-family:"Hiragino Sans",var(--sans); font-size:clamp(28px,3.2vw,58px); font-weight:300; line-height:1.8; letter-spacing:.055em; margin:0; }
+.headline > span { display:block; white-space:nowrap; }
+.hero .brandLine { font-family:var(--serif); font-size:1.22em; letter-spacing:.035em; color:var(--brand-brown); }
+.hero .logo { width:46%; max-width:300px; height:auto; margin-top:34px; }
+.category { margin-top:20px; font-size:14px; letter-spacing:.08em; }
+.rule { display:block; width:42px; height:1px; background:var(--accent); margin-top:44px; }
+.photograph { min-width:0; position:relative; overflow:hidden; aspect-ratio:1; }
+.hero .photograph img { display:block; width:100%; height:100%; object-fit:cover; object-position:95% center; }
+.G .words { background:linear-gradient(120deg,var(--white) 45%,#f1ab3f0d); }
+.G .headline { letter-spacing:.035em; }
+.H { background:var(--surface); }
+.H .words { padding-left:12%; }
+.H .headline { font-family:var(--serif); font-weight:400; letter-spacing:.06em; }
+.H .photograph { border-radius:42% 0 0 0; }
+.I .headline { font-family:var(--serif); font-weight:400; font-size:clamp(28px,3.05vw,55px); }
+.I .words { background:linear-gradient(125deg,var(--white),var(--surface)); }
+.I .category { margin-top:36px; }
+.I .photograph { border-radius:0 0 0 38%; }
+.J .words { padding-left:12%; }
+.J .headline { font-family:var(--serif); font-weight:400; font-size:clamp(27px,2.85vw,52px); letter-spacing:.065em; }
+.J .photograph { border-radius:0 0 0 16%; }
+.K .headline { font-size:clamp(30px,3.55vw,64px); font-weight:400; line-height:1.9; }
+.K .words { background:radial-gradient(ellipse at 0 100%,#f1ab3f18,transparent 70%); }
+.L .words { background:var(--surface); }
+.L .headline { font-weight:300; letter-spacing:.09em; }
+.L .photograph { border-radius:32% 0 0 0; }
+.controls { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 5%; border-bottom:1px solid var(--border); }
+.controlLabel > span { font:12px/1.6 Arial,sans-serif; letter-spacing:.1em; }
+.controlLabel > p { font-size:14px; }
+.options { display:flex; flex-wrap:wrap; gap:8px; }
+.options button { padding:10px 16px; min-height:44px; border:1px solid var(--border); border-radius:30px; background:var(--white); color:inherit; font:inherit; font-size:14px; line-height:1.6; }
+.options button[aria-pressed="true"] { border-color:var(--design-test-ink); background:var(--surface); }
+.options button span { margin-left:8px; }
+.controls > a { font-size:14px; text-decoration:underline; text-underline-offset:5px; }
+.intent { display:grid; grid-template-columns:1fr 1fr; gap:60px; padding:70px 7%; border-bottom:1px solid var(--line); }
+.intent > p { font-family:var(--serif); font-size:clamp(22px,2vw,30px); line-height:1.8; }
+.intent > span { font-size:16px; line-height:2; }
+.comparison { padding:90px 5% 80px; background:var(--surface); scroll-margin-top:75px; }
+.comparisonHeading { text-align:center; margin-bottom:48px; }
+.comparisonHeading .eyebrow { margin-bottom:22px; }
+.comparisonHeading h2 { font-size:clamp(26px,3vw,40px); line-height:1.8; margin:0 0 18px; }
+.comparisonHeading > p:last-child { font-size:16px; line-height:2; }
+.comparisonGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.comparisonCard { margin:0; min-width:0; background:var(--white); }
+.preview { display:block; border-bottom:1px solid var(--line); }
+.preview img { display:block; width:100%; height:auto; aspect-ratio:2; object-fit:contain; }
+.comparisonCard figcaption { padding:26px; }
+.copyLabel { font:14px/1.6 Arial,sans-serif; letter-spacing:.06em; }
+.copyLabel > span { margin-left:12px; font-family:var(--sans); font-size:13px; letter-spacing:0; }
+.comparisonCard h3 { font-size:clamp(17px,1.45vw,23px); line-height:1.8; margin:20px 0 16px; }
+.comparisonCard h3 > span { display:block; }
+.copyNote { font-size:14px; line-height:1.9; min-height:3.8em; }
+.enlarge { display:inline-block; font-size:14px; line-height:1.8; padding-block:12px; margin-top:14px; text-decoration:underline; text-underline-offset:5px; }
+.comparisonFoot { font-size:13px; line-height:1.8; text-align:center; margin-top:32px; }
+.mobileBreak { display:none; }
+@media(min-width:1800px) { .hero { max-height:900px; } }
+@media(max-width:1100px) { .controls { flex-wrap:wrap; } .comparisonCard figcaption { padding:20px; } }
+@media(max-width:900px) {
+  .hero { grid-template-columns:1fr; aspect-ratio:auto; }
+  .words,.H .words,.J .words { padding:48px 8% 40px; min-height:320px; }
+  .hero .headline,.I .headline,.J .headline,.K .headline { font-size:clamp(27px,5.9vw,42px); }
+  .hero .logo { width:190px; margin-top:24px; }
+  .eyebrow { margin-bottom:24px; }
+  .category { margin-top:16px; font-size:13px; }
+  .rule { display:none; }
+  .photograph { width:100%; max-height:none; }
+  .H .photograph,.I .photograph,.J .photograph,.L .photograph { border-radius:0; }
+  .controls { padding:24px; gap:16px; }
+  .options { width:100%; }
+  .options button { flex:1; padding:10px 7px; font-size:14px; }
+  .options button span { display:block; margin:4px 0 0; font-size:12px; }
+  .intent { grid-template-columns:1fr; gap:20px; padding:48px 24px; }
+  .comparison { padding:64px 24px; }
+  .comparisonGrid { grid-template-columns:1fr; gap:32px; }
+  .comparisonHeading { text-align:left; margin-bottom:32px; }
+  .comparisonHeading h2 { font-size:27px; }
+  .comparisonCard h3 { font-size:22px; }
+  .copyNote { min-height:0; }
+  .comparisonCard figcaption { padding:24px; }
+  .mobileBreak { display:block; }
+}
+@media(max-width:370px) { .words,.H .words,.J .words { padding-inline:24px; } .hero .headline,.I .headline,.J .headline,.K .headline { font-size:24px; letter-spacing:.015em; } .options button span { font-size:11px; } }
